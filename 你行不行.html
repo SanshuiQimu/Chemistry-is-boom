@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人教版高中化学 · 化学知识PK 赛车竞速之你行不行</title>
+<style>
+  :root{
+    --bg1:#eaf4ff; --bg2:#d2e9ff; --panel:#ffffff; --panel2:#eef5ff; --line:#c9ddf5;
+    --blue:#2f7de1; --blue2:#1f66bd; --orange:#f08a2c; --orange2:#d97416;
+    --green:#22a864; --red:#e05252; --text:#182a44; --sub:#5b7396;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);
+    color:var(--text); min-height:100vh; padding:64px 16px 16px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  .hidden{display:none !important}
+  .view{animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1.title{font-size:30px;text-align:center;letter-spacing:2px}
+  .title .hl{color:var(--orange2)}
+  .subtitle{text-align:center;color:var(--sub);margin-top:8px;font-size:15px}
+  .badge{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--panel2);color:var(--blue2);font-size:13px;margin:0 4px}
+
+  /* ========== 设置页 ========== */
+  .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(47,125,225,.08)}
+  .card.left{border-top:3px solid var(--blue)}
+  .card.right{border-top:3px solid var(--orange)}
+  .card h3{font-size:18px;margin-bottom:14px}
+  .card.left h3{color:var(--blue2)}
+  .card.right h3{color:var(--orange2)}
+  .animal-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+  .animal{font-size:26px;width:46px;height:46px;border-radius:12px;background:var(--panel2);border:2px solid transparent;cursor:pointer;transition:.15s}
+  .animal:hover{transform:scale(1.1)}
+  .animal.sel{border-color:var(--blue);background:#dbeeff;transform:scale(1.12)}
+  .field label{display:block;color:var(--sub);font-size:13px;margin-bottom:6px}
+  .field input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:16px;outline:none}
+  .field input:focus{border-color:var(--blue)}
+
+  .opt-bar,.import-bar{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(47,125,225,.08)}
+  .opt-bar .lbl,.import-bar .lbl{color:var(--sub);font-size:14px}
+  .seg{display:flex;gap:8px}
+  .seg button{padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--sub);cursor:pointer;font-size:14px}
+  .seg button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .import-bar .status{margin-left:auto;font-size:13px;color:var(--sub)}
+  .btn{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:14px}
+  .btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .btn:hover{filter:brightness(1.05)}
+  .start-btn{display:block;margin:26px auto 0;padding:15px 54px;font-size:20px;font-weight:bold;border:none;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,#ffb347,#f0762c);color:#fff;letter-spacing:3px;box-shadow:0 8px 24px rgba(240,118,44,.35)}
+  .start-btn:hover{filter:brightness(1.08)}
+  .import-tip{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.7}
+
+  /* ========== 赛场顶部 ========== */
+  .arena-top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}
+  .round-info{text-align:center}
+  .round-info .r{font-size:14px;color:var(--sub)}
+  .round-info .s{font-size:12px;color:var(--sub)}
+  .score-pill{padding:8px 16px;border-radius:12px;font-size:15px;font-weight:bold;background:var(--panel);border:1px solid var(--line)}
+  .score-pill.left{color:var(--blue2)}
+  .score-pill.right{color:var(--orange2)}
+
+  /* ========== 赛道与赛车 ========== */
+  .track{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 18px 10px;box-shadow:0 6px 18px rgba(47,125,225,.08)}
+  .lane{position:relative;height:92px;border-radius:20px;margin-bottom:16px;overflow:hidden;
+    background:linear-gradient(180deg,#627da3,#475c7e);
+    border:1px solid #38496a;
+    box-shadow:inset 0 6px 12px rgba(255,255,255,.14), inset 0 -8px 14px rgba(0,0,0,.18);}
+  .lane:last-child{margin-bottom:0}
+  .lane::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 22px,transparent 22px 44px)}
+  .lane .start-line{position:absolute;left:14px;top:10%;bottom:10%;width:3px;background:rgba(255,255,255,.7)}
+  .lane .finish{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:30px;z-index:2}
+  .lane-meta{display:none}
+  .lane .name-tag{position:absolute;left:24px;top:8px;font-size:13px;font-weight:bold;z-index:2}
+  .lane.left .name-tag{color:#dbeafe}
+  .lane.right .name-tag{color:#ffe9d2}
+
+  .runner{position:absolute;left:0;bottom:14px;z-index:3;transition:left .6s cubic-bezier(.2,.8,.3,1)}
+  .car{width:96px}
+  .car-body{position:relative;width:96px;height:40px;border-radius:16px 18px 12px 12px;
+    background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.12)),var(--car,#2f7de1);
+    box-shadow:0 6px 10px rgba(0,0,0,.3)}
+  .lane.left .car-body{--car:var(--blue)}
+  .lane.right .car-body{--car:var(--orange)}
+  .cabin{position:absolute;left:22px;top:-14px;width:48px;height:22px;border-radius:12px 12px 4px 4px;background:rgba(15,35,66,.85);display:flex;align-items:center;justify-content:center}
+  .driver{font-size:20px;line-height:1}
+  .wheel{position:absolute;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#1e293b;border:4px solid #64748b;z-index:2}
+  .wheel::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:#cbd5e1}
+  .wheel.wb{left:14px}
+  .wheel.wf{right:14px}
+  .flame{position:absolute;left:-16px;top:50%;transform:translateY(-50%);width:18px;height:16px;
+    background:linear-gradient(90deg,#ffd34d,#ff7a2c 60%,transparent);
+    clip-path:polygon(0 50%,100% 0,100% 100%);animation:flicker .18s infinite}
+  @keyframes flicker{0%{transform:translateY(-50%) scaleX(1)}50%{transform:translateY(-50%) scaleX(1.25)}100%{transform:translateY(-50%) scaleX(.9)}}
+  .car.moving .car-body{animation:hop .32s ease-in-out infinite}
+  @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .car.moving .wheel{animation:spin .35s linear infinite}
+  .car .wheel{animation:spin 2.4s linear infinite}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .car.frozen .car-body{filter:grayscale(1) opacity(.6)}
+  .car.frozen .flame{display:none}
+  .runner .freeze{position:absolute;top:-10px;right:-8px;font-size:18px;z-index:4}
+
+  /* ========== 对战面板 ========== */
+  .battle-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;min-height:330px;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(47,125,225,.08)}
+  .panel.left{border-left:3px solid var(--blue)}
+  .panel.right{border-left:3px solid var(--orange)}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .panel-head .who{font-weight:bold;font-size:15px}
+  .panel.left .who{color:var(--blue2)}
+  .panel.right .who{color:var(--orange2)}
+  .panel-head .right-group{display:flex;gap:10px;align-items:center}
+  .panel-head .tag{font-size:12px;color:var(--sub);background:var(--panel2);padding:3px 10px;border-radius:8px}
+  .p-timer{min-width:40px;text-align:center;padding:3px 10px;border-radius:999px;background:var(--panel2);font-weight:bold;color:var(--orange2);font-size:15px}
+  .p-timer.low{background:#fdeaea;color:var(--red)}
+  .stem{font-size:17px;line-height:1.7;margin:6px 0 16px;min-height:56px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+  .opt{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;cursor:pointer;text-align:left;transition:.12s;display:flex;gap:10px;align-items:center}
+  .opt .k{font-weight:bold;color:var(--sub);width:20px}
+  .opt:hover:not(:disabled){border-color:var(--blue)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt.correct{background:var(--green)!important;border-color:var(--green);color:#fff}
+  .opt.wrong{background:var(--red)!important;border-color:var(--red);color:#fff}
+  .opt.lock{opacity:.5}
+  /* 判断题：只有两个选项时按钮更醒目 */
+  .opts.tf{grid-template-columns:1fr 1fr}
+  .opts.tf .opt{justify-content:center;font-size:20px;font-weight:bold;padding:26px 16px}
+  .opts.tf .opt .k{width:auto;margin-right:6px}
+  .feedback{margin-top:12px;font-size:14px;min-height:22px;text-align:center}
+  .feedback.good{color:var(--green)}
+  .feedback.bad{color:var(--red)}
+  .feedback.wait{color:var(--sub)}
+  .feedback.done{color:var(--blue2)}
+  .hint{margin-top:10px;text-align:center;font-size:12px;color:var(--sub)}
+
+  /* ========== 结算 ========== */
+  .result-box{max-width:560px;margin:50px auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:36px;text-align:center;box-shadow:0 10px 30px rgba(47,125,225,.12)}
+  .winner-animal{font-size:70px;animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .result-box h2{margin:14px 0 6px;font-size:26px}
+  .result-box p{color:var(--sub)}
+  .stat-row{display:flex;justify-content:center;gap:26px;margin:22px 0}
+  .stat{background:var(--panel2);border-radius:14px;padding:14px 22px}
+  .stat .num{font-size:26px;font-weight:bold}
+  .stat .lbl{font-size:13px;color:var(--sub)}
+  .btn-row{display:flex;gap:14px;justify-content:center;margin-top:10px}
+
+  /* ========== 教材范围勾选 ========== */
+  .book-panel{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px 20px;box-shadow:0 6px 18px rgba(47,125,225,.08);border-top:3px solid var(--green)}
+  .book-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .book-head .t{font-size:17px;font-weight:bold;color:#1c7a4c}
+  .book-head .pick{font-size:12px;color:var(--sub)}
+  .book-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .book{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);cursor:pointer;transition:.15s;user-select:none}
+  .book.lock{opacity:.55;cursor:not-allowed;border-style:dashed}
+    .book:hover{border-color:#8ec5a8;background:#f2fbf6}
+  .book.on{border-color:var(--green);background:#e8f8ee}
+  .book .box{width:18px;height:18px;border-radius:5px;border:2px solid #9db8d6;background:#fff;flex:0 0 auto;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:bold}
+  .book.on .box{background:var(--green);border-color:var(--green)}
+  .book .txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .book .nm{font-size:14px;font-weight:bold;color:var(--text);line-height:1.3}
+  .book .sub{font-size:12px;color:var(--sub);line-height:1.3}
+  .book .cnt{font-size:11px;color:#1c7a4c}
+  .book-all{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue2);cursor:pointer}
+  .book-all:hover{border-color:var(--blue)}
+
+  @media (max-width:860px){
+    .setup-grid,.battle-grid{grid-template-columns:1fr}
+    .book-grid{grid-template-columns:1fr 1fr}
+    h1.title{font-size:22px}
+    .car{transform:scale(.85);transform-origin:left bottom}
+  }
+
+  /* ========== 封面 ========== */
+  .cover{min-height:calc(100vh - 80px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px}
+  .cover .cap{font-size:14px;letter-spacing:6px;color:var(--blue2);background:var(--panel2);border-radius:999px;padding:6px 20px}
+  .cover h1{font-size:30px;margin-top:22px;line-height:1.65;letter-spacing:1px;max-width:760px}
+  .cover h1 .ln{display:inline-block}
+  .cover h1 .hl{color:var(--orange2)}
+  .cover .q{font-size:76px;font-weight:800;margin-top:38px;letter-spacing:6px;color:var(--blue2);text-shadow:0 6px 18px rgba(47,125,225,.18)}
+  .cover .choice{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+  .cover .choice button{font-size:26px;font-weight:700;padding:18px 66px;border-radius:18px;cursor:pointer;letter-spacing:4px;transition:.15s}
+  .cover .yes{background:linear-gradient(135deg,#ffb347,#f0762c);color:#fff;border:none;box-shadow:0 10px 26px rgba(240,118,44,.35)}
+  .cover .no{background:#fff;border:2px solid var(--line);color:var(--text)}
+  .cover .choice button:hover{transform:translateY(-3px)}
+  .cover .reply{font-size:44px;font-weight:800;margin-top:40px;letter-spacing:4px}
+  .cover .reply .hl{color:var(--orange2)}
+  .cover .learn-row{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .cover .learn-row button{font-size:20px;font-weight:700;padding:13px 34px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(135deg,#57b6ff,#2f7de1);color:#fff;box-shadow:0 8px 20px rgba(47,125,225,.3)}
+  .cover .cd{color:var(--sub);margin-top:18px;font-size:15px;letter-spacing:1px}
+  .cover .cd b{color:var(--orange2);font-size:20px}
+  @media (max-width:560px){
+    .cover h1{font-size:21px;line-height:1.7}
+    .cover .q{font-size:52px;letter-spacing:2px;white-space:nowrap;margin-top:30px}
+    .cover .choice{gap:14px;margin-top:26px}
+    .cover .choice button{font-size:20px;padding:14px 36px;letter-spacing:2px}
+    .cover .reply{font-size:30px}
+    .cover .cd{font-size:13px}
+  }
+  .passline{color:#ffb168!important;font-size:14px;font-weight:bold;margin-top:10px;letter-spacing:.5px}
+  .site-brand{position:fixed;top:16px;left:18px;z-index:9999;display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 7px;border-radius:14px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(47,90,160,.12);backdrop-filter:blur(8px);text-decoration:none;color:#1c2740;font-size:15px;font-weight:900;letter-spacing:.02em;transition:transform .16s,box-shadow .16s;white-space:nowrap}
+  .site-brand:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(47,90,160,.18)}
+  .site-brand .logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#8f7fe8,#6c5bd2);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 5px 12px rgba(107,90,208,.25)}
+  .site-brand .logo-mark svg{width:19px;height:19px}
+</style>
+</head>
+<body>
+<a class="site-brand" href="index.html" aria-label="化学就是大爆炸！返回首页">
+  <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5.2 8.6A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.4L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+  <span>化学就是大爆炸！</span>
+</a>
+<div class="wrap">
+
+  <!-- ===== 视图：封面 ===== -->
+  <section id="cover" class="view">
+    <div class="cover">
+      <div class="cap">高 中 化 学 · 知 识 竞 速 赛</div>
+      <h1><span class="ln">人教版高中化学 · <b class="hl">化学知识PK 赛车竞速</b>之<span class="hl">你行不行</span></span></h1>
+      <div class="q" id="coverQText">你行吗？</div>
+      <div class="choice" id="coverChoice">
+        <button class="yes" id="coverYes">行</button>
+        <button class="no" id="coverNo">不行</button>
+      </div>
+      <div class="reply hidden" id="coverReply"></div>
+      <div class="learn-row hidden" id="coverLearnRow">
+        <button id="coverIcan">我行了</button>
+      </div>
+      <div class="cd hidden" id="coverCd"></div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：设置 ===== -->
+  <section id="setup" class="view hidden">
+    <h1 class="title">人教版高中化学 · 化学知识<span class="hl">PK 赛车竞速</span></h1>
+    <p class="subtitle">必修一 / 必修二 / 选择性必修一·二·三 五本书自由勾选，题库含高考常考选择题与判断题（判断题只有“正确 / 错误”两个选项），左右两阵营各选车手形象与学号，独立作答、先冲过终点且正确率 ≥ 70% 才算成功！</p>
+
+    <!-- ===== 教材范围（可多选） ===== -->
+    <div class="book-panel">
+      <div class="book-head">
+        <span class="t">📚 教材范围（可多选）</span>
+        <button class="book-all" id="allBooks">全选五本</button>
+        <button class="book-all" id="noneBooks">清空</button>
+        <span class="pick" id="bookTip">勾选几本，就从这几本书里混合抽题</span>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+    </div>
+
+    <div class="setup-grid">
+      <div class="card left">
+        <h3>🔵 玩家 1（左侧）</h3>
+        <div class="field"><label>选择车手形象</label></div>
+        <div class="animal-row" id="animalsA"></div>
+        <div class="field">
+          <label>学号 / 昵称</label>
+          <input id="nameA" type="text" maxlength="10" placeholder="例如：01 号" value="玩家 1">
+        </div>
+      </div>
+      <div class="card right">
+        <h3>🟠 玩家 2（右侧）</h3>
+        <div class="field"><label>选择车手形象</label></div>
+        <div class="animal-row" id="animalsB"></div>
+        <div class="field">
+          <label>学号 / 昵称</label>
+          <input id="nameB" type="text" maxlength="10" placeholder="例如：02 号" value="玩家 2">
+        </div>
+      </div>
+    </div>
+
+    <div class="opt-bar">
+      <span class="lbl">每人答题数：</span>
+      <div class="seg" id="roundSeg">
+        <button data-n="8">8 题</button>
+        <button data-n="12" class="sel">12 题</button>
+        <button data-n="16">16 题</button>
+        <button data-n="20">20 题</button>
+        <button data-n="30">30 题</button>
+      </div>
+      <span class="lbl" style="margin-left:14px">每题独立限时：15 秒</span>
+    </div>
+
+    <div class="import-bar">
+      <span class="lbl">题库管理：</span>
+      <button class="btn primary" id="importBtn">📥 导入题库（Excel / Word / PDF / TXT）</button>
+      <button class="btn" id="tplCsvBtn">表格模板</button>
+      <button class="btn" id="tplTxtBtn">文本模板</button>
+      <button class="btn" id="resetPool">恢复内置题库</button>
+      <span class="status" id="poolStatus"></span>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.docx,.pdf,.txt" hidden>
+    </div>
+    <p class="import-tip">
+      支持格式：Excel（.xlsx/.xls/.csv，列：题目、选项A–D、答案、章节）；Word（.docx）、PDF（.pdf）、TXT 按“题号 + A–D 选项 + 答案 + 章节”逐行排版，可先下载模板对照。
+    </p>
+
+    <button class="start-btn" id="startBtn">开 始 对 决</button>
+  </section>
+
+  <!-- ===== 视图：赛场 ===== -->
+  <section id="arena" class="view hidden">
+    <div class="arena-top">
+      <div class="score-pill left" id="pillA"></div>
+      <div class="round-info">
+        <div class="r">竞速进行中</div>
+        <div class="s">双方各自独立计时 · 正确率不到 70% 不算成功</div>
+      </div>
+      <div class="score-pill right" id="pillB"></div>
+    </div>
+
+    <div class="track">
+      <div class="lane left" id="laneA">
+        <div class="name-tag" id="tagA"></div>
+        <div class="start-line"></div>
+        <div class="runner" id="runnerA">
+          <div class="car" id="carA">
+            <div class="car-body">
+              <div class="cabin"><span class="driver" id="animalA"></span></div>
+              <div class="flame"></div>
+              <div class="wheel wb"></div>
+              <div class="wheel wf"></div>
+            </div>
+          </div>
+          <span class="freeze hidden" id="freezeA">❄️</span>
+        </div>
+        <div class="finish">🏁</div>
+      </div>
+      <div class="lane right" id="laneB">
+        <div class="name-tag" id="tagB"></div>
+        <div class="start-line"></div>
+        <div class="runner" id="runnerB">
+          <div class="car" id="carB">
+            <div class="car-body">
+              <div class="cabin"><span class="driver" id="animalB"></span></div>
+              <div class="flame"></div>
+              <div class="wheel wb"></div>
+              <div class="wheel wf"></div>
+            </div>
+          </div>
+          <span class="freeze hidden" id="freezeB">❄️</span>
+        </div>
+        <div class="finish">🏁</div>
+      </div>
+    </div>
+
+    <div class="battle-grid">
+      <div class="panel left">
+        <div class="panel-head">
+          <span class="who" id="whoA"></span>
+          <span class="right-group"><span class="tag" id="tagQA"></span><span class="p-timer" id="timerA">15</span></span>
+        </div>
+        <div class="stem" id="stemA"></div>
+        <div class="opts" id="optsA"></div>
+        <div class="feedback wait" id="fbA"></div>
+        <div class="hint">键盘快捷键：A / S / D / F</div>
+      </div>
+      <div class="panel right">
+        <div class="panel-head">
+          <span class="who" id="whoB"></span>
+          <span class="right-group"><span class="tag" id="tagQB"></span><span class="p-timer" id="timerB">15</span></span>
+        </div>
+        <div class="stem" id="stemB"></div>
+        <div class="opts" id="optsB"></div>
+        <div class="feedback wait" id="fbB"></div>
+        <div class="hint">键盘快捷键：J / K / L / ;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结算 ===== -->
+  <section id="result" class="view hidden">
+    <div class="result-box">
+      <div class="winner-animal" id="winnerAnimal">🏆</div>
+      <h2 id="winnerText"></h2>
+      <p id="winnerSub"></p>
+      <p id="passLine" class="passline"></p>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="statA"></div><div class="lbl" id="statLblA"></div></div>
+        <div class="stat"><div class="num" id="statB"></div><div class="lbl" id="statLblB"></div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="againBtn">再来一局</button>
+        <button class="btn" id="backBtn">返回设置</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===================== 内置题库：人教版五本教材 ===================== */
+const BOOKS = [
+{ id:"bx1", short:"必修一", name:"必修一", sub:"第一册：物质分类·离子反应·氧化还原·钠氯铁·物质的量", pool:[
+  {q:"下列物质中，属于纯净物的是（ ）", o:["空气","盐酸","液氯","碘酒"], a:2, tag:"物质分类"},
+  {q:"下列分散系中，能产生丁达尔效应的是（ ）", o:["蔗糖溶液","氢氧化铁胶体","食盐水","酒精溶液"], a:1, tag:"胶体"},
+  {q:"下列物质中，属于电解质的是（ ）", o:["铜","蔗糖","熔融氯化钠","石墨"], a:2, tag:"离子反应"},
+  {q:"下列离子方程式书写正确的是（ ）", o:["铁与稀盐酸：2Fe+6H⁺=2Fe³⁺+3H₂↑","碳酸钙与盐酸：CO₃²⁻+2H⁺=CO₂↑+H₂O","钠与水：2Na+2H₂O=2Na⁺+2OH⁻+H₂↑","铜片插入硝酸银：Cu+Ag⁺=Cu²⁺+Ag"], a:2, tag:"离子反应"},
+  {q:"氧化还原反应的本质是（ ）", o:["得氧与失氧","化合价升降","电子的转移","有无单质生成"], a:2, tag:"氧化还原"},
+  {q:"下列反应中，氯元素被氧化的是（ ）", o:["MnO₂+4HCl(浓) △ MnCl₂+Cl₂↑+2H₂O","2Na+Cl₂ = 2NaCl","HCl+NaOH = NaCl+H₂O","Cl₂+H₂O = HCl+HClO"], a:0, tag:"氧化还原"},
+  {q:"金属钠着火时，应选用的灭火材料是（ ）", o:["水","干冰灭火器","干燥的沙子","煤油"], a:2, tag:"钠及其化合物"},
+  {q:"下列关于 Na₂O₂ 的叙述正确的是（ ）", o:["白色固体","与水反应只生成碱","可用作呼吸面具的供氧剂","属于碱性氧化物"], a:2, tag:"钠及其化合物"},
+  {q:"下列关于氯气的说法正确的是（ ）", o:["黄绿色气体，密度比空气小","能使有色布条褪色，起漂白作用的是 Cl₂","自来水常用氯气杀菌消毒","闻气味时可直接凑近瓶口吸入"], a:2, tag:"氯及其化合物"},
+  {q:"实验室制取氯气时，尾气通常用下列哪种溶液吸收（ ）", o:["水","饱和食盐水","NaOH 溶液","澄清石灰水"], a:2, tag:"氯及其化合物"},
+  {q:"1 mol H₂O 中所含的水分子数约为（ ）", o:["6.02×10²³","3.01×10²³","12.04×10²³","1 个"], a:0, tag:"物质的量"},
+  {q:"标准状况下，22.4 L O₂ 的物质的量为（ ）", o:["1 mol","2 mol","11.2 mol","32 mol"], a:0, tag:"气体摩尔体积"},
+  {q:"将 5.85 g NaCl（M=58.5 g/mol）溶于水配成 500 mL 溶液，所得溶液的物质的量浓度为（ ）", o:["0.1 mol/L","0.2 mol/L","0.5 mol/L","1 mol/L"], a:1, tag:"物质的量浓度"},
+  {q:"下列关于铁及其化合物的说法正确的是（ ）", o:["Fe 在 Cl₂ 中燃烧生成 FeCl₂","Fe²⁺ 的溶液呈浅绿色","Fe(OH)₂ 为红褐色沉淀","遇 KSCN 溶液变红的是 Fe²⁺"], a:1, tag:"铁及其化合物"},
+  {q:"除去 FeCl₂ 溶液中混有的少量 FeCl₃，可加入（ ）", o:["铜粉","铁粉","氯气","氢氧化钠溶液"], a:1, tag:"铁及其化合物"},
+  {q:"合金的硬度一般比它的各成分金属（ ）", o:["小","大","相等","无法比较"], a:1, tag:"金属材料"},
+  {q:"下列关于原子结构的叙述正确的是（ ）", o:["原子不显电性是因为质子数等于中子数","质量数 = 质子数 + 中子数","电子在原子核内运动","所有原子核都由质子和中子构成"], a:1, tag:"原子结构"},
+  {q:"下列元素中，金属性最强的是（ ）", o:["Na","Mg","Al","K"], a:3, tag:"元素周期律"},
+  {q:"下列气态氢化物中，最稳定的是（ ）", o:["H₂O","NH₃","HF","CH₄"], a:2, tag:"元素周期律"},
+  {q:"下列化学键中，属于离子键的是（ ）", o:["HCl 中的 H—Cl","NaCl 中 Na⁺ 与 Cl⁻ 之间","H₂ 中的 H—H","CO₂ 中的 C=O"], a:1, tag:"化学键"},
+  {q:"胶体区别于其他分散系的本质特征是（ ）", o:["外观均一透明","分散质粒子直径在 1～100 nm 之间","能透过滤纸","静置后不易沉淀"], a:1, tag:"胶体"},
+  {q:"下列物质中，既含离子键又含共价键的是（ ）", o:["NaCl","NaOH","H₂O","MgCl₂"], a:1, tag:"化学键"},
+  {q:"下列反应中，既是置换反应又属于氧化还原反应的是（ ）", o:["CaCO₃ 高温分解","Fe+CuSO₄ = FeSO₄+Cu","Na₂O+H₂O = 2NaOH","2HCl+Na₂CO₃ = 2NaCl+CO₂↑+H₂O"], a:1, tag:"反应类型"},
+  {q:"配制一定物质的量浓度的溶液时，不需要使用的仪器是（ ）", o:["容量瓶","烧杯","玻璃棒","分液漏斗"], a:3, tag:"化学实验"},
+  {q:"同温同压下，相同体积的任何气体所含分子数相同。（ ）", o:["正确","错误"], a:0, t:"判断", tag:"阿伏伽德罗定律"},
+  {q:"过氧化钠与水反应时，Na₂O₂ 只作氧化剂。（ ）", o:["正确","错误"], a:1, t:"判断", tag:"氧化还原"},
+  {q:"将饱和 FeCl₃ 溶液滴入沸水中，继续煮沸至液体呈红褐色，可制得 Fe(OH)₃ 胶体。（ ）", o:["正确","错误"], a:0, t:"判断", tag:"胶体"},
+  {q:"Na₂O₂ 与 CO₂ 反应的产物是（ ）", o:["Na₂CO₃ 和 O₂","NaOH 和 O₂","Na₂CO₃ 和 H₂","NaHCO₃ 和 O₂"], a:0, tag:"钠及其化合物"},
+  {q:"下列离子在无色透明溶液中能大量共存的是（ ）", o:["Cu²⁺、SO₄²⁻、Cl⁻","H⁺、CO₃²⁻、Na⁺","Na⁺、K⁺、NO₃⁻、Cl⁻","Ba²⁺、SO₄²⁻、Cl⁻"], a:2, tag:"离子反应"},
+  {q:"除去 CO₂ 中混有的少量 HCl 气体，可将混合气体通过（ ）", o:["饱和 NaHCO₃ 溶液","NaOH 溶液","Na₂CO₃ 溶液","蒸馏水"], a:0, tag:"化学实验"},
+  {q:"检验溶液中是否含有 SO₄²⁻ 时，为排除 CO₃²⁻ 等的干扰，应先加入（ ）", o:["稀盐酸","BaCl₂ 溶液","Na₂CO₃ 溶液","NaOH 溶液"], a:0, tag:"离子检验"},
+  {q:"标准状况下，1.7 g NH₃ 的体积约为（ ）", o:["2.24 L","1.12 L","4.48 L","22.4 L"], a:0, tag:"气体摩尔体积"},
+  {q:"下列溶液中 c(Cl⁻) 与 0.5 mol·L⁻¹ MgCl₂ 溶液中 c(Cl⁻) 相同的是（ ）", o:["0.5 mol·L⁻¹ NaCl 溶液","1 mol·L⁻¹ NaCl 溶液","0.25 mol·L⁻¹ CaCl₂ 溶液","1.5 mol·L⁻¹ KCl 溶液"], a:1, tag:"物质的量浓度"},
+  {q:"将 40 g NaOH 溶于水配成 1 L 溶液，其物质的量浓度为（ ）", o:["0.5 mol·L⁻¹","1 mol·L⁻¹","2 mol·L⁻¹","40 mol·L⁻¹"], a:1, tag:"物质的量浓度"},
+  {q:"下列反应中，水作氧化剂的是（ ）", o:["2Na + 2H₂O = 2NaOH + H₂↑","Cl₂ + H₂O = HCl + HClO","CaO + H₂O = Ca(OH)₂","2H₂O 通电 2H₂↑ + O₂↑"], a:0, tag:"氧化还原"},
+  {q:"金属钠在空气中久置最终变为（ ）", o:["Na₂O","Na₂O₂","NaOH","Na₂CO₃"], a:3, tag:"钠及其化合物"},
+  {q:"反应 2Na + 2H₂O = 2NaOH + H₂↑ 中，氧化剂是（ ）", o:["Na","H₂O","NaOH","H₂"], a:1, tag:"氧化还原"},
+  {q:"下列关于金属钠的说法正确的是（ ）", o:["少量钠保存在煤油中","钠着火可用水扑灭","钠在空气中燃烧生成 Na₂O","钠的密度比水大"], a:0, tag:"钠及其化合物"},
+  {q:"配制一定物质的量浓度的溶液时，下列操作会导致所配溶液浓度偏高的是（ ）", o:["定容时俯视刻度线","未洗涤烧杯和玻璃棒","定容时仰视刻度线","转移时有液体溅出"], a:0, tag:"化学实验"},
+  {q:"第 ⅦA 族元素随原子序数增大，下列递变规律正确的是（ ）", o:["非金属性增强","原子半径减小","气态氢化物稳定性减弱","最高价氧化物对应水化物的酸性增强"], a:2, tag:"元素周期律"},
+  {q:"某元素原子最外层只有 2 个电子，则该元素（ ）", o:["一定属于第 ⅡA 族","一定是金属元素","可能是氦","一定是活泼金属"], a:2, tag:"原子结构"},
+  {q:"下列物质中属于酸性氧化物的是（ ）", o:["Na₂O","CO₂","Al₂O₃","Fe₂O₃"], a:1, tag:"物质分类"}
+]},
+
+{ id:"bx2", short:"必修二", name:"必修二", sub:"第二册：硫和氮·化学反应与能量·有机化合物·资源利用", pool:[
+  {q:"下列关于 SO₂ 的说法正确的是（ ）", o:["无色无味的气体","能使品红溶液褪色，加热后恢复原色","不能与 NaOH 溶液反应","只能用向上排空气法收集"], a:1, tag:"硫及其化合物"},
+  {q:"下列气体中，能用浓硫酸干燥的是（ ）", o:["NH₃","H₂S","SO₂","以上都不能"], a:2, tag:"硫及其化合物"},
+  {q:"铜与浓硫酸共热反应，浓硫酸表现出的性质是（ ）", o:["只有酸性","只有强氧化性","既有酸性又有强氧化性","只有脱水性"], a:2, tag:"硫及其化合物"},
+  {q:"下列关于硝酸的说法正确的是（ ）", o:["稀硝酸与铜反应生成 NO₂","浓硝酸见光易分解，应保存在棕色瓶中","硝酸不能氧化金和铂","铁与冷浓硝酸能持续剧烈反应"], a:1, tag:"氮及其化合物"},
+  {q:"实验室制取氨气，通常选用的试剂是（ ）", o:["NH₄Cl 溶液与 NaOH 溶液共热","氯化铵固体与熟石灰共热","硝酸铵固体直接加热","向氨水中滴加浓硫酸"], a:1, tag:"氮及其化合物"},
+  {q:"检验溶液中 NH₄⁺ 的常用方法是（ ）", o:["加入 NaOH 溶液加热，用湿润的红色石蕊试纸检验气体","加入 BaCl₂ 溶液","加入 AgNO₃ 溶液","加入稀盐酸"], a:0, tag:"氮及其化合物"},
+  {q:"下列关于化学反应中能量变化的说法正确的是（ ）", o:["所有化学反应都放出热量","反应物总能量高于生成物总能量时，反应放热","需要加热才能发生的反应一定是吸热反应","断开化学键会放出能量"], a:1, tag:"化学反应与能量"},
+  {q:"下列反应中属于吸热反应的是（ ）", o:["木炭在氧气中燃烧","盐酸与 NaOH 溶液中和","Ba(OH)₂·8H₂O 与 NH₄Cl 的反应","锌与稀硫酸反应"], a:2, tag:"化学反应与能量"},
+  {q:"反应 N₂ + 3H₂ ⇌ 2NH₃（正反应放热），下列措施不能加快反应速率的是（ ）", o:["升高温度","增大压强","使用催化剂","降低温度"], a:3, tag:"化学反应速率"},
+  {q:"下列不属于化学平衡状态特征的是（ ）", o:["正、逆反应速率相等","各物质浓度保持不变","反应停止，不再进行","各物质含量保持不变"], a:2, tag:"化学平衡"},
+  {q:"反应 A(g) + 3B(g) ⇌ 2C(g)，缩小容器体积增大压强，平衡（ ）", o:["向正反应方向移动","向逆反应方向移动","不移动","无法判断"], a:0, tag:"化学平衡"},
+  {q:"下列关于甲烷的说法正确的是（ ）", o:["甲烷是平面正方形结构","甲烷能与氯气在光照下发生取代反应","甲烷能使酸性高锰酸钾溶液褪色","甲烷与氯气反应只生成一氯甲烷"], a:1, tag:"甲烷"},
+  {q:"乙烯使溴的四氯化碳溶液褪色，该反应的类型是（ ）", o:["取代反应","加成反应","氧化反应","聚合反应"], a:1, tag:"乙烯"},
+  {q:"关于苯的结构，下列说法正确的是（ ）", o:["含有三个独立的碳碳双键","六个碳原子和六个氢原子共平面，碳碳键完全相同","能使溴水因加成反应而褪色","分子式为 C₆H₁₂"], a:1, tag:"苯"},
+  {q:"下列关于乙醇的说法正确的是（ ）", o:["乙醇不能与水互溶","乙醇与钠反应生成氢气","乙醇不能发生氧化反应","乙醇的官能团是醛基"], a:1, tag:"乙醇"},
+  {q:"乙酸与乙醇在浓硫酸催化下加热，生成物主要是（ ）", o:["乙醛","乙酸乙酯","乙烯","乙醚"], a:1, tag:"乙酸"},
+  {q:"下列关于糖类的说法正确的是（ ）", o:["葡萄糖与果糖的分子式不同","蔗糖能发生银镜反应","淀粉和纤维素水解的最终产物都是葡萄糖","淀粉遇碘变蓝后加热不褪色"], a:2, tag:"基本营养物质"},
+  {q:"下列关于油脂的说法正确的是（ ）", o:["油脂属于高分子化合物","植物油能使溴水褪色，因其含碳碳双键","油脂不能发生水解反应","油脂是纯净物"], a:1, tag:"基本营养物质"},
+  {q:"蛋白质遇浓硝酸变黄，该现象称为（ ）", o:["盐析","变性（颜色反应）","水解","皂化"], a:1, tag:"基本营养物质"},
+  {q:"下列物质中，属于天然高分子化合物的是（ ）", o:["聚乙烯","淀粉","葡萄糖","油脂"], a:1, tag:"基本营养物质"},
+  {q:"工业上冶炼金属铝的方法是（ ）", o:["电解熔融 AlCl₃","电解熔融 Al₂O₃（加冰晶石）","用 CO 还原 Al₂O₃","用 H₂ 还原 Al₂O₃"], a:1, tag:"金属矿物"},
+  {q:"从海带中提取碘时，常用的氧化剂是（ ）", o:["氯水","稀硫酸","氢氧化钠","氯化钠"], a:0, tag:"海水资源"},
+  {q:"下列关于硅及其化合物的说法正确的是（ ）", o:["硅是良好的半导体材料","SiO₂ 能溶于水","硅酸是强酸","光导纤维的主要成分是硅"], a:0, tag:"硅及其化合物"},
+  {q:"下列做法不符合绿色化学理念的是（ ）", o:["用 SO₂ 漂白银耳使其变白","使用可降解塑料","工业尾气脱硫处理","垃圾分类回收利用"], a:0, tag:"环境保护"},
+  {q:"将 SO₂ 与 Cl₂ 按 1:1 的体积比混合后通入品红溶液，现象是（ ）", o:["褪色","不褪色","变红","产生白色沉淀"], a:1, tag:"硫及其化合物"},
+  {q:"下列物质中，不能由单质直接化合制得的是（ ）", o:["FeCl₃","FeCl₂","CuCl₂","HCl"], a:1, tag:"铁及其化合物"},
+  {q:"下列气体中，不能用排空气法收集的是（ ）", o:["NO","NO₂","NH₃","CO₂"], a:0, tag:"氮及其化合物"},
+  {q:"氨气的水溶液显碱性，其原因是（ ）", o:["NH₃ 与 H₂O 反应生成 NH₃·H₂O，电离出 OH⁻","NH₃ 本身是强碱","NH₃ 与水不发生反应","NH₃ 能电离出 H⁺"], a:0, tag:"氮及其化合物"},
+  {q:"常温下，下列金属遇浓硝酸发生钝化的是（ ）", o:["铜","铁","银","镁"], a:1, tag:"氮及其化合物"},
+  {q:"下列反应中属于放热反应的是（ ）", o:["碳与二氧化碳在高温下反应","灼热的炭与水蒸气反应","铝与氧化铁的铝热反应","碳酸钙高温分解"], a:2, tag:"化学反应与能量"},
+  {q:"向 H₂O₂ 溶液中加入少量 MnO₂，下列说法正确的是（ ）", o:["反应速率加快，O₂ 的产量增多","反应速率加快，O₂ 的产量不变","反应速率不变","MnO₂ 被消耗完"], a:1, tag:"化学反应速率"},
+  {q:"一定条件下，可逆反应达到平衡后，增大反应物浓度，平衡（ ）", o:["向正反应方向移动","向逆反应方向移动","不移动","无法判断"], a:0, tag:"化学平衡"},
+  {q:"下列物质中，不能使溴水因化学反应而褪色的是（ ）", o:["乙烯","乙炔","苯","二氧化硫"], a:2, tag:"烃的性质"},
+  {q:"甲烷与氯气在光照下发生取代反应，生成物中物质的量最多的是（ ）", o:["CH₃Cl","CH₂Cl₂","CHCl₃","HCl"], a:3, tag:"甲烷"},
+  {q:"下列关于乙烯的说法正确的是（ ）", o:["乙烯属于饱和烃","乙烯能使酸性 KMnO₄ 溶液褪色","乙烯不能发生加聚反应","乙烯的分子式为 C₂H₆"], a:1, tag:"乙烯"},
+  {q:"乙醇在铜催化下与氧气共热生成乙醛，该反应属于（ ）", o:["取代反应","氧化反应（催化氧化）","加成反应","消去反应"], a:1, tag:"乙醇"},
+  {q:"下列物质中，能与 NaHCO₃ 溶液反应放出 CO₂ 的是（ ）", o:["乙醇","乙酸","乙醛","乙酸乙酯"], a:1, tag:"乙酸"},
+  {q:"酯化反应中，浓硫酸的作用是（ ）", o:["催化剂和吸水剂","反应物之一","氧化剂","溶剂"], a:0, tag:"酯化反应"},
+  {q:"煤的干馏属于（ ）", o:["物理变化","化学变化","溶解过程","分馏过程"], a:1, tag:"资源利用"},
+  {q:"工业上生产普通玻璃的主要原料是（ ）", o:["纯碱、石灰石、石英砂","纯碱、黏土、石英砂","石灰石、黏土","石英砂、焦炭"], a:0, tag:"资源利用"},
+  {q:"下列关于原电池装置的说法正确的是（ ）", o:["原电池是把电能转化为化学能的装置","原电池中电子由负极经外电路流向正极","原电池的正极发生氧化反应","原电池中阳离子移向负极"], a:1, tag:"原电池"}
+]},
+
+{ id:"xx1", short:"选必一", name:"选择性必修一", sub:"化学反应原理：反应热·速率与平衡·水溶液·电化学", pool:[
+  {q:"下列关于反应热的说法正确的是（ ）", o:["放热反应都不需要加热即可发生","ΔH < 0 表示放热反应","焓变的大小与反应条件无关","反应热的大小与物质的状态无关"], a:1, tag:"反应热"},
+  {q:"热化学方程式 2H₂(g) + O₂(g) = 2H₂O(l) ΔH = -571.6 kJ·mol⁻¹ 表示（ ）", o:["每生成 1 mol H₂O(l) 放出 571.6 kJ 热量","2 mol H₂ 完全燃烧生成液态水放出 571.6 kJ 热量","4 g H₂ 燃烧放出 571.6 kJ 热量","该反应为吸热反应"], a:1, tag:"热化学方程式"},
+  {q:"已知 ①C(s)+O₂(g)=CO₂(g) ΔH₁；②CO(g)+½O₂(g)=CO₂(g) ΔH₂。则 C(s)+½O₂(g)=CO(g) 的 ΔH 为（ ）", o:["ΔH₁ - ΔH₂","ΔH₁ + ΔH₂","ΔH₂ - ΔH₁","2ΔH₁ - ΔH₂"], a:0, tag:"盖斯定律"},
+  {q:"下列关于化学反应速率的说法正确的是（ ）", o:["用不同物质表示同一反应的速率时数值一定相同","通常用单位时间内反应物浓度的减少或生成物浓度的增加来表示","固体颗粒的大小不影响反应速率","反应速率不随温度变化"], a:1, tag:"化学反应速率"},
+  {q:"密闭容器中反应 2SO₂(g)+O₂(g) ⇌ 2SO₃(g)，能说明已达到平衡的是（ ）", o:["SO₂ 已全部转化","SO₂、O₂、SO₃ 的浓度之比为 2:1:2","容器内压强不再变化","反应已经停止"], a:2, tag:"化学平衡"},
+  {q:"关于化学平衡常数 K，下列说法正确的是（ ）", o:["K 与温度无关","K 只与温度有关，升温时放热反应的 K 减小","K 随压强增大而增大","K 由起始浓度决定"], a:1, tag:"平衡常数"},
+  {q:"反应 N₂(g)+3H₂(g) ⇌ 2NH₃(g) ΔH < 0，为提高 NH₃ 的产率，应采取的条件是（ ）", o:["高温高压","低温高压","低温低压","高温低压"], a:1, tag:"平衡移动"},
+  {q:"下列物质中属于弱电解质的是（ ）", o:["NaCl","CH₃COOH","蔗糖","稀硫酸"], a:1, tag:"弱电解质"},
+  {q:"0.1 mol·L⁻¹ 盐酸的 pH 为（ ）", o:["1","2","0.1","13"], a:0, tag:"pH 计算"},
+  {q:"常温下把 pH = 2 的盐酸稀释 1000 倍，所得溶液的 pH 约为（ ）", o:["3","5","4","7"], a:1, tag:"pH 计算"},
+  {q:"常温下水的离子积 Kw 为（ ）", o:["1×10⁻¹⁴","1×10⁻⁷","1×10⁻¹⁰","1"], a:0, tag:"水的电离"},
+  {q:"下列溶液呈碱性的是（ ）", o:["NaCl 溶液","NH₄Cl 溶液","CH₃COONa 溶液","NaHSO₄ 溶液"], a:2, tag:"盐类水解"},
+  {q:"盐类水解的实质是（ ）", o:["盐电离出的离子与水电离出的 H⁺ 或 OH⁻ 结合生成弱电解质","盐与水发生了氧化还原反应","盐的溶解度减小","水的电离被完全抑制"], a:0, tag:"盐类水解"},
+  {q:"常温下，pH = 3 的 CH₃COOH 溶液与 pH = 11 的 NaOH 溶液等体积混合，所得溶液（ ）", o:["呈中性","呈酸性","呈碱性","无法判断"], a:1, tag:"酸碱中和"},
+  {q:"关于 AgCl 的沉淀溶解平衡，下列说法正确的是（ ）", o:["加入 NaCl 固体，AgCl 的 Ksp 减小","加入少量 AgNO₃ 固体，AgCl 的溶解度减小","升高温度，Ksp 一定不变","加水稀释，Ksp 增大"], a:1, tag:"沉淀溶解平衡"},
+  {q:"下列关于原电池的说法正确的是（ ）", o:["负极发生还原反应","电子由负极经外电路流向正极","正极的质量一定增加","溶液中阳离子移向负极"], a:1, tag:"原电池"},
+  {q:"铜锌稀硫酸原电池中，锌电极（ ）", o:["是正极","发生氧化反应，逐渐溶解","表面有气泡产生","是阴极"], a:1, tag:"原电池"},
+  {q:"电解饱和食盐水时，阳极产物是（ ）", o:["H₂","Cl₂","NaOH","O₂"], a:1, tag:"电解池"},
+  {q:"电解精炼铜时，粗铜应作（ ）", o:["阳极","阴极","电解质溶液","盐桥"], a:0, tag:"电解应用"},
+  {q:"钢铁发生吸氧腐蚀时，正极的电极反应式为（ ）", o:["Fe - 2e⁻ = Fe²⁺","2H₂O + O₂ + 4e⁻ = 4OH⁻","2H⁺ + 2e⁻ = H₂↑","Fe - 3e⁻ = Fe³⁺"], a:1, tag:"金属腐蚀"},
+  {q:"下列方法不能有效防止钢铁腐蚀的是（ ）", o:["表面镀锌","连接锌块作牺牲阳极","镀锡层破损后继续使用","表面涂刷油漆"], a:2, tag:"金属防护"},
+  {q:"氢氧燃料电池中，通入氢气的电极是（ ）", o:["正极","负极","阴极","无法确定"], a:1, tag:"化学电源"},
+  {q:"下列反应在任何温度下都能自发进行的是（ ）", o:["ΔH > 0，ΔS > 0","ΔH < 0，ΔS < 0","ΔH < 0，ΔS > 0","ΔH > 0，ΔS < 0"], a:2, tag:"反应方向"},
+  {q:"对于放热的可逆反应，下列说法正确的是（ ）", o:["升高温度，正反应速率增大、逆反应速率减小","升高温度，正、逆反应速率均增大，平衡向逆反应方向移动","使用催化剂可提高反应物的平衡转化率","催化剂能改变平衡常数"], a:1, tag:"平衡移动"},
+  {q:"已知 H₂(g) + Cl₂(g) = 2HCl(g) ΔH = -184.6 kJ·mol⁻¹，则 1 mol H₂ 与 1 mol Cl₂ 完全反应放出的热量为（ ）", o:["184.6 kJ","92.3 kJ","369.2 kJ","无法确定"], a:0, tag:"反应热"},
+  {q:"燃烧热是指（ ）", o:["1 mol 纯物质完全燃烧生成稳定氧化物时放出的热量","任意量物质燃烧时放出的热量","生成气态水时放出的热量","酸碱中和时放出的热量"], a:0, tag:"燃烧热"},
+  {q:"中和热测定实验中使用环形玻璃搅拌棒，目的是（ ）", o:["使反应物充分混合、加快反应并减少热量损失","增大反应放出的热量","起催化剂作用","防止液体溅出"], a:0, tag:"中和热"},
+  {q:"反应 2A(g) + B(g) ⇌ 3C(g)，保持体积不变充入氦气，反应速率（ ）", o:["加快","减慢","不变","无法判断"], a:2, tag:"化学反应速率"},
+  {q:"下列措施能同时加快正、逆反应速率的是（ ）", o:["缩小容器体积增大压强","降低温度","减少生成物浓度","增大生成物浓度"], a:0, tag:"化学反应速率"},
+  {q:"反应 H₂(g) + I₂(g) ⇌ 2HI(g)，缩小容器体积增大压强，平衡（ ）", o:["向正反应方向移动","向逆反应方向移动","不移动","无法判断"], a:2, tag:"平衡移动"},
+  {q:"用浓度商 Q 与平衡常数 K 判断反应方向，当 Q < K 时（ ）", o:["反应向正反应方向进行","反应向逆反应方向进行","反应处于平衡状态","无法判断"], a:0, tag:"平衡常数"},
+  {q:"0.1 mol·L⁻¹ CH₃COOH 溶液中，下列关系正确的是（ ）", o:["c(H⁺) = 0.1 mol·L⁻¹","c(H⁺) < 0.1 mol·L⁻¹","c(H⁺) > 0.1 mol·L⁻¹","c(OH⁻) > c(H⁺)"], a:1, tag:"弱电解质"},
+  {q:"常温下 pH = 12 的 NaOH 溶液中，c(OH⁻) 为（ ）", o:["1×10⁻² mol·L⁻¹","1×10⁻¹² mol·L⁻¹","2 mol·L⁻¹","0.12 mol·L⁻¹"], a:0, tag:"pH 计算"},
+  {q:"将 pH = 2 的盐酸与 pH = 12 的 NaOH 溶液等体积混合，所得溶液（ ）", o:["呈中性","呈酸性","呈碱性","无法判断"], a:0, tag:"酸碱中和"},
+  {q:"下列离子中，因水解而使溶液呈酸性的是（ ）", o:["Fe³⁺","Cl⁻","Na⁺","SO₄²⁻"], a:0, tag:"盐类水解"},
+  {q:"配制 FeCl₃ 溶液时加入少量盐酸，目的是（ ）", o:["抑制 Fe³⁺ 水解","促进 Fe³⁺ 水解","增大 Fe³⁺ 浓度","防止 Fe³⁺ 被还原"], a:0, tag:"盐类水解"},
+  {q:"滴定管读数时，若滴定前尖嘴处有气泡、滴定后气泡消失，则测得待测液浓度（ ）", o:["偏高","偏低","无影响","无法判断"], a:0, tag:"酸碱中和滴定"},
+  {q:"在铁制品表面镀锌，铁制品应作（ ）", o:["阴极","阳极","电解质溶液","电源正极"], a:0, tag:"电解应用"},
+  {q:"用惰性电极电解 CuSO₄ 溶液，一段时间后溶液的 pH（ ）", o:["增大","减小","不变","先增大后减小"], a:1, tag:"电解池"},
+  {q:"碱性氢氧燃料电池中，负极的电极反应式为（ ）", o:["H₂ - 2e⁻ = 2H⁺","H₂ + 2OH⁻ - 2e⁻ = 2H₂O","O₂ + 2H₂O + 4e⁻ = 4OH⁻","2H⁺ + 2e⁻ = H₂↑"], a:1, tag:"化学电源"},
+  {q:"下列过程中熵增加的是（ ）", o:["水结成冰","气体液化","碳酸氢铵分解生成三种气体","氯化钠从溶液中结晶"], a:2, tag:"反应方向"}
+]},
+
+{ id:"xx2", short:"选必二", name:"选择性必修二", sub:"物质结构与性质：原子结构·分子结构·晶体结构", pool:[
+  {q:"下列能级中能量最高的是（ ）", o:["3s","3p","3d","4s"], a:2, tag:"能层与能级"},
+  {q:"基态铁原子（Z = 26）的价电子排布式为（ ）", o:["3d⁶4s²","3d⁸","4s²4p⁶","3d⁵4s¹"], a:0, tag:"电子排布"},
+  {q:"下列元素中第一电离能最大的是（ ）", o:["Na","Mg","Al","Si"], a:3, tag:"电离能"},
+  {q:"下列元素中电负性最大的是（ ）", o:["F","O","N","Cl"], a:0, tag:"电负性"},
+  {q:"下列分子中属于非极性分子的是（ ）", o:["H₂O","NH₃","CO₂","HCl"], a:2, tag:"分子极性"},
+  {q:"下列关于 σ 键和 π 键的说法正确的是（ ）", o:["σ 键是原子轨道头碰头重叠形成，π 键是肩并肩重叠形成","π 键的稳定性一般比 σ 键强","单键中一定含有 π 键","乙烯分子中只含 σ 键"], a:0, tag:"共价键"},
+  {q:"下列分子中中心原子采取 sp³ 杂化的是（ ）", o:["CH₄","BF₃","BeCl₂","CO₂"], a:0, tag:"杂化轨道"},
+  {q:"用价层电子对互斥理论判断，H₂O 分子的空间结构为（ ）", o:["直线形","平面三角形","V 形（角形）","正四面体形"], a:2, tag:"分子空间结构"},
+  {q:"NH₃ 分子中 H—N—H 的键角约为（ ）", o:["109.5°","107°","120°","180°"], a:1, tag:"键参数"},
+  {q:"下列关于氢键的说法正确的是（ ）", o:["氢键是一种化学键","氢键使水的沸点比 H₂S 高","氢键只能存在于分子内","氢键的强度比共价键大"], a:1, tag:"分子间作用力"},
+  {q:"下列事实与氢键无关的是（ ）", o:["冰的密度比水小","乙醇与水互溶","HF 的沸点比 HCl 高","金刚石的硬度很大"], a:3, tag:"氢键"},
+  {q:"下列物质中属于共价晶体（原子晶体）的是（ ）", o:["NaCl","金刚石","干冰","铜"], a:1, tag:"晶体类型"},
+  {q:"下列物质中属于离子晶体且熔点很高的是（ ）", o:["MgO","HCl","CO₂","I₂"], a:0, tag:"离子晶体"},
+  {q:"金属晶体中，金属阳离子与自由电子之间的强烈作用称为（ ）", o:["离子键","金属键","共价键","氢键"], a:1, tag:"金属晶体"},
+  {q:"干冰升华时，克服的作用力是（ ）", o:["共价键","分子间作用力","离子键","金属键"], a:1, tag:"分子晶体"},
+  {q:"NaCl 晶胞中，每个 Na⁺ 周围最近且距离相等的 Cl⁻ 数目为（ ）", o:["4","6","8","12"], a:1, tag:"晶胞"},
+  {q:"按均摊法，立方晶胞顶点上的微粒被多少个晶胞共用（ ）", o:["2","4","8","12"], a:2, tag:"晶胞"},
+  {q:"下列各组微粒中，核外电子排布相同的是（ ）", o:["Na⁺ 与 Cl⁻","F⁻ 与 Ne","Mg²⁺ 与 Ar","S²⁻ 与 Cl⁻"], a:1, tag:"微粒结构"},
+  {q:"关于 s 电子云，下列说法正确的是（ ）", o:["呈球形对称","呈哑铃形","具有方向性","表示电子的运动轨迹"], a:0, tag:"电子云"},
+  {q:"下列物质熔点由高到低的顺序正确的是（ ）", o:["金刚石 > NaCl > 冰","冰 > NaCl > 金刚石","NaCl > 金刚石 > 冰","冰 > 金刚石 > NaCl"], a:0, tag:"晶体性质比较"},
+  {q:"NH₄⁺ 中存在的化学键类型是（ ）", o:["只有离子键","只有共价键","共价键和配位键","离子键和配位键"], a:2, tag:"配位键"},
+  {q:"下列分子中存在手性碳原子的是（ ）", o:["CH₃CH₂OH","CH₃CH(OH)CH₂CH₃","CH₂Cl₂","CH₃CH₃"], a:1, tag:"手性分子"},
+  {q:"根据相似相溶规律，下列物质易溶于水的是（ ）", o:["I₂","苯","乙醇","四氯化碳"], a:2, tag:"溶解性"},
+  {q:"元素周期表中，s 区元素包括（ ）", o:["第 ⅠA、ⅡA 族","第 ⅢA～ⅦA 族","全部过渡元素","稀有气体元素"], a:0, tag:"周期表分区"},
+  {q:"基态铬原子（Cr，Z = 24）的价电子排布式为（ ）", o:["3d⁴4s²","3d⁵4s¹","3d⁶","3d³4s²"], a:1, tag:"电子排布"},
+  {q:"同周期元素从左到右，原子半径的变化趋势是（ ）", o:["逐渐增大","逐渐减小","保持不变","先增大后减小"], a:1, tag:"原子半径"},
+  {q:"下列分子中只含非极性共价键的是（ ）", o:["H₂","HCl","H₂O","NH₃"], a:0, tag:"共价键"},
+  {q:"BF₃ 分子的空间结构是（ ）", o:["平面三角形","三角锥形","正四面体形","直线形"], a:0, tag:"分子空间结构"},
+  {q:"SO₂ 分子的空间结构是（ ）", o:["直线形","V 形","平面三角形","正四面体形"], a:1, tag:"分子空间结构"},
+  {q:"下列分子中键角最大的是（ ）", o:["H₂O","NH₃","CH₄","CO₂"], a:3, tag:"键参数"},
+  {q:"C₂H₄ 分子中碳原子的杂化方式是（ ）", o:["sp 杂化","sp² 杂化","sp³ 杂化","sp³d 杂化"], a:1, tag:"杂化轨道"},
+  {q:"与 CO₂ 互为等电子体的是（ ）", o:["N₂O","SO₂","H₂O","CH₄"], a:0, tag:"等电子体"},
+  {q:"下列晶体熔化时需要破坏共价键的是（ ）", o:["冰","干冰","金刚石","氯化钠"], a:2, tag:"晶体类型"},
+  {q:"下列晶体中属于分子晶体的是（ ）", o:["二氧化硅","冰","氯化钠","铁"], a:1, tag:"分子晶体"},
+  {q:"SiO₂ 晶体中，每个硅原子与几个氧原子成键（ ）", o:["2","4","6","8"], a:1, tag:"共价晶体"},
+  {q:"石墨晶体中，层与层之间的作用力是（ ）", o:["共价键","分子间作用力","离子键","金属键"], a:1, tag:"混合型晶体"},
+  {q:"面心立方晶胞中，位于面心的微粒被几个晶胞共用（ ）", o:["2","4","8","12"], a:0, tag:"晶胞"},
+  {q:"下列氢化物中沸点最高的是（ ）", o:["HF","HCl","HBr","HI"], a:0, tag:"氢键"},
+  {q:"配合物 [Cu(NH₃)₄]SO₄ 中，中心离子是（ ）", o:["Cu²⁺","NH₃","SO₄²⁻","Cu"], a:0, tag:"配合物"},
+  {q:"下列元素中，价电子排布为 ns²np⁵ 的是（ ）", o:["卤素","碱金属","稀有气体","氧族元素"], a:0, tag:"电子排布"},
+  {q:"冰的密度比水小，主要原因是（ ）", o:["氢键使水分子形成空间网状结构，空隙较大","冰中分子间作用力消失","冰中水分子排列更紧密","冰中不存在氢键"], a:0, tag:"氢键"},
+  {q:"下列物质中，熔点最低的是（ ）", o:["NaCl","MgO","冰","金刚石"], a:2, tag:"晶体性质比较"}
+]},
+
+{ id:"xx3", short:"选必三", name:"选择性必修三", sub:"有机化学基础：烃与卤代烃·含氧衍生物·有机合成·营养物质", pool:[
+  {q:"分子式为 C₄H₁₀ 的烷烃有几种同分异构体（ ）", o:["2 种","3 种","4 种","5 种"], a:0, tag:"同分异构"},
+  {q:"分子式为 C₂H₆O 的有机物有几种结构（ ）", o:["1 种","2 种","3 种","4 种"], a:1, tag:"同分异构"},
+  {q:"CH₃CH(CH₃)CH₂CH₃ 的系统名称是（ ）", o:["2-甲基丁烷","3-甲基丁烷","2-甲基丙烷","正戊烷"], a:0, tag:"系统命名"},
+  {q:"下列物质中属于芳香烃的是（ ）", o:["苯","环己烷","乙醇","苯酚"], a:0, tag:"芳香烃"},
+  {q:"实验室用乙醇制乙烯时，浓硫酸的作用是（ ）", o:["催化剂和脱水剂","只作催化剂","氧化剂","溶剂"], a:0, tag:"乙烯的制备"},
+  {q:"乙炔分子中碳原子的杂化方式是（ ）", o:["sp 杂化","sp² 杂化","sp³ 杂化","不杂化"], a:0, tag:"炔烃"},
+  {q:"苯的硝化反应中，浓硫酸的作用是（ ）", o:["催化剂和吸水剂","氧化剂","还原剂","溶剂"], a:0, tag:"苯的衍生物"},
+  {q:"下列反应属于取代反应的是（ ）", o:["乙烯使溴水褪色","苯与液溴在 FeBr₃ 催化下反应","乙醛与新制 Cu(OH)₂ 悬浊液共热","乙炔的燃烧"], a:1, tag:"反应类型"},
+  {q:"溴乙烷与 NaOH 水溶液共热，主要发生的反应是（ ）", o:["取代（水解）反应","消去反应","加成反应","氧化反应"], a:0, tag:"卤代烃"},
+  {q:"溴乙烷与 NaOH 的乙醇溶液共热，主要产物是（ ）", o:["乙醇","乙烯","乙醚","乙醛"], a:1, tag:"卤代烃"},
+  {q:"下列物质中能与钠反应放出氢气的是（ ）", o:["乙醚","乙醇","乙烷","乙酸乙酯"], a:1, tag:"醇"},
+  {q:"苯酚遇 FeCl₃ 溶液显（ ）", o:["蓝色","紫色","红色","绿色"], a:1, tag:"酚"},
+  {q:"苯酚的酸性比碳酸（ ）", o:["强","弱","相同","无法比较"], a:1, tag:"酚"},
+  {q:"乙醛与新制氢氧化铜悬浊液共热，现象是（ ）", o:["生成红色沉淀","生成银镜","溶液变蓝","无明显变化"], a:0, tag:"醛"},
+  {q:"下列物质能发生银镜反应的是（ ）", o:["丙酮","乙醛","乙酸","乙醇"], a:1, tag:"醛"},
+  {q:"乙酸与碳酸钠溶液反应的现象是（ ）", o:["产生气泡","生成沉淀","溶液变黄","无明显现象"], a:0, tag:"羧酸"},
+  {q:"乙酸乙酯在稀硫酸中加热，发生的反应是（ ）", o:["水解反应","加成反应","消去反应","聚合反应"], a:0, tag:"酯"},
+  {q:"实现乙醇转化为乙醛，可选用的试剂或条件是（ ）", o:["O₂/Cu 催化氧化或酸性 KMnO₄ 溶液","溴水","NaOH 溶液","氢气"], a:0, tag:"有机合成"},
+  {q:"鉴别乙醇和乙酸，可选用（ ）", o:["紫色石蕊试液","蒸馏水","苯","溴水"], a:0, tag:"鉴别"},
+  {q:"葡萄糖分子中含有的官能团是（ ）", o:["羟基和醛基","只有羟基","羧基","酯基"], a:0, tag:"糖类"},
+  {q:"油脂在碱性条件下的水解反应称为（ ）", o:["皂化反应","酯化反应","加成反应","硝化反应"], a:0, tag:"油脂"},
+  {q:"蛋白质水解的最终产物是（ ）", o:["氨基酸","葡萄糖","脂肪酸","甘油"], a:0, tag:"蛋白质"},
+  {q:"聚乙烯是由乙烯经哪类反应制得的（ ）", o:["加聚反应","缩聚反应","取代反应","消去反应"], a:0, tag:"高分子"},
+  {q:"某有机物完全燃烧只生成 CO₂ 和 H₂O，则该有机物（ ）", o:["一定含 C、H、O 三种元素","一定含 C、H，可能含 O","只含 C、H 两种元素","无法判断组成"], a:1, tag:"元素分析"},
+  {q:"下列各组物质中互为同系物的是（ ）", o:["甲烷与乙烯","甲烷与丙烷","乙醇与乙醚","乙烯与乙炔"], a:1, tag:"同系物"},
+  {q:"下列物质中与 CH₃CH₂CH₂OH 互为同分异构体的是（ ）", o:["CH₃CH(OH)CH₃","CH₃CH₂CH₃","CH₃COOH","CH₃CHO"], a:0, tag:"同分异构"},
+  {q:"分子式为 C₃H₆ 的烃可能是（ ）", o:["只有丙烯","丙烯或环丙烷","只有丙烷","丙炔"], a:1, tag:"烃的组成"},
+  {q:"下列各烃中，一氯代物只有一种的是（ ）", o:["甲烷","乙烷","丙烷","正丁烷"], a:0, tag:"同分异构"},
+  {q:"下列反应属于加成反应的是（ ）", o:["乙烯与水在催化剂作用下生成乙醇","甲烷与氯气在光照下反应","苯的硝化反应","乙酸乙酯的水解"], a:0, tag:"反应类型"},
+  {q:"苯不能使酸性 KMnO₄ 溶液褪色，说明苯分子中（ ）", o:["不存在碳碳双键","含有三个碳碳双键","属于饱和烃","含有醛基"], a:0, tag:"苯的结构"},
+  {q:"下列物质中，既能发生取代反应又能发生消去反应的是（ ）", o:["溴乙烷","甲烷","苯","乙酸"], a:0, tag:"卤代烃"},
+  {q:"乙醇在浓硫酸作用下 170 ℃ 脱水生成乙烯，该反应属于（ ）", o:["消去反应","取代反应","加成反应","氧化反应"], a:0, tag:"醇"},
+  {q:"下列物质中，遇 FeCl₃ 溶液显紫色的是（ ）", o:["苯酚","苯","乙醇","乙酸"], a:0, tag:"酚"},
+  {q:"检验有机物中醛基常用的试剂是（ ）", o:["银氨溶液","溴水","紫色石蕊试液","NaHCO₃ 溶液"], a:0, tag:"醛"},
+  {q:"1 mol 乙醛与足量银氨溶液完全反应，生成银的物质的量为（ ）", o:["1 mol","2 mol","3 mol","4 mol"], a:1, tag:"醛"},
+  {q:"羧酸与醇反应生成酯和水的反应属于（ ）", o:["酯化反应（取代反应）","加成反应","消去反应","加聚反应"], a:0, tag:"羧酸"},
+  {q:"分子式为 C₂H₄O₂ 且能与 NaHCO₃ 反应放出气体的有机物是（ ）", o:["乙酸","甲酸甲酯","乙醇","乙醛"], a:0, tag:"羧酸"},
+  {q:"下列关于蛋白质的说法正确的是（ ）", o:["蛋白质遇重金属盐会发生变性","蛋白质不能水解","蛋白质属于小分子化合物","蛋白质遇浓硝酸变蓝"], a:0, tag:"蛋白质"},
+  {q:"下列关于淀粉的说法正确的是（ ）", o:["淀粉属于多糖，水解的最终产物是葡萄糖","淀粉能使溴水褪色","淀粉不能发生水解","淀粉属于单糖"], a:0, tag:"糖类"},
+  {q:"下列有关油脂组成的说法正确的是（ ）", o:["油脂属于酯类化合物","油脂属于高分子化合物","油脂不能水解","油脂都是固态的"], a:0, tag:"油脂"},
+  {q:"高分子化合物中重复出现的基本结构单元称为（ ）", o:["链节","单体","聚合度","官能团"], a:0, tag:"高分子"},
+  {q:"CH₃CH₂CH₂CH₃ 与 CH₃CH(CH₃)₂ 的关系是（ ）", o:["同分异构体","同系物","同种物质","同位素"], a:0, tag:"同分异构"}
+]}
+];
+
+/* ===== 高考常考题型扩展：判断题（正确 / 错误）与选择题 ===== */
+const EXTRA_QUESTIONS = {
+  "bx1": [
+    {q:"分散质粒子直径在 1～100 nm 之间的分散系属于胶体。", o:["正确","错误"], a:0, t:"判断", tag:"胶体"},
+    {q:"铜能导电，所以铜是电解质。", o:["正确","错误"], a:1, t:"判断", tag:"电解质"},
+    {q:"离子方程式 H⁺+OH⁻=H₂O 可以表示所有强酸与强碱之间的中和反应。", o:["正确","错误"], a:1, t:"判断", tag:"离子反应"},
+    {q:"有单质参加的反应一定是氧化还原反应。", o:["正确","错误"], a:1, t:"判断", tag:"氧化还原"},
+    {q:"氧化还原反应中，还原剂被氧化，发生氧化反应。", o:["正确","错误"], a:0, t:"判断", tag:"氧化还原"},
+    {q:"将金属钠投入 CuSO₄ 溶液中，可以置换出铜。", o:["正确","错误"], a:1, t:"判断", tag:"钠及其化合物"},
+    {q:"Na₂O₂ 可用作供氧剂，因为它与 CO₂、H₂O 反应都能生成 O₂。", o:["正确","错误"], a:0, t:"判断", tag:"钠及其化合物"},
+    {q:"干燥的氯气不能使干燥的有色布条褪色。", o:["正确","错误"], a:0, t:"判断", tag:"氯及其化合物"},
+    {q:"铁与稀盐酸反应生成 FeCl₃。", o:["正确","错误"], a:1, t:"判断", tag:"铁及其化合物"},
+    {q:"Fe³⁺ 遇 KSCN 溶液变红，可用于检验 Fe³⁺。", o:["正确","错误"], a:0, t:"判断", tag:"铁及其化合物"},
+    {q:"1 mol 任何物质所含的粒子数都约为 6.02×10²³。", o:["正确","错误"], a:1, t:"判断", tag:"物质的量"},
+    {q:"标准状况下，1 mol 任何物质的体积都约为 22.4 L。", o:["正确","错误"], a:1, t:"判断", tag:"气体摩尔体积"},
+    {q:"配制一定物质的量浓度的溶液时，容量瓶用蒸馏水洗净后必须干燥才能使用。", o:["正确","错误"], a:1, t:"判断", tag:"化学实验"},
+    {q:"定容时俯视刻度线，会使所配溶液的浓度偏低。", o:["正确","错误"], a:1, t:"判断", tag:"化学实验"},
+    {q:"原子最外层电子数小于 4 的元素一定是金属元素。", o:["正确","错误"], a:1, t:"判断", tag:"原子结构"},
+    {q:"同周期元素从左到右，金属性逐渐减弱。", o:["正确","错误"], a:0, t:"判断", tag:"元素周期律"},
+    {q:"含有离子键的化合物一定是离子化合物。", o:["正确","错误"], a:0, t:"判断", tag:"化学键"},
+    {q:"共价化合物中一定不含离子键。", o:["正确","错误"], a:0, t:"判断", tag:"化学键"},
+    {q:"非金属元素之间只能形成共价键。", o:["正确","错误"], a:1, t:"判断", tag:"化学键"},
+    {q:"生铁和钢都是铁碳合金，生铁的含碳量比钢高。", o:["正确","错误"], a:0, t:"判断", tag:"金属材料"},
+    {q:"设 NA 为阿伏加德罗常数的值，下列说法正确的是（ ）", o:["1.6 g 甲烷中含有的分子数为 0.1NA","1 mol 乙烯中含碳碳双键数为 2NA","0.1 mol Cl₂ 与足量 NaOH 溶液反应转移的电子数为 0.2NA","1 L 0.1 mol·L⁻¹ CH₃COOH 溶液中含 H⁺ 数为 0.1NA"], a:0, tag:"阿伏加德罗常数"},
+    {q:"下列反应的离子方程式书写正确的是（ ）", o:["钠与水：Na+2H₂O=Na⁺+2OH⁻+H₂↑","碳酸钙与盐酸：CaCO₃+2H⁺=Ca²⁺+CO₂↑+H₂O","铁与稀硫酸：2Fe+6H⁺=2Fe³⁺+3H₂↑","氢氧化钡与稀硫酸：Ba²⁺+OH⁻+H⁺+SO₄²⁻=BaSO₄↓+H₂O"], a:1, tag:"离子方程式"},
+    {q:"下列各组离子在指定溶液中能大量共存的是（ ）", o:["强酸性溶液中：K⁺、Na⁺、SO₄²⁻、HCO₃⁻","含大量 Fe³⁺ 的溶液中：Na⁺、Cl⁻、SCN⁻、NO₃⁻","无色溶液中：Cu²⁺、K⁺、Cl⁻、NO₃⁻","强碱性溶液中：Na⁺、K⁺、Cl⁻、NO₃⁻"], a:3, tag:"离子共存"},
+    {q:"除去下列物质中的杂质，所选试剂与方法正确的是（ ）", o:["除去 CO₂ 中的 HCl：通过饱和 Na₂CO₃ 溶液","除去 NaCl 溶液中的 Na₂CO₃：加入适量稀硫酸","除去 FeCl₂ 溶液中的 FeCl₃：加入足量铁粉后过滤","除去 NaHCO₃ 固体中的 Na₂CO₃：加热"], a:2, tag:"物质的除杂"},
+    {q:"配制一定物质的量浓度的溶液，下列操作正确的是（ ）", o:["称量 NaOH 固体时放在纸片上称量","固体溶解后立即转移至容量瓶","定容时加水超过刻度线，用胶头滴管吸出多余液体","定容、摇匀后发现液面略低于刻度线，不再加水"], a:3, tag:"化学实验"},
+    {q:"下列有关钠及其化合物的说法正确的是（ ）", o:["Na₂O 与 Na₂O₂ 都属于碱性氧化物","NaHCO₃ 的热稳定性比 Na₂CO₃ 强","等质量的 Na₂CO₃ 与 NaHCO₃ 分别与足量盐酸反应，NaHCO₃ 放出的 CO₂ 多","钠与氧气反应只能生成 Na₂O"], a:2, tag:"钠及其化合物"},
+    {q:"下列事实不能说明非金属性 Cl > S 的是（ ）", o:["HCl 的稳定性比 H₂S 强","HClO₄ 的酸性比 H₂SO₄ 强","Cl₂ 能与 H₂S 反应生成 S","盐酸的酸性比氢硫酸强"], a:3, tag:"元素周期律"},
+    {q:"下列关于化学键的说法正确的是（ ）", o:["离子化合物中一定含有金属元素","共价化合物中一定含有非金属元素","含有共价键的化合物一定是共价化合物","稀有气体分子中存在共价键"], a:1, tag:"化学键"},
+    {q:"下列实验操作符合安全规范的是（ ）", o:["用嘴吹灭酒精灯","稀释浓硫酸时将水沿器壁慢慢注入浓硫酸中","闻气体气味时用手在瓶口轻轻扇动","给试管中的液体加热时试管口对着自己"], a:2, tag:"实验安全"},
+    {q:"下列物质间的转化不能一步实现的是（ ）", o:["Na → Na₂O₂","Fe → FeCl₂","Al₂O₃ → Al(OH)₃","Cl₂ → HClO"], a:2, tag:"物质转化"},
+  ],
+  "bx2": [
+    {q:"硫在空气中燃烧生成 SO₃。", o:["正确","错误"], a:1, t:"判断", tag:"硫及其化合物"},
+    {q:"SO₂ 能使酸性 KMnO₄ 溶液褪色，体现的是 SO₂ 的漂白性。", o:["正确","错误"], a:1, t:"判断", tag:"硫及其化合物"},
+    {q:"浓硫酸具有吸水性，可用于干燥 SO₂。", o:["正确","错误"], a:0, t:"判断", tag:"硫及其化合物"},
+    {q:"常温下铁与浓硫酸不发生反应，所以可用铁制容器盛装浓硫酸。", o:["正确","错误"], a:1, t:"判断", tag:"硫及其化合物"},
+    {q:"氨气密度比空气小，可用向下排空气法收集。", o:["正确","错误"], a:0, t:"判断", tag:"氮及其化合物"},
+    {q:"铵盐受热都易分解。", o:["正确","错误"], a:0, t:"判断", tag:"氮及其化合物"},
+    {q:"硝酸与金属反应一般不放出氢气。", o:["正确","错误"], a:0, t:"判断", tag:"氮及其化合物"},
+    {q:"所有燃烧反应都是放热反应。", o:["正确","错误"], a:0, t:"判断", tag:"化学反应与能量"},
+    {q:"需要加热才能发生的反应一定是吸热反应。", o:["正确","错误"], a:1, t:"判断", tag:"化学反应与能量"},
+    {q:"化学反应中的能量变化都表现为热量的变化。", o:["正确","错误"], a:1, t:"判断", tag:"化学反应与能量"},
+    {q:"使用催化剂能改变反应的焓变。", o:["正确","错误"], a:1, t:"判断", tag:"化学反应与能量"},
+    {q:"增大反应物浓度，反应速率一定加快。", o:["正确","错误"], a:1, t:"判断", tag:"化学反应速率"},
+    {q:"化学平衡状态时，正、逆反应速率相等且不为零。", o:["正确","错误"], a:0, t:"判断", tag:"化学平衡"},
+    {q:"可逆反应达到平衡后，改变外界条件，平衡一定发生移动。", o:["正确","错误"], a:1, t:"判断", tag:"化学平衡"},
+    {q:"甲烷不能使酸性 KMnO₄ 溶液褪色。", o:["正确","错误"], a:0, t:"判断", tag:"甲烷"},
+    {q:"乙烯和苯都能使溴水褪色，且褪色原因相同。", o:["正确","错误"], a:1, t:"判断", tag:"烃的性质"},
+    {q:"乙酸能与 Na₂CO₃ 溶液反应放出 CO₂，说明乙酸酸性比碳酸强。", o:["正确","错误"], a:0, t:"判断", tag:"乙酸"},
+    {q:"酯化反应中，羧酸脱去羟基、醇脱去氢。", o:["正确","错误"], a:0, t:"判断", tag:"酯化反应"},
+    {q:"淀粉和纤维素互为同分异构体。", o:["正确","错误"], a:1, t:"判断", tag:"基本营养物质"},
+    {q:"蛋白质的盐析是可逆过程，变性是不可逆过程。", o:["正确","错误"], a:0, t:"判断", tag:"基本营养物质"},
+    {q:"原电池中，较活泼的金属一定作负极。", o:["正确","错误"], a:1, t:"判断", tag:"原电池"},
+    {q:"设 NA 为阿伏加德罗常数的值，下列叙述正确的是（ ）", o:["1 mol 乙烯中含碳碳双键数为 2NA","标准状况下 2.24 L SO₂ 中含氧原子数为 0.2NA","0.1 mol Cl₂ 与足量 NaOH 溶液反应转移电子数为 0.2NA","1 L 0.1 mol·L⁻¹ 氨水中含 OH⁻ 数为 0.1NA"], a:1, tag:"阿伏加德罗常数"},
+    {q:"下列关于氯、硫化合物的离子方程式书写正确的是（ ）", o:["氯气与水：Cl₂+H₂O=2H⁺+Cl⁻+ClO⁻","二氧化硫与氢氧化钠：SO₂+2OH⁻=SO₄²⁻+H₂O","铜与浓硫酸共热：Cu+2H₂SO₄(浓)=Cu²⁺+SO₄²⁻+SO₂↑+2H₂O","氨水与盐酸：NH₃·H₂O+H⁺=NH₄⁺+H₂O"], a:3, tag:"离子方程式"},
+    {q:"下列关于有机物的说法正确的是（ ）", o:["甲烷、乙烯、苯都属于饱和烃","乙烯和苯都能发生加成反应","乙醇、乙酸都能与 NaHCO₃ 溶液反应","淀粉、油脂都属于高分子化合物"], a:1, tag:"有机化合物"},
+    {q:"下列除杂方法正确的是（ ）", o:["除去乙烷中的乙烯：通入酸性 KMnO₄ 溶液","除去乙酸乙酯中的乙酸：用 NaOH 溶液洗涤后分液","除去苯中的少量苯酚：加入适量浓溴水后过滤","除去 CO₂ 中的 SO₂：通过饱和 NaHCO₃ 溶液"], a:3, tag:"物质的除杂"},
+    {q:"下列反应中，能量变化与其他三个不同的是（ ）", o:["甲烷燃烧","铝热反应","Ba(OH)₂·8H₂O 与 NH₄Cl 的反应","锌与稀盐酸反应"], a:2, tag:"化学反应与能量"},
+    {q:"恒温恒容密闭容器中发生 2NO₂(g) ⇌ N₂O₄(g)，下列不能说明反应达到平衡的是（ ）", o:["混合气体的颜色不再变化","容器内压强不再变化","NO₂ 与 N₂O₄ 的浓度相等","混合气体的平均相对分子质量不再变化"], a:2, tag:"化学平衡"},
+    {q:"下列有关硅及其化合物的说法中，正确的是（ ）", o:["光导纤维的主要成分是硅","硅酸钠溶液可用带玻璃塞的试剂瓶保存","二氧化硅能与氢氧化钠溶液反应","硅是地壳中含量最多的元素"], a:2, tag:"硅及其化合物"},
+    {q:"下列关于海水资源利用的说法错误的是（ ）", o:["海水提溴需要先将 Br⁻ 氧化为 Br₂","从海水中可以获得氯化钠","海水淡化的方法有蒸馏法、离子交换法等","海水中含量最多的元素是钠"], a:3, tag:"海水资源"},
+    {q:"工业制硫酸的接触室中发生 SO₂ 的催化氧化，为提高 SO₂ 的转化率，下列措施合理的是（ ）", o:["高温低压","低温高压并及时分离出 SO₃","使用过量催化剂","降低体系压强"], a:1, tag:"化学平衡"},
+    {q:"下列说法不符合绿色化学理念的是（ ）", o:["用 SO₂ 漂白银耳使其变白","使用可降解塑料","工业尾气脱硫处理","垃圾分类回收利用"], a:0, tag:"环境保护"},
+  ],
+  "xx1": [
+    {q:"反应热的大小与反应物、生成物的状态无关。", o:["正确","错误"], a:1, t:"判断", tag:"反应热"},
+    {q:"放热反应的反应物总能量高于生成物总能量。", o:["正确","错误"], a:0, t:"判断", tag:"反应热"},
+    {q:"催化剂能降低反应的活化能，但不改变反应热。", o:["正确","错误"], a:0, t:"判断", tag:"活化能"},
+    {q:"中和反应的反应热一定为 -57.3 kJ·mol⁻¹。", o:["正确","错误"], a:1, t:"判断", tag:"中和热"},
+    {q:"增大压强，正、逆反应速率都增大，平衡一定向正反应方向移动。", o:["正确","错误"], a:1, t:"判断", tag:"平衡移动"},
+    {q:"升高温度，正反应速率增大，逆反应速率也增大。", o:["正确","错误"], a:0, t:"判断", tag:"化学反应速率"},
+    {q:"化学平衡常数 K 越大，反应速率越快。", o:["正确","错误"], a:1, t:"判断", tag:"平衡常数"},
+    {q:"对于吸热反应，升高温度，平衡常数 K 增大。", o:["正确","错误"], a:0, t:"判断", tag:"平衡常数"},
+    {q:"弱电解质的电离一般是吸热的。", o:["正确","错误"], a:0, t:"判断", tag:"弱电解质"},
+    {q:"加水稀释醋酸溶液，电离程度增大，c(H⁺) 减小。", o:["正确","错误"], a:0, t:"判断", tag:"弱电解质"},
+    {q:"常温下 pH = 7 的溶液一定是中性溶液。", o:["正确","错误"], a:1, t:"判断", tag:"水的电离"},
+    {q:"NaCl 溶液呈中性。", o:["正确","错误"], a:0, t:"判断", tag:"盐类水解"},
+    {q:"盐类水解是吸热的。", o:["正确","错误"], a:0, t:"判断", tag:"盐类水解"},
+    {q:"向 Mg(OH)₂ 悬浊液中加入 NH₄Cl 固体，沉淀会溶解。", o:["正确","错误"], a:0, t:"判断", tag:"沉淀溶解平衡"},
+    {q:"原电池的负极发生氧化反应。", o:["正确","错误"], a:0, t:"判断", tag:"原电池"},
+    {q:"用惰性电极电解 NaCl 溶液，阴极生成氢气。", o:["正确","错误"], a:0, t:"判断", tag:"电解池"},
+    {q:"钢铁在酸性较强的环境中主要发生析氢腐蚀。", o:["正确","错误"], a:0, t:"判断", tag:"金属腐蚀"},
+    {q:"镀锌铁板镀层破损后，铁被腐蚀得更快。", o:["正确","错误"], a:1, t:"判断", tag:"金属防护"},
+    {q:"反应能自发进行，就一定能很快发生。", o:["正确","错误"], a:1, t:"判断", tag:"反应方向"},
+    {q:"电解精炼铜时，粗铜作阳极，纯铜作阴极。", o:["正确","错误"], a:0, t:"判断", tag:"电解应用"},
+    {q:"已知 ①H₂(g)+½O₂(g)=H₂O(g) ΔH₁；②H₂(g)+½O₂(g)=H₂O(l) ΔH₂。则 ΔH₁ 与 ΔH₂ 的关系是（ ）", o:["ΔH₁ > ΔH₂","ΔH₁ < ΔH₂","ΔH₁ = ΔH₂","无法确定"], a:0, tag:"反应热"},
+    {q:"一定条件下，CO(g)+H₂O(g) ⇌ CO₂(g)+H₂(g) ΔH < 0。为提高 CO 的转化率，可采取的措施是（ ）", o:["升高温度","增大压强","增大水蒸气的浓度","使用催化剂"], a:2, tag:"平衡移动"},
+    {q:"某温度下 Ksp(AgCl)=1.8×10⁻¹⁰，Ksp(AgI)=8.5×10⁻¹⁷。向含等浓度 Cl⁻、I⁻ 的溶液中滴加 AgNO₃ 溶液，先沉淀的是（ ）", o:["AgCl","AgI","同时沉淀","无法判断"], a:1, tag:"沉淀溶解平衡"},
+    {q:"下列溶液均呈酸性，其中水的电离程度最大的是（ ）", o:["0.1 mol·L⁻¹ 盐酸","pH = 3 的盐酸","pH = 3 的 NH₄Cl 溶液","pH = 3 的 CH₃COOH 溶液"], a:2, tag:"水的电离"},
+    {q:"用石墨电极电解 CuCl₂ 溶液，下列说法正确的是（ ）", o:["阴极析出铜","阳极析出铜","阴极产生氯气","溶液的 pH 保持不变"], a:0, tag:"电解池"},
+    {q:"下列说法正确的是（ ）", o:["ΔH < 0、ΔS > 0 的反应在任何温度下都能自发进行","ΔH > 0、ΔS > 0 的反应在任何温度下都能自发进行","反应是否自发只取决于 ΔH","ΔG > 0 表示反应能自发进行"], a:0, tag:"反应方向"},
+    {q:"常温下 0.1 mol·L⁻¹ NaHCO₃ 溶液的 pH 约为 8.3，下列说法正确的是（ ）", o:["HCO₃⁻ 只发生水解","HCO₃⁻ 只发生电离","HCO₃⁻ 的水解程度大于电离程度","该溶液呈酸性"], a:2, tag:"盐类水解"},
+    {q:"恒温下向 1 L 恒容容器中充入 1 mol N₂ 和 3 mol H₂，5 min 后达到平衡，测得 NH₃ 为 0.8 mol。0～5 min 内 v(H₂) 为（ ）", o:["0.16 mol·L⁻¹·min⁻¹","0.08 mol·L⁻¹·min⁻¹","0.24 mol·L⁻¹·min⁻¹","0.04 mol·L⁻¹·min⁻¹"], a:2, tag:"化学反应速率"},
+    {q:"铜锌稀硫酸原电池工作一段时间后，下列说法正确的是（ ）", o:["锌片质量增加","铜片表面产生气泡","电子由铜片经外电路流向锌片","硫酸的浓度不变"], a:1, tag:"原电池"},
+    {q:"电解饱和食盐水，若阳极生成 0.1 mol Cl₂，则同时生成 NaOH 的物质的量为（ ）", o:["0.1 mol","0.2 mol","0.4 mol","0.05 mol"], a:1, tag:"电解池"},
+  ],
+  "xx2": [
+    {q:"电子云密度大的地方，电子在该处出现的概率大。", o:["正确","错误"], a:0, t:"判断", tag:"电子云"},
+    {q:"同一原子中，2p 能级的能量比 2s 能级高。", o:["正确","错误"], a:0, t:"判断", tag:"能层与能级"},
+    {q:"在多电子原子中，3d 能级的能量比 4s 能级高。", o:["正确","错误"], a:0, t:"判断", tag:"能层与能级"},
+    {q:"基态原子的核外电子排布遵循能量最低原理。", o:["正确","错误"], a:0, t:"判断", tag:"电子排布"},
+    {q:"同周期元素从左到右，第一电离能一定逐渐增大。", o:["正确","错误"], a:1, t:"判断", tag:"电离能"},
+    {q:"电负性越大，元素的非金属性越强。", o:["正确","错误"], a:0, t:"判断", tag:"电负性"},
+    {q:"共价键具有饱和性和方向性。", o:["正确","错误"], a:0, t:"判断", tag:"共价键"},
+    {q:"σ 键的电子云沿键轴呈轴对称。", o:["正确","错误"], a:0, t:"判断", tag:"共价键"},
+    {q:"双键中含有一个 σ 键和一个 π 键。", o:["正确","错误"], a:0, t:"判断", tag:"共价键"},
+    {q:"键长越长，键能越大。", o:["正确","错误"], a:1, t:"判断", tag:"键参数"},
+    {q:"价层电子对互斥理论认为，分子中价层电子对尽可能远离。", o:["正确","错误"], a:0, t:"判断", tag:"分子空间结构"},
+    {q:"CH₄、NH₄⁺、H₂O 的中心原子均采取 sp³ 杂化。", o:["正确","错误"], a:0, t:"判断", tag:"杂化轨道"},
+    {q:"分子间作用力越大，分子越稳定。", o:["正确","错误"], a:1, t:"判断", tag:"分子间作用力"},
+    {q:"氢键属于化学键。", o:["正确","错误"], a:1, t:"判断", tag:"氢键"},
+    {q:"极性分子中一定含有极性键。", o:["正确","错误"], a:0, t:"判断", tag:"分子极性"},
+    {q:"离子晶体中一定含有金属离子。", o:["正确","错误"], a:1, t:"判断", tag:"离子晶体"},
+    {q:"共价晶体的熔点一般很高、硬度很大。", o:["正确","错误"], a:0, t:"判断", tag:"共价晶体"},
+    {q:"分子晶体熔化时只需克服分子间作用力。", o:["正确","错误"], a:0, t:"判断", tag:"分子晶体"},
+    {q:"金属晶体能导电、导热并具有延展性，与其中的自由电子有关。", o:["正确","错误"], a:0, t:"判断", tag:"金属晶体"},
+    {q:"干冰属于共价晶体。", o:["正确","错误"], a:1, t:"判断", tag:"晶体类型"},
+    {q:"金刚石中每个碳原子与 4 个碳原子以共价键结合。", o:["正确","错误"], a:0, t:"判断", tag:"共价晶体"},
+    {q:"下列基态原子的电子排布式书写正确的是（ ）", o:["Na：1s²2s²2p⁶3s¹","Fe：1s²2s²2p⁶3s²3p⁶3d⁸","Cu：1s²2s²2p⁶3s²3p⁶3d⁹4s²","Cl：1s²2s²2p⁶3s²3p⁴"], a:0, tag:"电子排布"},
+    {q:"下列分子中，中心原子的杂化方式与空间结构均正确的是（ ）", o:["NH₃：sp³ 杂化，三角锥形","BF₃：sp³ 杂化，平面三角形","H₂O：sp² 杂化，V 形","CO₂：sp³ 杂化，直线形"], a:0, tag:"杂化轨道"},
+    {q:"下列物质熔沸点比较正确的是（ ）", o:["金刚石 > 晶体硅","H₂O < H₂S","NaCl < Na","干冰 > SiO₂"], a:0, tag:"晶体性质比较"},
+    {q:"下列分子属于极性分子的是（ ）", o:["CCl₄","CH₂Cl₂","CO₂","BF₃"], a:1, tag:"分子极性"},
+    {q:"下列各组分子中，中心原子均采取 sp² 杂化的是（ ）", o:["SO₂、CO₂","BF₃、C₂H₄","CH₄、NH₃","H₂O、H₂S"], a:1, tag:"杂化轨道"},
+    {q:"关于 NaCl 晶胞，下列说法正确的是（ ）", o:["每个 Na⁺ 周围有 6 个 Cl⁻","每个晶胞中含 8 个 Na⁺","Na⁺ 与 Cl⁻ 的配位数分别为 8 和 8","晶胞中不存在离子键"], a:0, tag:"晶胞"},
+    {q:"下列物质中含有配位键的是（ ）", o:["NH₄Cl","NaCl","CH₄","H₂O"], a:0, tag:"配位键"},
+    {q:"下列晶体熔化时克服离子键的是（ ）", o:["冰","氯化钠","金刚石","铜"], a:1, tag:"离子晶体"},
+    {q:"某元素基态原子的 3p 轨道上有 3 个电子，则该元素是（ ）", o:["Al","P","S","Cl"], a:1, tag:"电子排布"},
+  ],
+  "xx3": [
+    {q:"有机物中碳原子能形成四个共价键，碳原子之间可以形成碳链或碳环。", o:["正确","错误"], a:0, t:"判断", tag:"有机物的结构特点"},
+    {q:"分子式相同而结构不同的化合物互为同分异构体。", o:["正确","错误"], a:0, t:"判断", tag:"同分异构"},
+    {q:"甲烷是正四面体结构，其二氯代物有两种。", o:["正确","错误"], a:1, t:"判断", tag:"甲烷"},
+    {q:"乙烯分子中所有原子在同一平面上。", o:["正确","错误"], a:0, t:"判断", tag:"乙烯"},
+    {q:"苯分子中不存在碳碳单键与碳碳双键交替的结构。", o:["正确","错误"], a:0, t:"判断", tag:"苯的结构"},
+    {q:"苯能使酸性 KMnO₄ 溶液褪色。", o:["正确","错误"], a:1, t:"判断", tag:"苯的结构"},
+    {q:"乙醇和乙醚互为同分异构体。", o:["正确","错误"], a:0, t:"判断", tag:"同分异构"},
+    {q:"苯酚能与 NaOH 溶液反应，说明苯酚具有酸性。", o:["正确","错误"], a:0, t:"判断", tag:"酚"},
+    {q:"乙醇能使酸性 KMnO₄ 溶液褪色。", o:["正确","错误"], a:0, t:"判断", tag:"醇"},
+    {q:"乙醛能发生银镜反应，说明乙醛具有还原性。", o:["正确","错误"], a:0, t:"判断", tag:"醛"},
+    {q:"乙酸乙酯在酸性条件下水解是可逆的，在碱性条件下水解趋于完全。", o:["正确","错误"], a:0, t:"判断", tag:"酯"},
+    {q:"油脂在人体内水解生成甘油和高级脂肪酸。", o:["正确","错误"], a:0, t:"判断", tag:"油脂"},
+    {q:"葡萄糖和果糖都能发生银镜反应。", o:["正确","错误"], a:0, t:"判断", tag:"糖类"},
+    {q:"蔗糖水解的产物是葡萄糖和果糖。", o:["正确","错误"], a:0, t:"判断", tag:"糖类"},
+    {q:"蛋白质遇浓硝酸变黄，属于蛋白质的颜色反应。", o:["正确","错误"], a:0, t:"判断", tag:"蛋白质"},
+    {q:"聚乙烯能使溴水褪色。", o:["正确","错误"], a:1, t:"判断", tag:"高分子"},
+    {q:"加聚反应的产物只有高分子化合物，没有小分子生成。", o:["正确","错误"], a:0, t:"判断", tag:"高分子"},
+    {q:"乙酸与乙醇的酯化反应中，浓硫酸既作催化剂又作吸水剂。", o:["正确","错误"], a:0, t:"判断", tag:"酯化反应"},
+    {q:"卤代烃在 NaOH 水溶液中加热水解，生成醇。", o:["正确","错误"], a:0, t:"判断", tag:"卤代烃"},
+    {q:"苯酚溶液中滴加浓溴水，会产生白色沉淀。", o:["正确","错误"], a:0, t:"判断", tag:"酚"},
+    {q:"分子式为 C₂H₆O 的有机物只有乙醇一种结构。", o:["正确","错误"], a:1, t:"判断", tag:"同分异构"},
+    {q:"下列物质中，不能使溴水褪色的是（ ）", o:["乙烯","乙炔","苯酚","甲烷"], a:3, tag:"烃的性质"},
+    {q:"下列有机物的命名正确的是（ ）", o:["CH₃CH(CH₃)CH₂CH₃：2-甲基丁烷","CH₃CH₂CH(CH₃)CH₃：3-甲基丁烷","CH₃CH(CH₃)CH₂CH₂CH₃：3-甲基戊烷","CH₃CH₂CH₂CH₃：丁烷的同分异构体"], a:0, tag:"系统命名"},
+    {q:"1 mol 某有机物与足量钠反应放出 1 mol H₂，则该有机物分子中可能含有（ ）", o:["1 个羟基","2 个羟基","1 个醛基","1 个醚键"], a:1, tag:"官能团性质"},
+    {q:"下列物质中，既能与钠反应，又能与 NaHCO₃ 溶液反应的是（ ）", o:["乙醇","苯酚","乙酸","乙醛"], a:2, tag:"羧酸"},
+    {q:"有机物 X 既能发生银镜反应，又能与 NaHCO₃ 溶液反应放出 CO₂，则 X 可能是（ ）", o:["HCOOH","CH₃COOH","CH₃CHO","HCOOCH₃"], a:0, tag:"官能团推断"},
+    {q:"下列反应类型判断正确的是（ ）", o:["乙烯制聚乙烯——缩聚反应","苯制溴苯——加成反应","乙醇制乙醛——氧化反应","乙酸乙酯水解制乙酸——加聚反应"], a:2, tag:"反应类型"},
+    {q:"分子式为 C₄H₈O₂ 的酯（不考虑立体异构）有（ ）", o:["2 种","3 种","4 种","5 种"], a:2, tag:"同分异构"},
+    {q:"下列分子中所有原子一定处于同一平面的是（ ）", o:["CH₄","CH₂=CH₂","CH₃CH=CH₂","CH₃Cl"], a:1, tag:"分子结构"},
+    {q:"1 mol 乙酸与足量乙醇在浓硫酸催化下共热，实际生成的乙酸乙酯小于 1 mol，主要原因是（ ）", o:["酯化反应是可逆反应","乙醇的量不足","乙酸乙酯挥发损失","浓硫酸消耗了部分乙酸"], a:0, tag:"酯化反应"},
+    {q:"下列关于营养物质的说法正确的是（ ）", o:["淀粉和纤维素都可以用 (C₆H₁₀O₅)n 表示，二者互为同分异构体","油脂属于酯类，能发生皂化反应","蛋白质水解的最终产物是葡萄糖","葡萄糖属于多糖"], a:1, tag:"基本营养物质"},
+  ],
+};
+
+/* ===== 扩展题库（二）：高考常考判断题与选择题 ===== */
+const EXTRA_QUESTIONS_2 = {
+  "bx1": [
+    {q:"溶液、胶体、浊液的本质区别是分散质粒子直径大小不同。", o:["正确","错误"], a:0, t:"判断", tag:"分散系"},
+    {q:"氯化钠溶液能导电，是因为氯化钠在电流作用下发生了电离。", o:["正确","错误"], a:1, t:"判断", tag:"电解质"},
+    {q:"酸、碱、盐都属于电解质。", o:["正确","错误"], a:0, t:"判断", tag:"电解质"},
+    {q:"SO₂ 属于酸性氧化物，能与水反应生成 H₂SO₃。", o:["正确","错误"], a:0, t:"判断", tag:"物质分类"},
+    {q:"金属氧化物都是碱性氧化物。", o:["正确","错误"], a:1, t:"判断", tag:"物质分类"},
+    {q:"CO 属于酸性氧化物。", o:["正确","错误"], a:1, t:"判断", tag:"物质分类"},
+    {q:"用丁达尔效应可以区分 Fe(OH)₃ 胶体和 CuSO₄ 溶液。", o:["正确","错误"], a:0, t:"判断", tag:"胶体"},
+    {q:"离子反应中，反应物中的离子必须全部参加反应。", o:["正确","错误"], a:1, t:"判断", tag:"离子反应"},
+    {q:"复分解反应一定不是氧化还原反应。", o:["正确","错误"], a:0, t:"判断", tag:"反应类型"},
+    {q:"化合反应一定是氧化还原反应。", o:["正确","错误"], a:1, t:"判断", tag:"反应类型"},
+    {q:"分解反应一定是氧化还原反应。", o:["正确","错误"], a:1, t:"判断", tag:"反应类型"},
+    {q:"置换反应一定是氧化还原反应。", o:["正确","错误"], a:0, t:"判断", tag:"反应类型"},
+    {q:"氧化还原反应中，氧化剂得电子，所含元素化合价降低。", o:["正确","错误"], a:0, t:"判断", tag:"氧化还原"},
+    {q:"金属单质在化学反应中只能作还原剂。", o:["正确","错误"], a:0, t:"判断", tag:"氧化还原"},
+    {q:"钠与水反应时浮在水面上，说明钠的密度比水小。", o:["正确","错误"], a:0, t:"判断", tag:"钠及其化合物"},
+    {q:"钠的焰色为黄色。", o:["正确","错误"], a:0, t:"判断", tag:"焰色试验"},
+    {q:"氯水久置后，漂白性会增强。", o:["正确","错误"], a:1, t:"判断", tag:"氯及其化合物"},
+    {q:"漂白粉的有效成分是 Ca(ClO)₂。", o:["正确","错误"], a:0, t:"判断", tag:"氯及其化合物"},
+    {q:"新制氯水中含有的分子只有 Cl₂ 和 H₂O。", o:["正确","错误"], a:1, t:"判断", tag:"氯及其化合物"},
+    {q:"铁与水蒸气在高温下反应生成 Fe₃O₄ 和 H₂。", o:["正确","错误"], a:0, t:"判断", tag:"铁及其化合物"},
+    {q:"Fe(OH)₂ 在空气中迅速被氧化，最终变为红褐色。", o:["正确","错误"], a:0, t:"判断", tag:"铁及其化合物"},
+    {q:"FeCl₃ 溶液可用于腐蚀铜制印刷线路板。", o:["正确","错误"], a:0, t:"判断", tag:"铁及其化合物"},
+    {q:"铝制餐具可长时间盛放酸性或碱性食物。", o:["正确","错误"], a:1, t:"判断", tag:"铝及其化合物"},
+    {q:"氧化铝是两性氧化物。", o:["正确","错误"], a:0, t:"判断", tag:"铝及其化合物"},
+    {q:"物质的量是国际单位制中的基本物理量之一。", o:["正确","错误"], a:0, t:"判断", tag:"物质的量"},
+    {q:"摩尔是物质的量的单位，1 mol 任何粒子约含 6.02×10²³ 个该粒子。", o:["正确","错误"], a:0, t:"判断", tag:"物质的量"},
+    {q:"阿伏加德罗常数约为 6.02×10²³ mol⁻¹。", o:["正确","错误"], a:0, t:"判断", tag:"物质的量"},
+    {q:"1 mol 任何气体在标准状况下的体积都约为 22.4 L。", o:["正确","错误"], a:0, t:"判断", tag:"气体摩尔体积"},
+    {q:"同温同压下，两种气体的体积之比等于它们的物质的量之比。", o:["正确","错误"], a:0, t:"判断", tag:"阿伏伽德罗定律"},
+    {q:"溶液的体积等于溶剂体积与溶质体积之和。", o:["正确","错误"], a:1, t:"判断", tag:"物质的量浓度"},
+    {q:"从 1 L 1 mol·L⁻¹ NaCl 溶液中取出 100 mL，其浓度变为 0.1 mol·L⁻¹。", o:["正确","错误"], a:1, t:"判断", tag:"物质的量浓度"},
+    {q:"原子核外电子总是先排满能量较低的能层。", o:["正确","错误"], a:0, t:"判断", tag:"原子结构"},
+    {q:"同位素的质子数相同、中子数不同，化学性质几乎相同。", o:["正确","错误"], a:0, t:"判断", tag:"原子结构"},
+    {q:"元素周期表中共有 7 个周期、18 个纵列。", o:["正确","错误"], a:0, t:"判断", tag:"元素周期表"},
+    {q:"最外层电子数为 8 的粒子一定是稀有气体原子。", o:["正确","错误"], a:1, t:"判断", tag:"原子结构"},
+    {q:"离子键只能由金属元素与非金属元素形成。", o:["正确","错误"], a:1, t:"判断", tag:"化学键"},
+    {q:"氯化氢溶于水时，H—Cl 共价键被破坏。", o:["正确","错误"], a:0, t:"判断", tag:"化学键"},
+    {q:"加热使碘升华时，只破坏了分子间作用力。", o:["正确","错误"], a:0, t:"判断", tag:"分子间作用力"},
+    {q:"合金的硬度一般大于其成分金属，熔点一般低于其成分金属。", o:["正确","错误"], a:0, t:"判断", tag:"金属材料"},
+    {q:"生铁的含碳量高于钢，生铁的熔点低于钢。", o:["正确","错误"], a:0, t:"判断", tag:"金属材料"},
+    {q:"下列物质中属于混合物的是（ ）", o:["液氯","盐酸","胆矾","冰水混合物"], a:1, tag:"物质分类"},
+    {q:"下列分散系中，不能产生丁达尔效应的是（ ）", o:["Fe(OH)₃ 胶体","豆浆","硫酸铜溶液","雾"], a:2, tag:"胶体"},
+    {q:"下列物质的分类正确的是（ ）", o:["Na₂CO₃ 属于碱","NaHSO₄ 属于酸","CO₂ 属于酸性氧化物","CaO 属于盐"], a:2, tag:"物质分类"},
+    {q:"下列反应中，水作还原剂的是（ ）", o:["2F₂+2H₂O=4HF+O₂","2Na+2H₂O=2NaOH+H₂↑","Cl₂+H₂O=HCl+HClO","CaO+H₂O=Ca(OH)₂"], a:0, tag:"氧化还原"},
+    {q:"下列各组物质，按化合物、单质、混合物顺序排列的是（ ）", o:["烧碱、液态氧、碘酒","生石灰、白磷、熟石灰","干冰、铁、氯化氢","空气、氮气、胆矾"], a:0, tag:"物质分类"},
+    {q:"下列离子方程式书写正确的是（ ）", o:["铁与硫酸铜溶液：Fe+Cu²⁺=Fe²⁺+Cu","铜与硝酸银溶液：Cu+Ag⁺=Cu²⁺+Ag","铁与稀盐酸：2Fe+6H⁺=2Fe³⁺+3H₂↑","碳酸钙与醋酸：CO₃²⁻+2H⁺=CO₂↑+H₂O"], a:0, tag:"离子方程式"},
+    {q:"下列关于 1 mol·L⁻¹ Na₂SO₄ 溶液的说法正确的是（ ）", o:["1 L 该溶液中含 Na₂SO₄ 1 mol","该溶液中 c(Na⁺)=1 mol·L⁻¹","取 100 mL 该溶液，其中含 SO₄²⁻ 0.01 mol","该溶液中 c(Na⁺)=c(SO₄²⁻)"], a:0, tag:"物质的量浓度"},
+    {q:"除去 NaCl 固体中混有的少量 NH₄Cl，最简便的方法是（ ）", o:["加热","加水溶解后过滤","加 NaOH 溶液","加盐酸"], a:0, tag:"物质的除杂"},
+    {q:"下列物质中，既能与盐酸反应又能与 NaOH 溶液反应的是（ ）", o:["CuO","Al₂O₃","MgO","Fe₂O₃"], a:1, tag:"铝及其化合物"},
+    {q:"下列气体中，既能用浓硫酸干燥又能用碱石灰干燥的是（ ）", o:["NH₃","CO₂","H₂S","H₂"], a:3, tag:"气体干燥"},
+    {q:"检验 Fe²⁺ 是否被氧化为 Fe³⁺，可选用的试剂是（ ）", o:["KSCN 溶液","NaOH 溶液","稀盐酸","BaCl₂ 溶液"], a:0, tag:"铁及其化合物"},
+    {q:"下列对实验现象的描述正确的是（ ）", o:["钠在空气中燃烧，火焰呈黄色，生成淡黄色固体","铁丝在氯气中燃烧，生成棕黄色烟，产物为 FeCl₂","铜在氯气中燃烧，生成白色固体","氢气在氯气中燃烧，发出淡蓝色火焰"], a:0, tag:"元素化合物性质"},
+    {q:"等物质的量的 Na₂CO₃ 与 NaHCO₃ 分别与足量盐酸反应，消耗 HCl 的物质的量之比为（ ）", o:["1:1","1:2","2:1","3:2"], a:2, tag:"钠及其化合物"},
+    {q:"向滴有酚酞的水中加入少量 Na₂O₂，观察到的现象是（ ）", o:["溶液变红且不褪色","溶液先变红后褪色，同时有气泡产生","溶液变蓝","无明显现象"], a:1, tag:"钠及其化合物"},
+    {q:"下列实验操作中，需要使用玻璃棒的是（ ）", o:["用 pH 试纸测溶液 pH","过滤","蒸发结晶时搅拌","用胶头滴管滴加液体"], a:2, tag:"化学实验"},
+  ],
+  "bx2": [
+    {q:"硫在氧气中燃烧发出蓝紫色火焰，生成 SO₂。", o:["正确","错误"], a:0, t:"判断", tag:"硫及其化合物"},
+    {q:"SO₂ 能使品红溶液褪色，加热后溶液又恢复红色。", o:["正确","错误"], a:0, t:"判断", tag:"硫及其化合物"},
+    {q:"SO₂ 和 Cl₂ 都有漂白性，两者混合使用漂白效果更好。", o:["正确","错误"], a:1, t:"判断", tag:"硫及其化合物"},
+    {q:"铜与浓硫酸共热，浓硫酸既表现酸性又表现强氧化性。", o:["正确","错误"], a:0, t:"判断", tag:"硫及其化合物"},
+    {q:"稀硫酸能与铜反应放出氢气。", o:["正确","错误"], a:1, t:"判断", tag:"硫及其化合物"},
+    {q:"常温下，铝、铁遇浓硝酸发生钝化。", o:["正确","错误"], a:0, t:"判断", tag:"氮及其化合物"},
+    {q:"氨气可用浓硫酸干燥。", o:["正确","错误"], a:1, t:"判断", tag:"氮及其化合物"},
+    {q:"氨水中含有的微粒只有 NH₃ 和 H₂O。", o:["正确","错误"], a:1, t:"判断", tag:"氮及其化合物"},
+    {q:"铵态氮肥不能与碱性物质混合施用。", o:["正确","错误"], a:0, t:"判断", tag:"氮及其化合物"},
+    {q:"NO 是无色气体，在空气中迅速变为红棕色的 NO₂。", o:["正确","错误"], a:0, t:"判断", tag:"氮及其化合物"},
+    {q:"浓硝酸应保存在无色试剂瓶中。", o:["正确","错误"], a:1, t:"判断", tag:"氮及其化合物"},
+    {q:"所有化学反应都伴随能量变化。", o:["正确","错误"], a:0, t:"判断", tag:"化学反应与能量"},
+    {q:"化学键断裂需要吸收能量，化学键形成会放出能量。", o:["正确","错误"], a:0, t:"判断", tag:"化学反应与能量"},
+    {q:"反应物的总能量低于生成物的总能量时，该反应吸热。", o:["正确","错误"], a:0, t:"判断", tag:"化学反应与能量"},
+    {q:"放热反应都不需要加热就能发生。", o:["正确","错误"], a:1, t:"判断", tag:"化学反应与能量"},
+    {q:"使用催化剂能提高反应物的平衡转化率。", o:["正确","错误"], a:1, t:"判断", tag:"化学平衡"},
+    {q:"升高温度，所有化学反应的速率都增大。", o:["正确","错误"], a:0, t:"判断", tag:"化学反应速率"},
+    {q:"对于有气体参加的反应，压缩体积增大压强，反应速率增大。", o:["正确","错误"], a:0, t:"判断", tag:"化学反应速率"},
+    {q:"可逆反应达到平衡时，反应物与生成物的浓度一定相等。", o:["正确","错误"], a:1, t:"判断", tag:"化学平衡"},
+    {q:"化学平衡是一种有条件的、动态的平衡。", o:["正确","错误"], a:0, t:"判断", tag:"化学平衡"},
+    {q:"催化剂能改变化学反应速率，但不能使化学平衡发生移动。", o:["正确","错误"], a:0, t:"判断", tag:"化学平衡"},
+    {q:"甲烷分子的空间结构是正四面体。", o:["正确","错误"], a:0, t:"判断", tag:"甲烷"},
+    {q:"甲烷不能使溴水褪色。", o:["正确","错误"], a:0, t:"判断", tag:"甲烷"},
+    {q:"乙烯能使溴的四氯化碳溶液褪色，发生的是加成反应。", o:["正确","错误"], a:0, t:"判断", tag:"乙烯"},
+    {q:"苯分子中含有三个碳碳双键。", o:["正确","错误"], a:1, t:"判断", tag:"苯"},
+    {q:"苯在一定条件下能与氢气发生加成反应。", o:["正确","错误"], a:0, t:"判断", tag:"苯"},
+    {q:"乙烯的产量可以用来衡量一个国家石油化工发展的水平。", o:["正确","错误"], a:0, t:"判断", tag:"乙烯"},
+    {q:"乙醇、乙酸都能与金属钠反应放出氢气。", o:["正确","错误"], a:0, t:"判断", tag:"乙醇和乙酸"},
+    {q:"乙酸能使紫色石蕊试液变红。", o:["正确","错误"], a:0, t:"判断", tag:"乙酸"},
+    {q:"乙酸乙酯难溶于水，密度比水大。", o:["正确","错误"], a:1, t:"判断", tag:"酯化反应"},
+    {q:"油脂、糖类、蛋白质都能发生水解反应。", o:["正确","错误"], a:1, t:"判断", tag:"基本营养物质"},
+    {q:"葡萄糖属于单糖，不能发生水解反应。", o:["正确","错误"], a:0, t:"判断", tag:"基本营养物质"},
+    {q:"淀粉遇碘变蓝，可用于检验淀粉。", o:["正确","错误"], a:0, t:"判断", tag:"基本营养物质"},
+    {q:"向蛋白质溶液中加入饱和 (NH₄)₂SO₄ 溶液，蛋白质发生变性。", o:["正确","错误"], a:1, t:"判断", tag:"基本营养物质"},
+    {q:"煤的气化和液化都属于化学变化。", o:["正确","错误"], a:0, t:"判断", tag:"资源利用"},
+    {q:"石油的分馏属于物理变化。", o:["正确","错误"], a:0, t:"判断", tag:"资源利用"},
+    {q:"原电池工作时，溶液中的阳离子向正极移动。", o:["正确","错误"], a:0, t:"判断", tag:"原电池"},
+    {q:"原电池工作时，电子通过溶液由负极移向正极。", o:["正确","错误"], a:1, t:"判断", tag:"原电池"},
+    {q:"太阳能、风能、氢能都属于新能源。", o:["正确","错误"], a:0, t:"判断", tag:"能源利用"},
+    {q:"使用乙醇汽油能减少汽车尾气中污染物的排放。", o:["正确","错误"], a:0, t:"判断", tag:"能源利用"},
+    {q:"下列物质能使品红溶液褪色，且加热后恢复红色的是（ ）", o:["SO₂","Cl₂","活性炭","Na₂O₂"], a:0, tag:"硫及其化合物"},
+    {q:"下列气体不能用浓硫酸干燥的是（ ）", o:["SO₂","CO₂","NH₃","H₂"], a:2, tag:"气体干燥"},
+    {q:"实验室收集氨气应采用的方法是（ ）", o:["向上排空气法","向下排空气法","排水法","排饱和食盐水法"], a:1, tag:"氮及其化合物"},
+    {q:"检验 SO₄²⁻ 时先加入稀盐酸，其目的是（ ）", o:["排除 CO₃²⁻ 等离子的干扰","加快反应速率","使 SO₄²⁻ 沉淀完全","防止生成 BaCO₃"], a:0, tag:"离子检验"},
+    {q:"铜与浓硝酸反应，生成的气体主要是（ ）", o:["NO","NO₂","N₂O","NH₃"], a:1, tag:"氮及其化合物"},
+    {q:"下列反应中，属于吸热反应的是（ ）", o:["铝热反应","甲烷燃烧","氢氧化钡晶体与氯化铵的反应","锌与稀硫酸反应"], a:2, tag:"化学反应与能量"},
+    {q:"反应 2SO₂(g)+O₂(g) ⇌ 2SO₃(g)，下列措施能加快反应速率的是（ ）", o:["及时分离出 SO₃","降低温度","使用催化剂","减小压强"], a:2, tag:"化学反应速率"},
+    {q:"下列物质中，既能发生加成反应又能发生氧化反应的是（ ）", o:["甲烷","乙烯","苯","乙酸"], a:1, tag:"烃的性质"},
+    {q:"下列各组物质中，互为同分异构体的是（ ）", o:["乙醇与二甲醚","甲烷与乙烷","乙烯与乙炔","苯与甲苯"], a:0, tag:"同分异构"},
+    {q:"实验室制取乙酸乙酯时，向试管中加入试剂的顺序是（ ）", o:["乙醇→浓硫酸→乙酸","浓硫酸→乙醇→乙酸","乙酸→乙醇→浓硫酸","乙醇→乙酸→浓硫酸"], a:0, tag:"酯化反应"},
+    {q:"能证明淀粉已完全水解的试剂是（ ）", o:["碘水","银氨溶液","NaOH 溶液","石蕊试液"], a:0, tag:"基本营养物质"},
+    {q:"工业上冶炼钠、镁、铝通常采用的方法是（ ）", o:["热还原法","电解法","热分解法","置换法"], a:1, tag:"金属冶炼"},
+    {q:"海水提镁过程中，将 Mg²⁺ 转化为 Mg(OH)₂ 常用的试剂是（ ）", o:["石灰乳","稀盐酸","NaCl 溶液","Na₂SO₄ 溶液"], a:0, tag:"海水资源"},
+    {q:"造成酸雨的主要气体是（ ）", o:["CO₂ 和 N₂","SO₂ 和 NOₓ","CH₄ 和 CO","O₂ 和 O₃"], a:1, tag:"环境保护"},
+    {q:"下列关于原电池的说法正确的是（ ）", o:["原电池中负极发生还原反应","原电池中正极质量一定增加","原电池把化学能转化为电能","原电池中电流由负极经外电路流向正极"], a:2, tag:"原电池"},
+  ],
+  "xx1": [
+    {q:"化学反应的反应热只与体系的始态和终态有关，与反应途径无关。", o:["正确","错误"], a:0, t:"判断", tag:"盖斯定律"},
+    {q:"热化学方程式中的化学计量数可以是分数。", o:["正确","错误"], a:0, t:"判断", tag:"热化学方程式"},
+    {q:"书写热化学方程式时需要注明物质的聚集状态。", o:["正确","错误"], a:0, t:"判断", tag:"热化学方程式"},
+    {q:"ΔH 的单位是 kJ·mol⁻¹。", o:["正确","错误"], a:0, t:"判断", tag:"反应热"},
+    {q:"放热反应的 ΔH 为正值。", o:["正确","错误"], a:1, t:"判断", tag:"反应热"},
+    {q:"测定燃烧热时，可燃物应完全燃烧并生成稳定产物。", o:["正确","错误"], a:0, t:"判断", tag:"燃烧热"},
+    {q:"测定中和热时，应快速混合酸碱并充分搅拌，以减少热量损失。", o:["正确","错误"], a:0, t:"判断", tag:"中和热"},
+    {q:"反应的活化能越大，反应速率越快。", o:["正确","错误"], a:1, t:"判断", tag:"活化能"},
+    {q:"催化剂参与化学反应，但反应前后其质量和化学性质不变。", o:["正确","错误"], a:0, t:"判断", tag:"催化剂"},
+    {q:"同一反应中，用不同物质表示的反应速率之比等于化学计量数之比。", o:["正确","错误"], a:0, t:"判断", tag:"化学反应速率"},
+    {q:"反应速率越大，说明反应进行的程度越大。", o:["正确","错误"], a:1, t:"判断", tag:"化学反应速率"},
+    {q:"升高温度，正、逆反应速率都增大，平衡向吸热方向移动。", o:["正确","错误"], a:0, t:"判断", tag:"平衡移动"},
+    {q:"化学平衡常数 K 只与温度有关。", o:["正确","错误"], a:0, t:"判断", tag:"平衡常数"},
+    {q:"对于放热反应，升高温度，平衡常数 K 减小。", o:["正确","错误"], a:0, t:"判断", tag:"平衡常数"},
+    {q:"平衡常数表达式与化学方程式的书写形式有关。", o:["正确","错误"], a:0, t:"判断", tag:"平衡常数"},
+    {q:"弱电解质在水中部分电离，其溶液中存在电离平衡。", o:["正确","错误"], a:0, t:"判断", tag:"弱电解质"},
+    {q:"电离平衡常数 Ka 随溶液浓度的改变而改变。", o:["正确","错误"], a:1, t:"判断", tag:"弱电解质"},
+    {q:"加水稀释醋酸溶液，醋酸的电离程度增大。", o:["正确","错误"], a:0, t:"判断", tag:"弱电解质"},
+    {q:"任何水溶液中都同时存在 H⁺ 和 OH⁻。", o:["正确","错误"], a:0, t:"判断", tag:"水的电离"},
+    {q:"常温下，溶液的 pH 越小，酸性越强。", o:["正确","错误"], a:0, t:"判断", tag:"pH"},
+    {q:"盐类水解程度一般较小，升高温度能促进水解。", o:["正确","错误"], a:0, t:"判断", tag:"盐类水解"},
+    {q:"配制 FeCl₃ 溶液时加入少量盐酸，可抑制 Fe³⁺ 水解。", o:["正确","错误"], a:0, t:"判断", tag:"盐类水解"},
+    {q:"CH₃COONa 溶液显碱性，是因为 CH₃COO⁻ 发生了水解。", o:["正确","错误"], a:0, t:"判断", tag:"盐类水解"},
+    {q:"沉淀溶解平衡是动态平衡，Ksp 只与难溶电解质的性质和温度有关。", o:["正确","错误"], a:0, t:"判断", tag:"沉淀溶解平衡"},
+    {q:"向含 AgCl 白色沉淀的悬浊液中滴加 KI 溶液，沉淀变为黄色。", o:["正确","错误"], a:0, t:"判断", tag:"沉淀转化"},
+    {q:"原电池是把化学能转化为电能的装置。", o:["正确","错误"], a:0, t:"判断", tag:"原电池"},
+    {q:"原电池的负极一定是较活泼的金属。", o:["正确","错误"], a:1, t:"判断", tag:"原电池"},
+    {q:"电解池中，与外电源正极相连的电极是阳极。", o:["正确","错误"], a:0, t:"判断", tag:"电解池"},
+    {q:"电解池工作时，溶液中的阳离子移向阴极。", o:["正确","错误"], a:0, t:"判断", tag:"电解池"},
+    {q:"电解饱和食盐水可同时得到 NaOH、Cl₂ 和 H₂。", o:["正确","错误"], a:0, t:"判断", tag:"电解池"},
+    {q:"钢铁的电化学腐蚀中，吸氧腐蚀比析氢腐蚀更普遍。", o:["正确","错误"], a:0, t:"判断", tag:"金属腐蚀"},
+    {q:"牺牲阳极的阴极保护法中，被保护的金属作阳极。", o:["正确","错误"], a:1, t:"判断", tag:"金属防护"},
+    {q:"ΔH < 0、ΔS < 0 的反应在低温下能自发进行。", o:["正确","错误"], a:0, t:"判断", tag:"反应方向"},
+    {q:"熵增的吸热反应在高温下可能自发进行。", o:["正确","错误"], a:0, t:"判断", tag:"反应方向"},
+    {q:"化学反应速率通常随反应物浓度的增大而减小。", o:["正确","错误"], a:1, t:"判断", tag:"化学反应速率"},
+    {q:"减小生成物的浓度，平衡向正反应方向移动。", o:["正确","错误"], a:0, t:"判断", tag:"平衡移动"},
+    {q:"对于气体分子数增大的反应，减小压强有利于平衡向正反应方向移动。", o:["正确","错误"], a:0, t:"判断", tag:"平衡移动"},
+    {q:"工业合成氨采用较高温度主要是为了提高平衡转化率。", o:["正确","错误"], a:1, t:"判断", tag:"平衡移动"},
+    {q:"用湿润的 pH 试纸测定溶液的 pH，结果会偏低。", o:["正确","错误"], a:1, t:"判断", tag:"pH"},
+    {q:"中和滴定中，锥形瓶用待测液润洗会使测定结果偏高。", o:["正确","错误"], a:0, t:"判断", tag:"酸碱中和滴定"},
+    {q:"下列反应中属于吸热反应的是（ ）", o:["盐酸与 NaOH 溶液的反应","碳与水蒸气在高温下的反应","铝热反应","氢气燃烧"], a:1, tag:"反应热"},
+    {q:"已知 1 g 氢气完全燃烧生成液态水放出 142.9 kJ 热量，则氢气的燃烧热为（ ）", o:["142.9 kJ·mol⁻¹","285.8 kJ·mol⁻¹","571.6 kJ·mol⁻¹","无法确定"], a:1, tag:"燃烧热"},
+    {q:"测定中和热时，用浓硫酸代替稀硫酸，测得中和热的绝对值将（ ）", o:["偏大","偏小","不变","无法判断"], a:0, tag:"中和热"},
+    {q:"pH = 3 的盐酸与 pH = 11 的 NaOH 溶液等体积混合，所得溶液（ ）", o:["呈酸性","呈碱性","呈中性","无法判断"], a:2, tag:"酸碱中和"},
+    {q:"向水中加入少量盐酸，水的电离程度（ ）", o:["增大","减小","不变","先增大后减小"], a:1, tag:"水的电离"},
+    {q:"明矾能用于净水，主要原因是（ ）", o:["Al³⁺ 水解生成 Al(OH)₃ 胶体，吸附悬浮杂质","明矾具有强氧化性","明矾能杀菌消毒","明矾能与水中的 Ca²⁺ 反应"], a:0, tag:"盐类水解"},
+    {q:"铜锌稀硫酸原电池中，铜电极（ ）", o:["是负极","发生氧化反应","是正极，有气泡产生","质量减小"], a:2, tag:"原电池"},
+    {q:"用石墨电极电解 CuCl₂ 溶液，阳极产物是（ ）", o:["Cu","Cl₂","O₂","H₂"], a:1, tag:"电解池"},
+    {q:"下列方法中，不能防止钢铁腐蚀的是（ ）", o:["表面涂油漆","连接锌块","镀铬","镀层破损后不作处理"], a:3, tag:"金属防护"},
+    {q:"下列反应在任何温度下都不能自发进行的是（ ）", o:["ΔH>0，ΔS>0","ΔH<0，ΔS<0","ΔH<0，ΔS>0","ΔH>0，ΔS<0"], a:3, tag:"反应方向"},
+  ],
+  "xx2": [
+    {q:"电子云图中的小黑点越密，表示电子在该处出现的概率密度越大。", o:["正确","错误"], a:0, t:"判断", tag:"电子云"},
+    {q:"能层序数越大，该能层上电子的能量越高。", o:["正确","错误"], a:0, t:"判断", tag:"能层与能级"},
+    {q:"同一能层中，s 能级的能量低于 p 能级。", o:["正确","错误"], a:0, t:"判断", tag:"能层与能级"},
+    {q:"每个原子轨道最多容纳 2 个电子，且这两个电子的自旋方向相反。", o:["正确","错误"], a:0, t:"判断", tag:"原子轨道"},
+    {q:"3p 能级共有 3 个原子轨道。", o:["正确","错误"], a:0, t:"判断", tag:"原子轨道"},
+    {q:"基态氧原子中有 2 个未成对电子。", o:["正确","错误"], a:0, t:"判断", tag:"核外电子排布"},
+    {q:"基态氮原子的 2p 轨道上有 3 个未成对电子。", o:["正确","错误"], a:0, t:"判断", tag:"核外电子排布"},
+    {q:"电负性最大的元素是氟。", o:["正确","错误"], a:0, t:"判断", tag:"电负性"},
+    {q:"元素的电负性越小，其金属性越强。", o:["正确","错误"], a:0, t:"判断", tag:"电负性"},
+    {q:"共价键的键能越大，该共价键越稳定。", o:["正确","错误"], a:0, t:"判断", tag:"键参数"},
+    {q:"单键都是 σ 键。", o:["正确","错误"], a:0, t:"判断", tag:"共价键"},
+    {q:"三键中含有 1 个 σ 键和 2 个 π 键。", o:["正确","错误"], a:0, t:"判断", tag:"共价键"},
+    {q:"分子中既含极性键又含非极性键时，该分子一定是极性分子。", o:["正确","错误"], a:1, t:"判断", tag:"分子极性"},
+    {q:"完全由极性键构成的分子一定是极性分子。", o:["正确","错误"], a:1, t:"判断", tag:"分子极性"},
+    {q:"孤电子对之间的排斥作用大于成键电子对之间的排斥作用。", o:["正确","错误"], a:0, t:"判断", tag:"分子空间结构"},
+    {q:"CH₄、NH₃、H₂O 的键角依次减小。", o:["正确","错误"], a:0, t:"判断", tag:"键参数"},
+    {q:"H₂O 分子的键角小于 NH₃ 分子的键角。", o:["正确","错误"], a:0, t:"判断", tag:"键参数"},
+    {q:"氢键具有方向性和饱和性。", o:["正确","错误"], a:0, t:"判断", tag:"氢键"},
+    {q:"氢键只能存在于分子之间，不能存在于分子内。", o:["正确","错误"], a:1, t:"判断", tag:"氢键"},
+    {q:"水分子间存在氢键，故水的沸点比同族其他元素的氢化物高。", o:["正确","错误"], a:0, t:"判断", tag:"氢键"},
+    {q:"分子晶体熔化时只破坏分子间作用力，不破坏共价键。", o:["正确","错误"], a:0, t:"判断", tag:"分子晶体"},
+    {q:"离子晶体的熔点一般高于分子晶体。", o:["正确","错误"], a:0, t:"判断", tag:"晶体性质比较"},
+    {q:"共价晶体中，原子以共价键结合形成空间网状结构。", o:["正确","错误"], a:0, t:"判断", tag:"共价晶体"},
+    {q:"金属晶体的熔点一定低于离子晶体。", o:["正确","错误"], a:1, t:"判断", tag:"晶体性质比较"},
+    {q:"晶体具有自范性，非晶体没有自范性。", o:["正确","错误"], a:0, t:"判断", tag:"晶体常识"},
+    {q:"晶胞是晶体中最小的重复结构单元。", o:["正确","错误"], a:0, t:"判断", tag:"晶胞"},
+    {q:"按均摊法计算，面心立方晶胞中含 4 个微粒。", o:["正确","错误"], a:0, t:"判断", tag:"晶胞"},
+    {q:"配位键是一种特殊的共价键，由一方提供孤电子对，另一方提供空轨道。", o:["正确","错误"], a:0, t:"判断", tag:"配位键"},
+    {q:"配合物中，中心离子与配体之间以配位键结合。", o:["正确","错误"], a:0, t:"判断", tag:"配合物"},
+    {q:"手性分子与其镜像不能完全重合。", o:["正确","错误"], a:0, t:"判断", tag:"手性分子"},
+    {q:"含有手性碳原子的分子一定是手性分子。", o:["正确","错误"], a:1, t:"判断", tag:"手性分子"},
+    {q:"分子间作用力包括范德华力和氢键。", o:["正确","错误"], a:0, t:"判断", tag:"分子间作用力"},
+    {q:"稀有气体形成的晶体属于分子晶体。", o:["正确","错误"], a:0, t:"判断", tag:"分子晶体"},
+    {q:"石墨能导电，是因为层内存在可自由移动的电子。", o:["正确","错误"], a:0, t:"判断", tag:"混合型晶体"},
+    {q:"二氧化硅晶体中硅原子与氧原子的个数比为 1:2。", o:["正确","错误"], a:0, t:"判断", tag:"共价晶体"},
+    {q:"硅酸盐结构中最基本的结构单元是硅氧四面体。", o:["正确","错误"], a:0, t:"判断", tag:"硅酸盐"},
+    {q:"离子晶体的配位数与阴、阳离子的半径比有关。", o:["正确","错误"], a:0, t:"判断", tag:"离子晶体"},
+    {q:"分子晶体的熔沸点只取决于分子内共价键的强弱。", o:["正确","错误"], a:1, t:"判断", tag:"分子晶体"},
+    {q:"同一周期元素的第一电离能总是从左到右依次增大。", o:["正确","错误"], a:1, t:"判断", tag:"电离能"},
+    {q:"基态铬原子的价电子排布式为 3d⁵4s¹。", o:["正确","错误"], a:0, t:"判断", tag:"核外电子排布"},
+    {q:"下列分子中，中心原子采取 sp 杂化的是（ ）", o:["CH₄","BF₃","CO₂","NH₃"], a:2, tag:"杂化轨道"},
+    {q:"下列微粒的空间结构为三角锥形的是（ ）", o:["CH₄","NH₃","BF₃","CO₂"], a:1, tag:"分子空间结构"},
+    {q:"下列物质属于共价晶体的是（ ）", o:["干冰","冰","碳化硅","氯化钠"], a:2, tag:"晶体类型"},
+    {q:"下列物质属于离子晶体的是（ ）", o:["金刚石","MgO","干冰","铜"], a:1, tag:"晶体类型"},
+    {q:"下列物质属于分子晶体的是（ ）", o:["晶体硅","氯化钾","碘","铝"], a:2, tag:"晶体类型"},
+    {q:"下列分子中属于非极性分子的是（ ）", o:["H₂O","NH₃","CO₂","HCl"], a:2, tag:"分子极性"},
+    {q:"按均摊法，立方晶胞中位于棱上的微粒被几个晶胞共用（ ）", o:["2","4","8","12"], a:1, tag:"晶胞"},
+    {q:"下列氢化物中沸点最低的是（ ）", o:["H₂O","H₂S","H₂Se","H₂Te"], a:1, tag:"氢键"},
+    {q:"下列晶体中，熔化时克服共价键的是（ ）", o:["NaCl","干冰","晶体硅","铁"], a:2, tag:"共价晶体"},
+    {q:"下列微粒中，含有配位键的是（ ）", o:["H₂O","NH₄⁺","CH₄","CO₂"], a:1, tag:"配位键"},
+  ],
+  "xx3": [
+    {q:"有机化合物都含碳元素，但含碳元素的化合物不一定是有机物。", o:["正确","错误"], a:0, t:"判断", tag:"有机物的特点"},
+    {q:"有机物中同分异构现象普遍存在。", o:["正确","错误"], a:0, t:"判断", tag:"同分异构"},
+    {q:"碳原子之间可以形成单键、双键或三键。", o:["正确","错误"], a:0, t:"判断", tag:"有机物的结构特点"},
+    {q:"甲烷与氯气的取代产物中，物质的量最多的是 CH₃Cl。", o:["正确","错误"], a:1, t:"判断", tag:"甲烷"},
+    {q:"乙烯分子中的碳碳双键不能自由旋转。", o:["正确","错误"], a:0, t:"判断", tag:"乙烯"},
+    {q:"乙烯能使酸性 KMnO₄ 溶液褪色，发生的是氧化反应。", o:["正确","错误"], a:0, t:"判断", tag:"乙烯"},
+    {q:"苯的邻二溴代物只有一种，说明苯分子中不存在单双键交替结构。", o:["正确","错误"], a:0, t:"判断", tag:"苯的结构"},
+    {q:"苯不能与溴水发生加成反应，但能萃取溴水中的溴。", o:["正确","错误"], a:0, t:"判断", tag:"苯"},
+    {q:"甲苯能使酸性 KMnO₄ 溶液褪色，说明侧链受苯环的影响。", o:["正确","错误"], a:0, t:"判断", tag:"苯的同系物"},
+    {q:"乙醇与钠反应比水与钠反应更剧烈。", o:["正确","错误"], a:1, t:"判断", tag:"醇"},
+    {q:"乙醇能与氢卤酸发生取代反应生成卤代烃。", o:["正确","错误"], a:0, t:"判断", tag:"醇"},
+    {q:"苯酚的酸性比乙酸强。", o:["正确","错误"], a:1, t:"判断", tag:"酚"},
+    {q:"苯酚能与 Na₂CO₃ 溶液反应生成 NaHCO₃，但不放出 CO₂。", o:["正确","错误"], a:0, t:"判断", tag:"酚"},
+    {q:"乙醛既能被氧化又能被还原。", o:["正确","错误"], a:0, t:"判断", tag:"醛"},
+    {q:"醛类物质都能发生银镜反应。", o:["正确","错误"], a:0, t:"判断", tag:"醛"},
+    {q:"乙酸是弱酸，能使紫色石蕊试液变红。", o:["正确","错误"], a:0, t:"判断", tag:"羧酸"},
+    {q:"酯化反应与酯的水解反应互为可逆反应。", o:["正确","错误"], a:0, t:"判断", tag:"酯"},
+    {q:"油脂属于高分子化合物。", o:["正确","错误"], a:1, t:"判断", tag:"油脂"},
+    {q:"淀粉与纤维素都是天然高分子，水解的最终产物相同。", o:["正确","错误"], a:0, t:"判断", tag:"糖类"},
+    {q:"氨基酸分子中既有氨基又有羧基，因此具有两性。", o:["正确","错误"], a:0, t:"判断", tag:"蛋白质"},
+    {q:"蛋白质遇浓硝酸变黄，属于化学变化。", o:["正确","错误"], a:0, t:"判断", tag:"蛋白质"},
+    {q:"聚乙烯分子中不含碳碳双键。", o:["正确","错误"], a:0, t:"判断", tag:"高分子"},
+    {q:"加成反应的原子利用率为 100%。", o:["正确","错误"], a:0, t:"判断", tag:"反应类型"},
+    {q:"取代反应的原子利用率小于 100%。", o:["正确","错误"], a:0, t:"判断", tag:"反应类型"},
+    {q:"烃完全燃烧只生成 CO₂ 和 H₂O。", o:["正确","错误"], a:0, t:"判断", tag:"有机物的燃烧"},
+    {q:"同系物的化学性质相似。", o:["正确","错误"], a:0, t:"判断", tag:"同系物"},
+    {q:"含有相同官能团的有机物一定互为同系物。", o:["正确","错误"], a:1, t:"判断", tag:"同系物"},
+    {q:"乙醛与 H₂ 加成生成乙醇的反应属于还原反应。", o:["正确","错误"], a:0, t:"判断", tag:"醛"},
+    {q:"卤代烃在 NaOH 的醇溶液中加热主要发生水解反应。", o:["正确","错误"], a:1, t:"判断", tag:"卤代烃"},
+    {q:"检验溴乙烷中的溴元素，需先加 NaOH 溶液加热水解，再用稀硝酸酸化后加 AgNO₃ 溶液。", o:["正确","错误"], a:0, t:"判断", tag:"卤代烃"},
+    {q:"葡萄糖分子中含有 5 个羟基和 1 个醛基。", o:["正确","错误"], a:0, t:"判断", tag:"糖类"},
+    {q:"蔗糖与麦芽糖互为同分异构体。", o:["正确","错误"], a:0, t:"判断", tag:"糖类"},
+    {q:"蛋白质遇重金属盐、强酸、强碱或高温都会发生变性。", o:["正确","错误"], a:0, t:"判断", tag:"蛋白质"},
+    {q:"油脂在碱性条件下的水解称为皂化反应，产物是高级脂肪酸盐和甘油。", o:["正确","错误"], a:0, t:"判断", tag:"油脂"},
+    {q:"乙酸乙酯在碱性条件下水解比在酸性条件下更彻底。", o:["正确","错误"], a:0, t:"判断", tag:"酯"},
+    {q:"苯酚与浓溴水反应生成 2,4,6-三溴苯酚白色沉淀。", o:["正确","错误"], a:0, t:"判断", tag:"酚"},
+    {q:"甲醛的水溶液（福尔马林）可用于浸制生物标本。", o:["正确","错误"], a:0, t:"判断", tag:"醛"},
+    {q:"同分异构体的物理性质可能不同，化学性质可能相似。", o:["正确","错误"], a:0, t:"判断", tag:"同分异构"},
+    {q:"苯的同系物都能使酸性 KMnO₄ 溶液褪色。", o:["正确","错误"], a:1, t:"判断", tag:"苯的同系物"},
+    {q:"乙醇和丙醇互为同系物。", o:["正确","错误"], a:0, t:"判断", tag:"同系物"},
+    {q:"下列物质中，属于芳香烃的是（ ）", o:["环己烷","苯","乙醇","苯酚"], a:1, tag:"芳香烃"},
+    {q:"下列有机物命名正确的是（ ）", o:["CH₃CH(CH₃)CH₂CH₃：2-甲基丁烷","CH₃CH₂CH(CH₃)CH₃：3-甲基丁烷","CH₃CH(CH₃)CH₂CH₂CH₃：3-甲基戊烷","CH₃CH₂CH₂CH₃：2-甲基丙烷"], a:0, tag:"系统命名"},
+    {q:"下列反应属于加成反应的是（ ）", o:["乙烷与氯气光照","乙烯与溴的四氯化碳溶液","苯的硝化","乙酸乙酯的水解"], a:1, tag:"反应类型"},
+    {q:"下列物质中，能与 FeCl₃ 溶液显紫色的是（ ）", o:["苯酚","苯","乙醇","乙酸"], a:0, tag:"酚"},
+    {q:"下列物质中，能发生银镜反应的是（ ）", o:["丙酮","乙醛","乙酸","乙醇"], a:1, tag:"醛"},
+    {q:"下列物质中，能与 NaHCO₃ 溶液反应放出 CO₂ 的是（ ）", o:["乙醇","苯酚","乙酸","乙醛"], a:2, tag:"羧酸"},
+    {q:"下列物质中，能使溴水因化学反应而褪色的是（ ）", o:["甲烷","苯","乙烯","乙酸"], a:2, tag:"烃的性质"},
+    {q:"乙酸乙酯在 NaOH 溶液中加热，发生的反应是（ ）", o:["加成反应","水解反应","消去反应","氧化反应"], a:1, tag:"酯"},
+    {q:"下列关于油脂的说法正确的是（ ）", o:["油脂属于高分子化合物","油脂属于酯类，能发生皂化反应","油脂不能水解","油脂都是固态的"], a:1, tag:"油脂"},
+    {q:"下列关于淀粉和纤维素的说法正确的是（ ）", o:["二者互为同分异构体","二者都是天然高分子，水解最终产物相同","二者都不能水解","二者都能发生银镜反应"], a:1, tag:"糖类"},
+  ],
+};
+
+/* ===== 扩展题库（三）：按公式生成的计算与结构题（答案由程序计算） ===== */
+const EXTRA_QUESTIONS_3 = {"bx1":[{"q":"1.8 g H₂O 的物质的量约为（ ）","o":["0.1 mol","0.2 mol","0.05 mol","1 mol"],"a":0,"tag":"物质的量"},{"q":"8.8 g CO₂ 的物质的量约为（ ）","o":["0.2 mol","0.4 mol","0.1 mol","2 mol"],"a":0,"tag":"物质的量"},{"q":"20 g NaOH 的物质的量约为（ ）","o":["0.5 mol","1 mol","0.25 mol","5 mol"],"a":0,"tag":"物质的量"},{"q":"98 g H₂SO₄ 的物质的量约为（ ）","o":["1 mol","2 mol","0.5 mol","10 mol"],"a":0,"tag":"物质的量"},{"q":"64 g O₂ 的物质的量约为（ ）","o":["2 mol","4 mol","1 mol","20 mol"],"a":0,"tag":"物质的量"},{"q":"5.6 g Fe 的物质的量约为（ ）","o":["0.1 mol","0.2 mol","0.05 mol","1 mol"],"a":0,"tag":"物质的量"},{"q":"20 g CaCO₃ 的物质的量约为（ ）","o":["0.2 mol","0.4 mol","0.1 mol","2 mol"],"a":0,"tag":"物质的量"},{"q":"4.25 g NH₃ 的物质的量约为（ ）","o":["0.25 mol","0.5 mol","0.125 mol","2.5 mol"],"a":0,"tag":"物质的量"},{"q":"80 g CuSO₄ 的物质的量约为（ ）","o":["0.5 mol","1 mol","0.25 mol","5 mol"],"a":0,"tag":"物质的量"},{"q":"106 g Na₂CO₃ 的物质的量约为（ ）","o":["1 mol","2 mol","0.5 mol","10 mol"],"a":0,"tag":"物质的量"},{"q":"149 g KCl 的物质的量约为（ ）","o":["2 mol","4 mol","1 mol","20 mol"],"a":0,"tag":"物质的量"},{"q":"标准状况下，0.1 mol H₂ 的体积约为（ ）","o":["2.24 L","4.48 L","1.12 L","0.224 L"],"a":0,"tag":"气体摩尔体积"},{"q":"标准状况下，0.5 mol O₂ 的体积约为（ ）","o":["11.2 L","22.4 L","5.6 L","1.12 L"],"a":0,"tag":"气体摩尔体积"},{"q":"标准状况下，1 mol N₂ 的体积约为（ ）","o":["22.4 L","44.8 L","11.2 L","2.24 L"],"a":0,"tag":"气体摩尔体积"},{"q":"标准状况下，2 mol CO₂ 的体积约为（ ）","o":["44.8 L","89.6 L","22.4 L","4.48 L"],"a":0,"tag":"气体摩尔体积"},{"q":"标准状况下，0.1 mol NH₃ 的体积约为（ ）","o":["2.24 L","4.48 L","1.12 L","0.224 L"],"a":0,"tag":"气体摩尔体积"},{"q":"标准状况下，0.5 mol Cl₂ 的体积约为（ ）","o":["11.2 L","22.4 L","5.6 L","1.12 L"],"a":0,"tag":"气体摩尔体积"},{"q":"0.1 mol H₂O 中含有的原子数约为（ ）","o":["0.3NA","0.1NA","0.6NA","0.15NA"],"a":0,"tag":"物质的量"},{"q":"0.2 mol CO₂ 中含有的原子数约为（ ）","o":["0.6NA","0.2NA","1.2NA","0.3NA"],"a":0,"tag":"物质的量"},{"q":"0.5 mol NH₃ 中含有的原子数约为（ ）","o":["2NA","0.5NA","4NA","1NA"],"a":0,"tag":"物质的量"},{"q":"1 mol CH₄ 中含有的原子数约为（ ）","o":["5NA","1NA","10NA","2.5NA"],"a":0,"tag":"物质的量"},{"q":"0.1 mol H₂SO₄ 中含有的原子数约为（ ）","o":["0.7NA","0.1NA","1.4NA","0.35NA"],"a":0,"tag":"物质的量"},{"q":"0.2 mol C₂H₅OH 中含有的原子数约为（ ）","o":["1.8NA","0.2NA","3.6NA","0.9NA"],"a":0,"tag":"物质的量"},{"q":"0.5 mol O₂ 中含有的原子数约为（ ）","o":["1NA","0.5NA","2NA"],"a":0,"tag":"物质的量"},{"q":"1 mol CO 中含有的原子数约为（ ）","o":["2NA","1NA","4NA"],"a":0,"tag":"物质的量"},{"q":"将 4 g NaOH 溶于水配成 100 mL 溶液，其物质的量浓度为（ ）","o":["1 mol·L⁻¹","2 mol·L⁻¹","0.5 mol·L⁻¹","0.1 mol·L⁻¹"],"a":0,"tag":"物质的量浓度"},{"q":"将 8 g NaOH 溶于水配成 100 mL 溶液，其物质的量浓度为（ ）","o":["2 mol·L⁻¹","4 mol·L⁻¹","1 mol·L⁻¹","0.2 mol·L⁻¹"],"a":0,"tag":"物质的量浓度"},{"q":"将 20 g NaOH 溶于水配成 250 mL 溶液，其物质的量浓度为（ ）","o":["2 mol·L⁻¹","4 mol·L⁻¹","1 mol·L⁻¹","0.2 mol·L⁻¹"],"a":0,"tag":"物质的量浓度"},{"q":"将 40 g NaOH 溶于水配成 250 mL 溶液，其物质的量浓度为（ ）","o":["4 mol·L⁻¹","8 mol·L⁻¹","2 mol·L⁻¹","0.4 mol·L⁻¹"],"a":0,"tag":"物质的量浓度"},{"q":"将 10.6 g Na₂CO₃ 溶于水配成 100 mL 溶液，其物质的量浓度为（ ）","o":["1 mol·L⁻¹","2 mol·L⁻¹","0.5 mol·L⁻¹","0.1 mol·L⁻¹"],"a":0,"tag":"物质的量浓度"},{"q":"将 21.2 g Na₂CO₃ 溶于水配成 100 mL 溶液，其物质的量浓度为（ ）","o":["2 mol·L⁻¹","4 mol·L⁻¹","1 mol·L⁻¹","0.2 mol·L⁻¹"],"a":0,"tag":"物质的量浓度"},{"q":"将 53 g Na₂CO₃ 溶于水配成 250 mL 溶液，其物质的量浓度为（ ）","o":["2 mol·L⁻¹","4 mol·L⁻¹","1 mol·L⁻¹","0.2 mol·L⁻¹"],"a":0,"tag":"物质的量浓度"},{"q":"将 106 g Na₂CO₃ 溶于水配成 250 mL 溶液，其物质的量浓度为（ ）","o":["4 mol·L⁻¹","8 mol·L⁻¹","2 mol·L⁻¹","0.4 mol·L⁻¹"],"a":0,"tag":"物质的量浓度"},{"q":"1 mol O₂ 与 1 mol CH₄ 所含分子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol O₂ 与 1 mol CH₄ 的质量相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"1 mol O₂ 与 1 mol CH₄ 所含原子数相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"标准状况下，1 mol O₂ 与 1 mol CH₄ 的体积相同。","o":["正确","错误"],"a":0,"tag":"气体摩尔体积","t":"判断"},{"q":"1 mol O₃ 与 1 mol CO 所含分子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol O₃ 与 1 mol CO 的质量相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"1 mol O₃ 与 1 mol CO 所含原子数相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"标准状况下，1 mol O₃ 与 1 mol CO 的体积相同。","o":["正确","错误"],"a":0,"tag":"气体摩尔体积","t":"判断"},{"q":"1 mol H₂O 与 1 mol CO₂ 所含分子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol H₂O 与 1 mol CO₂ 的质量相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"1 mol H₂O 与 1 mol CO₂ 所含原子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"标准状况下，1 mol H₂O 与 1 mol CO₂ 的体积相同。","o":["正确","错误"],"a":1,"tag":"气体摩尔体积","t":"判断"},{"q":"1 mol CH₄ 与 1 mol N₂ 所含分子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol CH₄ 与 1 mol N₂ 的质量相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"1 mol CH₄ 与 1 mol N₂ 所含原子数相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"标准状况下，1 mol CH₄ 与 1 mol N₂ 的体积相同。","o":["正确","错误"],"a":0,"tag":"气体摩尔体积","t":"判断"},{"q":"1 mol CO 与 1 mol C₂H₄ 所含分子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol CO 与 1 mol C₂H₄ 的质量相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol CO 与 1 mol C₂H₄ 所含原子数相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"标准状况下，1 mol CO 与 1 mol C₂H₄ 的体积相同。","o":["正确","错误"],"a":0,"tag":"气体摩尔体积","t":"判断"},{"q":"1 mol CO₂ 与 1 mol O₂ 所含分子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol CO₂ 与 1 mol O₂ 的质量相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"1 mol CO₂ 与 1 mol O₂ 所含原子数相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"标准状况下，1 mol CO₂ 与 1 mol O₂ 的体积相同。","o":["正确","错误"],"a":0,"tag":"气体摩尔体积","t":"判断"},{"q":"1 mol N₂ 与 1 mol O₃ 所含分子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol N₂ 与 1 mol O₃ 的质量相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"1 mol N₂ 与 1 mol O₃ 所含原子数相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"标准状况下，1 mol N₂ 与 1 mol O₃ 的体积相同。","o":["正确","错误"],"a":0,"tag":"气体摩尔体积","t":"判断"},{"q":"1 mol C₂H₄ 与 1 mol H₂O 所含分子数相同。","o":["正确","错误"],"a":0,"tag":"物质的量","t":"判断"},{"q":"1 mol C₂H₄ 与 1 mol H₂O 的质量相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"1 mol C₂H₄ 与 1 mol H₂O 所含原子数相同。","o":["正确","错误"],"a":1,"tag":"物质的量","t":"判断"},{"q":"标准状况下，1 mol C₂H₄ 与 1 mol H₂O 的体积相同。","o":["正确","错误"],"a":1,"tag":"气体摩尔体积","t":"判断"}],"bx2":[{"q":"1 mol CH₄ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["2 mol","3 mol","4 mol","1 mol"],"a":0,"tag":"烃的燃烧"},{"q":"1 mol CH₄ 完全燃烧，标准状况下生成 CO₂ 的体积约为（ ）","o":["22.4 L","11.2 L","44.8 L","23.4 L"],"a":0,"tag":"烃的燃烧"},{"q":"0.5 mol C₂H₆ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["1.75 mol","2.75 mol","3.5 mol","0.875 mol"],"a":0,"tag":"烃的燃烧"},{"q":"0.5 mol C₂H₆ 完全燃烧，标准状况下生成 CO₂ 的体积约为（ ）","o":["22.4 L","11.2 L","44.8 L","24.4 L"],"a":0,"tag":"烃的燃烧"},{"q":"2 mol C₃H₈ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["10 mol","11 mol","20 mol","5 mol"],"a":0,"tag":"烃的燃烧"},{"q":"2 mol C₃H₈ 完全燃烧，标准状况下生成 CO₂ 的体积约为（ ）","o":["134.4 L","67.2 L","268.8 L","137.4 L"],"a":0,"tag":"烃的燃烧"},{"q":"1 mol C₄H₁₀ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["6.5 mol","7.5 mol","13 mol","3.25 mol"],"a":0,"tag":"烃的燃烧"},{"q":"1 mol C₄H₁₀ 完全燃烧，标准状况下生成 CO₂ 的体积约为（ ）","o":["89.6 L","44.8 L","179.2 L","93.6 L"],"a":0,"tag":"烃的燃烧"},{"q":"0.5 mol C₂H₄ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["1.5 mol","2.5 mol","3 mol","0.75 mol"],"a":0,"tag":"烃的燃烧"},{"q":"0.5 mol C₂H₄ 完全燃烧，标准状况下生成 CO₂ 的体积约为（ ）","o":["22.4 L","11.2 L","44.8 L","24.4 L"],"a":0,"tag":"烃的燃烧"},{"q":"2 mol C₂H₂ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["5 mol","6 mol","10 mol","2.5 mol"],"a":0,"tag":"烃的燃烧"},{"q":"2 mol C₂H₂ 完全燃烧，标准状况下生成 CO₂ 的体积约为（ ）","o":["89.6 L","44.8 L","179.2 L","91.6 L"],"a":0,"tag":"烃的燃烧"},{"q":"1 mol C₃H₆ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["4.5 mol","5.5 mol","9 mol","2.25 mol"],"a":0,"tag":"烃的燃烧"},{"q":"1 mol C₃H₆ 完全燃烧，标准状况下生成 CO₂ 的体积约为（ ）","o":["67.2 L","33.6 L","134.4 L","70.2 L"],"a":0,"tag":"烃的燃烧"},{"q":"0.5 mol C₆H₆ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["3.75 mol","4.75 mol","7.5 mol","1.875 mol"],"a":0,"tag":"烃的燃烧"},{"q":"0.5 mol C₆H₆ 完全燃烧，标准状况下生成 CO₂ 的体积约为（ ）","o":["67.2 L","33.6 L","134.4 L","73.2 L"],"a":0,"tag":"烃的燃烧"},{"q":"在 1 L 密闭容器中，2 min 内某反应物的物质的量由 1 mol 减小到 0.4 mol，则该反应物的平均反应速率为（ ）","o":["0.3 mol·L⁻¹·min⁻¹","0.6 mol·L⁻¹·min⁻¹","0.15 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"在 2 L 密闭容器中，5 min 内某反应物的物质的量由 2 mol 减小到 1.2 mol，则该反应物的平均反应速率为（ ）","o":["0.08 mol·L⁻¹·min⁻¹","0.16 mol·L⁻¹·min⁻¹","0.04 mol·L⁻¹·min⁻¹","0.008 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"在 1 L 密闭容器中，2 min 内某反应物的物质的量由 1.6 mol 减小到 0.8 mol，则该反应物的平均反应速率为（ ）","o":["0.4 mol·L⁻¹·min⁻¹","0.8 mol·L⁻¹·min⁻¹","0.2 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"在 2 L 密闭容器中，5 min 内某反应物的物质的量由 0.8 mol 减小到 0.2 mol，则该反应物的平均反应速率为（ ）","o":["0.06 mol·L⁻¹·min⁻¹","0.12 mol·L⁻¹·min⁻¹","0.03 mol·L⁻¹·min⁻¹","0.006 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"在 1 L 密闭容器中，2 min 内某反应物的物质的量由 1 mol 减小到 0.4 mol，则该反应物的平均反应速率为（ ）","o":["0.3 mol·L⁻¹·min⁻¹","0.6 mol·L⁻¹·min⁻¹","0.15 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"在 2 L 密闭容器中，5 min 内某反应物的物质的量由 2 mol 减小到 1.2 mol，则该反应物的平均反应速率为（ ）","o":["0.08 mol·L⁻¹·min⁻¹","0.16 mol·L⁻¹·min⁻¹","0.04 mol·L⁻¹·min⁻¹","0.008 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"在 1 L 密闭容器中，2 min 内某反应物的物质的量由 1.6 mol 减小到 0.8 mol，则该反应物的平均反应速率为（ ）","o":["0.4 mol·L⁻¹·min⁻¹","0.8 mol·L⁻¹·min⁻¹","0.2 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"在 2 L 密闭容器中，5 min 内某反应物的物质的量由 0.8 mol 减小到 0.2 mol，则该反应物的平均反应速率为（ ）","o":["0.06 mol·L⁻¹·min⁻¹","0.12 mol·L⁻¹·min⁻¹","0.03 mol·L⁻¹·min⁻¹","0.006 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"同温同压下，等体积的 CH₄ 与 C₃H₈ 气体的质量之比为（ ）","o":["4:11","11:4","1:1","4:22"],"a":0,"tag":"阿伏伽德罗定律"},{"q":"同温同压下，等体积的 C₂H₆ 与 C₄H₁₀ 气体的质量之比为（ ）","o":["15:29","29:15","1:1","15:58"],"a":0,"tag":"阿伏伽德罗定律"},{"q":"同温同压下，等体积的 C₃H₈ 与 C₂H₄ 气体的质量之比为（ ）","o":["11:7","7:11","1:1","11:14"],"a":0,"tag":"阿伏伽德罗定律"},{"q":"同温同压下，等体积的 C₄H₁₀ 与 C₂H₂ 气体的质量之比为（ ）","o":["29:13","13:29","1:1","29:26"],"a":0,"tag":"阿伏伽德罗定律"},{"q":"同温同压下，等体积的 C₂H₄ 与 C₃H₆ 气体的质量之比为（ ）","o":["2:3","3:2","1:1","2:6"],"a":0,"tag":"阿伏伽德罗定律"},{"q":"同温同压下，等体积的 C₂H₂ 与 C₆H₆ 气体的质量之比为（ ）","o":["1:3","3:1","1:1","1:6"],"a":0,"tag":"阿伏伽德罗定律"},{"q":"CH₄ 完全燃烧生成 CO₂ 与 H₂O 的物质的量之比为（ ）","o":["1:2","2:1","1:4","1:1"],"a":0,"tag":"烃的燃烧"},{"q":"C₂H₆ 完全燃烧生成 CO₂ 与 H₂O 的物质的量之比为（ ）","o":["2:3","3:2","2:6","1:1"],"a":0,"tag":"烃的燃烧"},{"q":"C₃H₈ 完全燃烧生成 CO₂ 与 H₂O 的物质的量之比为（ ）","o":["3:4","4:3","3:8","1:1"],"a":0,"tag":"烃的燃烧"},{"q":"C₄H₁₀ 完全燃烧生成 CO₂ 与 H₂O 的物质的量之比为（ ）","o":["4:5","5:4","4:10","1:1"],"a":0,"tag":"烃的燃烧"},{"q":"C₂H₂ 完全燃烧生成 CO₂ 与 H₂O 的物质的量之比为（ ）","o":["2:1","1:2","2:2","1:1"],"a":0,"tag":"烃的燃烧"},{"q":"C₆H₆ 完全燃烧生成 CO₂ 与 H₂O 的物质的量之比为（ ）","o":["6:3","3:6","6:6","1:1"],"a":0,"tag":"烃的燃烧"},{"q":"1 mol C₂H₆ 完全燃烧消耗 O₂ 的物质的量大于 1 mol CH₄ 完全燃烧消耗 O₂ 的物质的量。","o":["正确","错误"],"a":0,"tag":"烃的燃烧","t":"判断"},{"q":"1 mol C₃H₈ 完全燃烧消耗 O₂ 的物质的量大于 1 mol C₂H₆ 完全燃烧消耗 O₂ 的物质的量。","o":["正确","错误"],"a":0,"tag":"烃的燃烧","t":"判断"},{"q":"1 mol C₄H₁₀ 完全燃烧消耗 O₂ 的物质的量大于 1 mol C₃H₈ 完全燃烧消耗 O₂ 的物质的量。","o":["正确","错误"],"a":0,"tag":"烃的燃烧","t":"判断"},{"q":"1 mol C₂H₄ 完全燃烧消耗 O₂ 的物质的量大于 1 mol C₄H₁₀ 完全燃烧消耗 O₂ 的物质的量。","o":["正确","错误"],"a":1,"tag":"烃的燃烧","t":"判断"},{"q":"1 mol C₂H₂ 完全燃烧消耗 O₂ 的物质的量大于 1 mol C₂H₄ 完全燃烧消耗 O₂ 的物质的量。","o":["正确","错误"],"a":1,"tag":"烃的燃烧","t":"判断"},{"q":"1 mol C₃H₆ 完全燃烧消耗 O₂ 的物质的量大于 1 mol C₂H₂ 完全燃烧消耗 O₂ 的物质的量。","o":["正确","错误"],"a":0,"tag":"烃的燃烧","t":"判断"},{"q":"1 mol C₆H₆ 完全燃烧消耗 O₂ 的物质的量大于 1 mol C₃H₆ 完全燃烧消耗 O₂ 的物质的量。","o":["正确","错误"],"a":0,"tag":"烃的燃烧","t":"判断"},{"q":"1 mol CH₄ 完全燃烧消耗 O₂ 的物质的量大于 1 mol C₆H₆ 完全燃烧消耗 O₂ 的物质的量。","o":["正确","错误"],"a":1,"tag":"烃的燃烧","t":"判断"}],"xx1":[{"q":"常温下，c(H⁺) = 1×10⁻¹ mol·L⁻¹ 的盐酸，其 pH 为（ ）","o":["1","2","13","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(H⁺) = 1×10⁻² mol·L⁻¹ 的盐酸，其 pH 为（ ）","o":["2","3","12","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(H⁺) = 1×10⁻³ mol·L⁻¹ 的盐酸，其 pH 为（ ）","o":["3","4","11","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(H⁺) = 1×10⁻⁴ mol·L⁻¹ 的盐酸，其 pH 为（ ）","o":["4","5","10","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(H⁺) = 1×10⁻⁵ mol·L⁻¹ 的盐酸，其 pH 为（ ）","o":["5","6","9","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(OH⁻) = 1×10⁻¹ mol·L⁻¹ 的 NaOH 溶液，其 pH 为（ ）","o":["13","1","15","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(OH⁻) = 1×10⁻² mol·L⁻¹ 的 NaOH 溶液，其 pH 为（ ）","o":["12","2","16","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(OH⁻) = 1×10⁻³ mol·L⁻¹ 的 NaOH 溶液，其 pH 为（ ）","o":["11","3","17","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(OH⁻) = 1×10⁻⁴ mol·L⁻¹ 的 NaOH 溶液，其 pH 为（ ）","o":["10","4","18","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(OH⁻) = 1×10⁻⁵ mol·L⁻¹ 的 NaOH 溶液，其 pH 为（ ）","o":["9","5","19","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，c(OH⁻) = 1×10⁻⁶ mol·L⁻¹ 的 NaOH 溶液，其 pH 为（ ）","o":["8","6","20","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，将 pH = 2 的盐酸稀释 10¹ 倍，所得溶液的 pH 约为（ ）","o":["3","2","4","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，将 pH = 2 的盐酸稀释 10² 倍，所得溶液的 pH 约为（ ）","o":["4","2","5","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，将 pH = 3 的盐酸稀释 10¹ 倍，所得溶液的 pH 约为（ ）","o":["4","3","5","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，将 pH = 3 的盐酸稀释 10² 倍，所得溶液的 pH 约为（ ）","o":["5","3","6","7"],"a":0,"tag":"pH 计算"},{"q":"常温下，将 pH = 4 的盐酸稀释 10¹ 倍，所得溶液的 pH 约为（ ）","o":["5","4","6","7"],"a":0,"tag":"pH 计算"},{"q":"某反应中，某物质的浓度在 2 min 内由 1 mol·L⁻¹ 减小到 0.4 mol·L⁻¹，则 2 min 内该物质的平均反应速率为（ ）","o":["0.3 mol·L⁻¹·min⁻¹","0.6 mol·L⁻¹·min⁻¹","0.15 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 5 min 内由 2 mol·L⁻¹ 减小到 0.8 mol·L⁻¹，则 5 min 内该物质的平均反应速率为（ ）","o":["0.24 mol·L⁻¹·min⁻¹","0.48 mol·L⁻¹·min⁻¹","0.12 mol·L⁻¹·min⁻¹","1.2 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 2 min 内由 0.8 mol·L⁻¹ 减小到 0.2 mol·L⁻¹，则 2 min 内该物质的平均反应速率为（ ）","o":["0.3 mol·L⁻¹·min⁻¹","0.6 mol·L⁻¹·min⁻¹","0.15 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 5 min 内由 1.6 mol·L⁻¹ 减小到 0.4 mol·L⁻¹，则 5 min 内该物质的平均反应速率为（ ）","o":["0.24 mol·L⁻¹·min⁻¹","0.48 mol·L⁻¹·min⁻¹","0.12 mol·L⁻¹·min⁻¹","1.2 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 2 min 内由 1 mol·L⁻¹ 减小到 0.4 mol·L⁻¹，则 2 min 内该物质的平均反应速率为（ ）","o":["0.3 mol·L⁻¹·min⁻¹","0.6 mol·L⁻¹·min⁻¹","0.15 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 5 min 内由 2 mol·L⁻¹ 减小到 0.8 mol·L⁻¹，则 5 min 内该物质的平均反应速率为（ ）","o":["0.24 mol·L⁻¹·min⁻¹","0.48 mol·L⁻¹·min⁻¹","0.12 mol·L⁻¹·min⁻¹","1.2 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 2 min 内由 0.8 mol·L⁻¹ 减小到 0.2 mol·L⁻¹，则 2 min 内该物质的平均反应速率为（ ）","o":["0.3 mol·L⁻¹·min⁻¹","0.6 mol·L⁻¹·min⁻¹","0.15 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 5 min 内由 1.6 mol·L⁻¹ 减小到 0.4 mol·L⁻¹，则 5 min 内该物质的平均反应速率为（ ）","o":["0.24 mol·L⁻¹·min⁻¹","0.48 mol·L⁻¹·min⁻¹","0.12 mol·L⁻¹·min⁻¹","1.2 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 2 min 内由 1 mol·L⁻¹ 减小到 0.4 mol·L⁻¹，则 2 min 内该物质的平均反应速率为（ ）","o":["0.3 mol·L⁻¹·min⁻¹","0.6 mol·L⁻¹·min⁻¹","0.15 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"某反应中，某物质的浓度在 5 min 内由 2 mol·L⁻¹ 减小到 0.8 mol·L⁻¹，则 5 min 内该物质的平均反应速率为（ ）","o":["0.24 mol·L⁻¹·min⁻¹","0.48 mol·L⁻¹·min⁻¹","0.12 mol·L⁻¹·min⁻¹","1.2 mol·L⁻¹·min⁻¹"],"a":0,"tag":"化学反应速率"},{"q":"1 L 密闭容器中充入 2 mol A，达到平衡时 A 剩余 1.6 mol，则 A 的转化率为（ ）","o":["20%","80%","10%","40%"],"a":0,"tag":"化学平衡"},{"q":"1 L 密闭容器中充入 4 mol A，达到平衡时 A 剩余 2.4 mol，则 A 的转化率为（ ）","o":["40%","60%","20%","80%"],"a":0,"tag":"化学平衡"},{"q":"1 L 密闭容器中充入 0.5 mol A，达到平衡时 A 剩余 0.2 mol，则 A 的转化率为（ ）","o":["60%","40%","30%","120%"],"a":0,"tag":"化学平衡"},{"q":"1 L 密闭容器中充入 2 mol A，达到平衡时 A 剩余 0.4 mol，则 A 的转化率为（ ）","o":["80%","20%","40%","160%"],"a":0,"tag":"化学平衡"},{"q":"1 L 密闭容器中充入 4 mol A，达到平衡时 A 剩余 3.2 mol，则 A 的转化率为（ ）","o":["20%","80%","10%","40%"],"a":0,"tag":"化学平衡"},{"q":"1 L 密闭容器中充入 1 mol A，达到平衡时 A 剩余 0.6 mol，则 A 的转化率为（ ）","o":["40%","60%","20%","80%"],"a":0,"tag":"化学平衡"},{"q":"常温下，将 pH = 2 的盐酸稀释 10¹ 倍后，溶液的 pH 约为 3。","o":["正确","错误"],"a":0,"tag":"pH 计算","t":"判断"},{"q":"常温下，将 pH = 3 的盐酸稀释 10² 倍后，溶液的 pH 约为 5。","o":["正确","错误"],"a":0,"tag":"pH 计算","t":"判断"},{"q":"常温下，将 pH = 4 的盐酸稀释 10¹ 倍后，溶液的 pH 约为 5。","o":["正确","错误"],"a":0,"tag":"pH 计算","t":"判断"},{"q":"常温下，将 pH = 2 的盐酸稀释 10² 倍后，溶液的 pH 约为 4。","o":["正确","错误"],"a":0,"tag":"pH 计算","t":"判断"},{"q":"常温下，将 pH = 3 的盐酸稀释 10¹ 倍后，溶液的 pH 约为 4。","o":["正确","错误"],"a":0,"tag":"pH 计算","t":"判断"},{"q":"常温下，将 pH = 4 的盐酸稀释 10² 倍后，溶液的 pH 约为 6。","o":["正确","错误"],"a":0,"tag":"pH 计算","t":"判断"}],"xx2":[{"q":"立方晶胞中，位于顶点上的微粒被几个晶胞共用（ ）","o":["8","16","4","2"],"a":0,"tag":"晶胞"},{"q":"立方晶胞中，位于棱上的微粒被几个晶胞共用（ ）","o":["4","8","2","6"],"a":0,"tag":"晶胞"},{"q":"立方晶胞中，位于面心上的微粒被几个晶胞共用（ ）","o":["2","4","1","8"],"a":0,"tag":"晶胞"},{"q":"立方晶胞中，位于体心上的微粒被几个晶胞共用（ ）","o":["1","2","4","8"],"a":0,"tag":"晶胞"},{"q":"下列微粒中，中心原子采取 sp³ 杂化的是（ ）","o":["CH₄","C₂H₄","BF₃","HCN"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp³ 杂化的是（ ）","o":["NH₃","HCN","CO₂","C₂H₄"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp³ 杂化的是（ ）","o":["H₂O","C₂H₄","CO₂","CO₃²⁻"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp² 杂化的是（ ）","o":["BF₃","HCN","PCl₃","CH₄"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp 杂化的是（ ）","o":["CO₂","H₂O","SO₃","CO₃²⁻"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp² 杂化的是（ ）","o":["C₂H₄","HCN","CO₂","PCl₃"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp 杂化的是（ ）","o":["C₂H₂","CH₄","PCl₃","CO₃²⁻"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp² 杂化的是（ ）","o":["SO₂","HCN","BeCl₂","H₂O"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp² 杂化的是（ ）","o":["SO₃","BeCl₂","CH₄","HCN"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp 杂化的是（ ）","o":["HCN","SO₂","SO₃","C₂H₄"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp 杂化的是（ ）","o":["BeCl₂","NH₃","H₂S","SO₃"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒中，中心原子采取 sp³ 杂化的是（ ）","o":["SiCl₄","SO₃","BF₃","C₂H₂"],"a":0,"tag":"杂化轨道"},{"q":"下列微粒的空间结构为正四面体形的是（ ）","o":["CH₄","C₂H₂","BF₃","NH₃"],"a":0,"tag":"分子空间结构"},{"q":"下列微粒的空间结构为V 形的是（ ）","o":["H₂O","SO₃","NH₃","PCl₃"],"a":0,"tag":"分子空间结构"},{"q":"下列微粒的空间结构为直线形的是（ ）","o":["CO₂","CH₄","SO₂","C₂H₄"],"a":0,"tag":"分子空间结构"},{"q":"下列微粒的空间结构为直线形的是（ ）","o":["C₂H₂","BF₃","SO₃","NH₃"],"a":0,"tag":"分子空间结构"},{"q":"下列微粒的空间结构为平面三角形的是（ ）","o":["SO₃","CH₄","HCN","SO₂"],"a":0,"tag":"分子空间结构"},{"q":"下列微粒的空间结构为直线形的是（ ）","o":["BeCl₂","CH₄","SO₂","NH₃"],"a":0,"tag":"分子空间结构"},{"q":"下列物质中属于共价晶体的是（ ）","o":["金刚石","铝","干冰","KCl"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于共价晶体的是（ ）","o":["晶体硅","干冰","NaCl","MgO"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于共价晶体的是（ ）","o":["碳化硅","冰","S₈","NaCl"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于离子晶体的是（ ）","o":["NaCl","二氧化硅","S₈","干冰"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于离子晶体的是（ ）","o":["MgO","干冰","S₈","晶体硅"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于离子晶体的是（ ）","o":["CaF₂","二氧化硅","干冰","铜"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于分子晶体的是（ ）","o":["干冰","二氧化硅","铝","KCl"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于分子晶体的是（ ）","o":["冰","CaF₂","铁","KCl"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于分子晶体的是（ ）","o":["碘","铁","MgO","碳化硅"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于金属晶体的是（ ）","o":["铜","冰","MgO","CaF₂"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于金属晶体的是（ ）","o":["铁","CaF₂","NaCl","冰"],"a":0,"tag":"晶体类型"},{"q":"下列物质中属于金属晶体的是（ ）","o":["铝","二氧化硅","金刚石","MgO"],"a":0,"tag":"晶体类型"},{"q":"基态Na原子的电子排布式为 1s²2s²2p⁶3s¹。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态Na原子的最外层电子中有 2 个未成对电子。","o":["正确","错误"],"a":1,"tag":"核外电子排布","t":"判断"},{"q":"基态Mg原子的电子排布式为 1s²2s²2p⁶3s²。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态Al原子的电子排布式为 1s²2s²2p⁶3s²3p¹。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态Al原子的最外层电子中有 2 个未成对电子。","o":["正确","错误"],"a":1,"tag":"核外电子排布","t":"判断"},{"q":"基态Si原子的电子排布式为 1s²2s²2p⁶3s²3p²。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态P原子的电子排布式为 1s²2s²2p⁶3s²3p³。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态P原子的最外层电子中有 2 个未成对电子。","o":["正确","错误"],"a":1,"tag":"核外电子排布","t":"判断"},{"q":"基态S原子的电子排布式为 1s²2s²2p⁶3s²3p⁴。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态Cl原子的电子排布式为 1s²2s²2p⁶3s²3p⁵。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态Cl原子的最外层电子中有 2 个未成对电子。","o":["正确","错误"],"a":1,"tag":"核外电子排布","t":"判断"},{"q":"基态Ar原子的电子排布式为 1s²2s²2p⁶3s²3p⁶。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态K原子的电子排布式为 1s²2s²2p⁶3s²3p⁶4s¹。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"},{"q":"基态K原子的最外层电子中有 2 个未成对电子。","o":["正确","错误"],"a":1,"tag":"核外电子排布","t":"判断"},{"q":"基态Ca原子的电子排布式为 1s²2s²2p⁶3s²3p⁶4s²。","o":["正确","错误"],"a":0,"tag":"核外电子排布","t":"判断"}],"xx3":[{"q":"分子式为 C₄H₁₀ 的同分异构体有（ ）","o":["2 种","3 种","1 种","4 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₅H₁₂ 的同分异构体有（ ）","o":["3 种","4 种","2 种","5 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₆H₁₄ 的同分异构体有（ ）","o":["5 种","6 种","4 种","7 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₄H₈（烯烃，不考虑顺反异构）的同分异构体有（ ）","o":["3 种","4 种","2 种","5 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₃H₇Cl 的同分异构体有（ ）","o":["2 种","3 种","1 种","4 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₄H₉Cl 的同分异构体有（ ）","o":["4 种","5 种","3 种","6 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₂H₆O 的同分异构体有（ ）","o":["2 种","3 种","1 种","4 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₄H₈O₂（酯）的同分异构体有（ ）","o":["4 种","5 种","3 种","6 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₄H₁₀O（醇）的同分异构体有（ ）","o":["4 种","5 种","3 种","6 种"],"a":0,"tag":"同分异构"},{"q":"分子式为 C₅H₁₀（烯烃）的同分异构体有（ ）","o":["5 种","6 种","4 种","7 种"],"a":0,"tag":"同分异构"},{"q":"下列物质中，能与溴水发生反应的是（ ）","o":["乙烯","甲烷","乙醇","乙酸"],"a":0,"tag":"官能团性质"},{"q":"下列物质中，能与酸性KMnO₄溶液发生反应的是（ ）","o":["乙醇","乙酸乙酯","乙酸","溴乙烷"],"a":0,"tag":"官能团性质"},{"q":"下列物质中，能与NaOH溶液发生反应的是（ ）","o":["乙酸乙酯","乙醇","苯","甲烷"],"a":0,"tag":"官能团性质"},{"q":"下列物质中，能与NaHCO₃溶液发生反应的是（ ）","o":["乙酸","乙烯","苯酚","乙醛"],"a":0,"tag":"官能团性质"},{"q":"下列物质中，能与银氨溶液发生反应的是（ ）","o":["乙醛","乙酸","乙酸乙酯","乙烯"],"a":0,"tag":"官能团性质"},{"q":"下列物质中，能与FeCl₃溶液发生反应的是（ ）","o":["苯酚","乙酸","甲烷","乙烯"],"a":0,"tag":"官能团性质"},{"q":"下列物质中，能与金属钠发生反应的是（ ）","o":["乙酸","乙酸乙酯","溴乙烷","乙烯"],"a":0,"tag":"官能团性质"},{"q":"下列物质中，能与浓溴水发生反应的是（ ）","o":["苯酚","乙醇","溴乙烷","苯"],"a":0,"tag":"官能团性质"},{"q":"甲烷能与NaHCO₃溶液发生反应。","o":["正确","错误"],"a":1,"tag":"官能团性质","t":"判断"},{"q":"乙烯能与银氨溶液发生反应。","o":["正确","错误"],"a":1,"tag":"官能团性质","t":"判断"},{"q":"苯能与FeCl₃溶液发生反应。","o":["正确","错误"],"a":1,"tag":"官能团性质","t":"判断"},{"q":"苯酚能与金属钠发生反应。","o":["正确","错误"],"a":0,"tag":"官能团性质","t":"判断"},{"q":"乙醇能与浓溴水发生反应。","o":["正确","错误"],"a":1,"tag":"官能团性质","t":"判断"},{"q":"乙醛能与溴水发生反应。","o":["正确","错误"],"a":0,"tag":"官能团性质","t":"判断"},{"q":"乙酸能与酸性KMnO₄溶液发生反应。","o":["正确","错误"],"a":1,"tag":"官能团性质","t":"判断"},{"q":"乙酸乙酯能与NaOH溶液发生反应。","o":["正确","错误"],"a":0,"tag":"官能团性质","t":"判断"},{"q":"CH₃CH(CH₃)CH₂CH₃ 的名称是（ ）","o":["2-甲基丁烷","3-甲基丁烷","2-甲基丙烷","戊烷"],"a":0,"tag":"系统命名"},{"q":"CH₃CH₂CH(CH₃)CH₂CH₃ 的名称是（ ）","o":["3-甲基戊烷","2-甲基戊烷","3-甲基己烷","2-乙基丁烷"],"a":0,"tag":"系统命名"},{"q":"CH₃C(CH₃)₂CH₃ 的名称是（ ）","o":["2,2-二甲基丙烷","2-甲基丁烷","2,2-二甲基丁烷","戊烷"],"a":0,"tag":"系统命名"},{"q":"CH₃CH=CHCH₃ 的名称是（ ）","o":["2-丁烯","1-丁烯","3-丁烯","丁烷"],"a":0,"tag":"系统命名"},{"q":"CH₃CH₂CH₂OH 的名称是（ ）","o":["1-丙醇","2-丙醇","丙醛","丙酸"],"a":0,"tag":"系统命名"},{"q":"CH₃COOCH₂CH₃ 的名称是（ ）","o":["乙酸乙酯","丙酸甲酯","甲酸丙酯","乙酸甲酯"],"a":0,"tag":"系统命名"},{"q":"1 mol CH₄ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["2 mol","3 mol","4 mol","1 mol"],"a":0,"tag":"有机物的燃烧"},{"q":"1 mol C₂H₆ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["3.5 mol","4.5 mol","7 mol","1.75 mol"],"a":0,"tag":"有机物的燃烧"},{"q":"1 mol C₃H₈ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["5 mol","6 mol","10 mol","2.5 mol"],"a":0,"tag":"有机物的燃烧"},{"q":"1 mol C₂H₅OH 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["3 mol","4 mol","6 mol","1.5 mol"],"a":0,"tag":"有机物的燃烧"},{"q":"1 mol CH₃CHO 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["2.5 mol","3.5 mol","5 mol","1.25 mol"],"a":0,"tag":"有机物的燃烧"},{"q":"1 mol CH₃COOH 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["2 mol","3 mol","4 mol","1 mol"],"a":0,"tag":"有机物的燃烧"},{"q":"1 mol C₆H₁₂O₆ 完全燃烧，消耗 O₂ 的物质的量为（ ）","o":["6 mol","7 mol","12 mol","3 mol"],"a":0,"tag":"有机物的燃烧"}]};
+
+
+/* ===== 扩展题库（四）：补充计算与结构题 ===== */
+const EXTRA_QUESTIONS_4 = {
+  "bx1": [
+    {q:"0.5 mol CO₂ 的质量为（ ）", o:["22 g","44 g","11 g","88 g"], a:0, tag:"物质的量"},
+    {q:"9 g H₂O 的物质的量为（ ）", o:["0.5 mol","1 mol","0.25 mol","9 mol"], a:0, tag:"物质的量"},
+    {q:"标准状况下 4.48 L O₂ 的物质的量为（ ）", o:["0.2 mol","0.4 mol","2 mol","4.48 mol"], a:0, tag:"气体摩尔体积"},
+    {q:"含 0.2 mol Na⁺ 的 Na₂SO₄ 的物质的量为（ ）", o:["0.1 mol","0.2 mol","0.4 mol","0.05 mol"], a:0, tag:"物质的量"},
+    {q:"1 mol·L⁻¹ NaCl 溶液 200 mL 中含 NaCl 的物质的量为（ ）", o:["0.2 mol","0.1 mol","2 mol","0.02 mol"], a:0, tag:"物质的量浓度"},
+    {q:"将 5.85 g NaCl 溶于水配成 100 mL 溶液，其物质的量浓度为（ ）", o:["1 mol·L⁻¹","0.1 mol·L⁻¹","0.5 mol·L⁻¹","5.85 mol·L⁻¹"], a:0, tag:"物质的量浓度"},
+  ],
+  "bx2": [
+    {q:"0.1 mol 乙烯完全燃烧，生成 CO₂ 的物质的量为（ ）", o:["0.2 mol","0.1 mol","0.4 mol","0.05 mol"], a:0, tag:"烃的燃烧"},
+    {q:"1 mol 苯完全燃烧，消耗 O₂ 的物质的量为（ ）", o:["7.5 mol","6 mol","9 mol","15 mol"], a:0, tag:"烃的燃烧"},
+    {q:"标准状况下 11.2 L 甲烷完全燃烧，生成 CO₂ 的体积约为（ ）", o:["11.2 L","5.6 L","22.4 L","2.24 L"], a:0, tag:"烃的燃烧"},
+    {q:"0.1 mol 乙醇完全燃烧，消耗 O₂ 的物质的量为（ ）", o:["0.3 mol","0.2 mol","0.1 mol","0.6 mol"], a:0, tag:"有机物的燃烧"},
+    {q:"1 mol 乙醛完全燃烧，生成 H₂O 的物质的量为（ ）", o:["2 mol","1 mol","3 mol","4 mol"], a:0, tag:"有机物的燃烧"},
+    {q:"同温同压下，等物质的量的 CO 与 N₂ 的质量比为（ ）", o:["1:1","14:14","2:1","1:2"], a:0, tag:"阿伏伽德罗定律"},
+  ],
+  "xx1": [
+    {q:"常温下，0.1 mol·L⁻¹ 盐酸的 pH 为（ ）", o:["1","2","13","0.1"], a:0, tag:"pH 计算"},
+    {q:"常温下，0.01 mol·L⁻¹ 盐酸的 pH 为（ ）", o:["2","1","12","0.01"], a:0, tag:"pH 计算"},
+    {q:"常温下，0.001 mol·L⁻¹ 盐酸的 pH 为（ ）", o:["3","2","11","0.001"], a:0, tag:"pH 计算"},
+    {q:"常温下，0.1 mol·L⁻¹ NaOH 溶液的 pH 为（ ）", o:["13","1","12","14"], a:0, tag:"pH 计算"},
+    {q:"常温下，0.01 mol·L⁻¹ NaOH 溶液的 pH 为（ ）", o:["12","2","13","11"], a:0, tag:"pH 计算"},
+    {q:"常温下，0.001 mol·L⁻¹ NaOH 溶液的 pH 为（ ）", o:["11","3","12","10"], a:0, tag:"pH 计算"},
+    {q:"常温下，pH = 1 的盐酸中 c(H⁺) 为（ ）", o:["0.1 mol·L⁻¹","1 mol·L⁻¹","0.01 mol·L⁻¹","1×10⁻¹³ mol·L⁻¹"], a:0, tag:"pH 计算"},
+    {q:"常温下，pH = 13 的 NaOH 溶液中 c(OH⁻) 为（ ）", o:["0.1 mol·L⁻¹","1 mol·L⁻¹","0.01 mol·L⁻¹","1×10⁻¹³ mol·L⁻¹"], a:0, tag:"pH 计算"},
+    {q:"常温下，将 pH = 1 的盐酸稀释 100 倍，所得溶液的 pH 约为（ ）", o:["3","2","1","7"], a:0, tag:"pH 计算"},
+    {q:"常温下，将 pH = 13 的 NaOH 溶液稀释 100 倍，所得溶液的 pH 约为（ ）", o:["11","12","10","7"], a:0, tag:"pH 计算"},
+    {q:"常温下，将 pH = 1 的盐酸与 pH = 13 的 NaOH 溶液等体积混合，所得溶液（ ）", o:["呈中性","呈酸性","呈碱性","无法判断"], a:0, tag:"酸碱中和"},
+    {q:"常温下，将 pH = 2 的盐酸与 pH = 12 的 NaOH 溶液等体积混合，所得溶液（ ）", o:["呈中性","呈酸性","呈碱性","无法判断"], a:0, tag:"酸碱中和"},
+  ],
+  "xx2": [
+    {q:"某立方晶胞中位于顶点的微粒共 8 个，按均摊法该晶胞实际含有这种微粒（ ）", o:["1 个","2 个","4 个","8 个"], a:0, tag:"晶胞"},
+    {q:"面心立方晶胞中位于面心的微粒共 6 个，按均摊法该晶胞实际含有这种微粒（ ）", o:["3 个","6 个","2 个","1 个"], a:0, tag:"晶胞"},
+    {q:"立方晶胞中位于棱上的微粒共 12 个，按均摊法该晶胞实际含有这种微粒（ ）", o:["3 个","4 个","6 个","12 个"], a:0, tag:"晶胞"},
+    {q:"体心立方晶胞中位于体心的微粒有 1 个，按均摊法该晶胞实际含有这种微粒（ ）", o:["1 个","2 个","1/2 个","1/8 个"], a:0, tag:"晶胞"},
+    {q:"NaCl 晶胞中，与每个 Na⁺ 最近且距离相等的 Cl⁻ 有（ ）", o:["6 个","4 个","8 个","12 个"], a:0, tag:"晶胞"},
+    {q:"CsCl 晶胞中，与每个 Cs⁺ 最近且距离相等的 Cl⁻ 有（ ）", o:["8 个","6 个","4 个","12 个"], a:0, tag:"晶胞"},
+  ],
+  "xx3": [
+    {q:"分子式为 C₃H₈O 的醇有（不考虑立体异构）（ ）", o:["2 种","1 种","3 种","4 种"], a:0, tag:"同分异构"},
+    {q:"分子式为 C₃H₆O 的醛和酮共有（不考虑立体异构）（ ）", o:["2 种","1 种","3 种","4 种"], a:0, tag:"同分异构"},
+    {q:"分子式为 C₄H₈ 的环烷烃有（不考虑立体异构）（ ）", o:["2 种","1 种","3 种","4 种"], a:0, tag:"同分异构"},
+    {q:"分子式为 C₈H₁₀ 的苯的同系物有（不考虑立体异构）（ ）", o:["4 种","3 种","5 种","6 种"], a:0, tag:"同分异构"},
+    {q:"分子式为 C₂H₄Cl₂ 的同分异构体有（不考虑立体异构）（ ）", o:["2 种","1 种","3 种","4 种"], a:0, tag:"同分异构"},
+    {q:"分子式为 C₄H₈O₂ 的羧酸有（不考虑立体异构）（ ）", o:["2 种","1 种","3 种","4 种"], a:0, tag:"同分异构"},
+  ],
+};
+
+/* ===== 扩展题库（五）：定量判断补充 ===== */
+const EXTRA_QUESTIONS_5 = {
+  "bx1": [
+    {q:"0.1 mol H₂SO₄ 中含有的氢原子数为 0.2NA。", o:["正确","错误"], a:0, t:"判断", tag:"物质的量"},
+    {q:"1 mol Na 与足量水完全反应，转移的电子数为 2NA。", o:["正确","错误"], a:1, t:"判断", tag:"氧化还原"},
+    {q:"标准状况下 2.24 L Cl₂ 与足量 NaOH 溶液反应，转移的电子数为 0.1NA。", o:["正确","错误"], a:0, t:"判断", tag:"氧化还原"},
+    {q:"1 mol·L⁻¹ Na₂CO₃ 溶液中含有的 Na⁺ 数为 2NA。", o:["正确","错误"], a:1, t:"判断", tag:"物质的量浓度"},
+  ],
+  "bx2": [
+    {q:"1 mol 乙烯与足量溴的四氯化碳溶液反应，消耗 Br₂ 1 mol。", o:["正确","错误"], a:0, t:"判断", tag:"乙烯"},
+    {q:"1 mol 乙炔完全燃烧，消耗 O₂ 2.5 mol。", o:["正确","错误"], a:0, t:"判断", tag:"烃的燃烧"},
+    {q:"标准状况下 22.4 L 苯中含 1 mol 苯分子。", o:["正确","错误"], a:1, t:"判断", tag:"苯"},
+    {q:"1 mol 乙醇与足量金属钠反应，生成 0.5 mol H₂。", o:["正确","错误"], a:0, t:"判断", tag:"醇"},
+  ],
+  "xx1": [
+    {q:"1 mol H₂ 完全燃烧生成液态水放出 285.8 kJ 热量，则 H₂ 的燃烧热为 285.8 kJ·mol⁻¹。", o:["正确","错误"], a:0, t:"判断", tag:"燃烧热"},
+    {q:"常温下，将 pH = 2 的盐酸稀释 10 倍，所得溶液的 pH = 3。", o:["正确","错误"], a:0, t:"判断", tag:"pH 计算"},
+    {q:"0.1 mol·L⁻¹ CH₃COOH 溶液的 pH = 1。", o:["正确","错误"], a:1, t:"判断", tag:"弱电解质"},
+    {q:"升高温度，水的离子积 Kw 增大。", o:["正确","错误"], a:0, t:"判断", tag:"水的电离"},
+  ],
+  "xx2": [
+    {q:"基态铁原子中有 4 个未成对电子。", o:["正确","错误"], a:0, t:"判断", tag:"核外电子排布"},
+    {q:"基态铜原子的 3d 轨道为全充满状态。", o:["正确","错误"], a:0, t:"判断", tag:"核外电子排布"},
+    {q:"二氧化硅晶体中，硅原子采取 sp³ 杂化。", o:["正确","错误"], a:0, t:"判断", tag:"杂化轨道"},
+    {q:"CO₂ 是直线形分子，键角为 180°。", o:["正确","错误"], a:0, t:"判断", tag:"分子空间结构"},
+  ],
+  "xx3": [
+    {q:"1 mol 乙酸与足量 NaHCO₃ 反应，放出 1 mol CO₂。", o:["正确","错误"], a:0, t:"判断", tag:"羧酸"},
+    {q:"1 mol 苯酚与足量浓溴水反应，最多消耗 3 mol Br₂。", o:["正确","错误"], a:0, t:"判断", tag:"酚"},
+    {q:"1 mol 乙醛与足量银氨溶液反应，生成 2 mol Ag。", o:["正确","错误"], a:0, t:"判断", tag:"醛"},
+    {q:"1 mol 乙醇与足量乙酸在浓硫酸催化下充分反应，可生成 1 mol 乙酸乙酯。", o:["正确","错误"], a:0, t:"判断", tag:"酯化反应"},
+  ],
+};
+
+/* 每道题带上所属教材简称，便于在赛场显示来源 */
+BOOKS.forEach(b=>b.pool.push(...(EXTRA_QUESTIONS[b.id]||[])));
+BOOKS.forEach(b=>b.pool.push(...(EXTRA_QUESTIONS_2[b.id]||[])));
+BOOKS.forEach(b=>b.pool.push(...(EXTRA_QUESTIONS_3[b.id]||[])));
+BOOKS.forEach(b=>b.pool.push(...(EXTRA_QUESTIONS_4[b.id]||[])));
+BOOKS.forEach(b=>b.pool.push(...(EXTRA_QUESTIONS_5[b.id]||[])));
+BOOKS.forEach(b=>b.pool.forEach(q=>{ q.book=b.short; }));
+
+/* ===== 跨教材综合题：勾选 2 本以上教材时自动加入，题干综合多本书知识点 ===== */
+const EXTRA_QUESTIONS_6 = [
+  {"q": "1 mol 乙烯与足量溴的四氯化碳溶液反应，消耗 Br₂ 1 mol。", "o": ["正确", "错误"], "a": 0, "tag": "烯烃加成", "t": "判断"},
+  {"q": "铝制餐具不宜长时间盛放酸性或碱性食物。", "o": ["正确", "错误"], "a": 0, "tag": "铝的性质", "t": "判断"},
+  {"q": "用惰性电极电解 CuSO₄ 溶液，转移 0.4 mol 电子时，阳极产生 O₂ 的体积（标准状况）为（　）", "o": ["4.48 L", "1.12 L", "2.24 L", "以上都不对"], "a": 2, "tag": "电解与气体体积"},
+  {"q": "某元素原子核外有 3 个电子层，最外层有 3 个电子，该元素属于（　）族", "o": ["ⅢA", "ⅡA", "ⅣA", "ⅤA"], "a": 0, "tag": "周期表与结构"},
+  {"q": "某元素原子核外有 3 个电子层，最外层有 2 个电子，该元素属于（　）族", "o": ["ⅢA", "ⅣA", "ⅤA", "ⅡA"], "a": 3, "tag": "周期表与结构"},
+  {"q": "原子序数为 20 的元素，在元素周期表中的位置是（　）", "o": ["第4周期第ⅡA族", "第4周期第ⅠA族", "第3周期第ⅠA族", "第2周期第ⅡA族"], "a": 0, "tag": "周期表与结构"},
+  {"q": "已知 C(s)+O₂(g)=CO₂(g)　ΔH = -393.5 kJ·mol⁻¹，则 6 g 碳完全燃烧放出热量（　）", "o": ["393.5 kJ", "196.75 kJ", "98.4 kJ", "47.2 kJ"], "a": 1, "tag": "燃烧热计算"},
+  {"q": "1 L 密闭容器中充入 2 mol A 和 4 mol B，发生 aA(g)+bB(g)⇌cC(g)，平衡时 A 剩余 0.8 mol，A 的转化率为（　）", "o": ["40%", "60%", "30%", "75%"], "a": 1, "tag": "平衡转化率"},
+  {"q": "面心立方晶胞（如 Cu）中平均含有的原子数为（　）", "o": ["4 个", "8 个", "2 个", "5 个"], "a": 0, "tag": "晶胞均摊计算"},
+  {"q": "400 K 时，某反应平衡常数 K = 16。若同温下 Qc = 4，此时反应（　）", "o": ["处于平衡状态", "向逆反应方向进行", "向正反应方向进行", "无法判断"], "a": 2, "tag": "平衡常数与反应方向"},
+  {"q": "将 SO₂ 通入 BaCl₂ 溶液中会产生白色沉淀。", "o": ["正确", "错误"], "a": 1, "tag": "硫的氧化物", "t": "判断"},
+  {"q": "原子序数为 6 的元素，在元素周期表中的位置是（　）", "o": ["第2周期第ⅥA族", "第2周期第ⅣA族", "第2周期第ⅤA族", "第3周期第ⅤA族"], "a": 1, "tag": "周期表与结构"},
+  {"q": "第三周期元素中，第一电离能最大的元素是（　）", "o": ["Cl", "Ar", "P", "Na"], "a": 1, "tag": "电离能"},
+  {"q": "标准状况下 3.36 L SO₂ 的质量约为（　）", "o": ["19.2 g", "9.6 g", "4.8 g", "17.6 g"], "a": 1, "tag": "气体摩尔体积与分子质量"},
+  {"q": "用惰性电极电解含 Zn 离子的溶液，电路中转移 0.1 mol 电子时，阴极析出 Zn 的质量为（　）", "o": ["3.25 g", "6.5 g", "1.62 g", "4.85 g"], "a": 0, "tag": "电解与电子转移"},
+  {"q": "聚乙烯分子中存在碳碳双键，能使溴水褪色。", "o": ["正确", "错误"], "a": 1, "tag": "高分子", "t": "判断"},
+  {"q": "0.1 mol C₆H₆ 完全燃烧，消耗 O₂ 的物质的量为（　）", "o": ["0.9 mol", "0.45 mol", "0.75 mol", "1.2 mol"], "a": 2, "tag": "燃烧耗氧量"},
+  {"q": "原子序数为 19 的元素，在元素周期表中的位置是（　）", "o": ["第4周期第ⅠA族", "第2周期第ⅦA族", "第2周期第ⅤA族", "第3周期第ⅥA族"], "a": 0, "tag": "周期表与结构"},
+  {"q": "常温下，将 pH = 3 与 pH = 4 的两种强酸溶液等体积混合，所得溶液的 pH 约为（　）", "o": ["3.5", "3", "3.26", "5"], "a": 2, "tag": "pH 与混合溶液"},
+  {"q": "用惰性电极电解含 Cu 离子的溶液，电路中转移 0.4 mol 电子时，阴极析出 Cu 的质量为（　）", "o": ["12.8 g", "25.6 g", "6.4 g", "14.4 g"], "a": 0, "tag": "电解与电子转移"},
+  {"q": "升高温度，水的离子积 Kw 增大。", "o": ["正确", "错误"], "a": 0, "tag": "水的电离", "t": "判断"},
+  {"q": "1 mol 乙酸与足量 Na 反应，生成 H₂ 的物质的量为（　）", "o": ["1 mol", "2 mol", "0.5 mol", "0.25 mol"], "a": 2, "tag": "羧酸与钠"},
+  {"q": "NaCl 晶体中，每个 Na⁺ 周围最近且距离相等的 Cl⁻ 有（　）", "o": ["4 个", "8 个", "6 个", "12 个"], "a": 2, "tag": "离子晶体配位"},
+  {"q": "用惰性电极电解含 Ag 离子的溶液，电路中转移 0.4 mol 电子时，阴极析出 Ag 的质量为（　）", "o": ["86.4 g", "21.6 g", "43.2 g", "44.8 g"], "a": 2, "tag": "电解与电子转移"},
+  {"q": "同周期主族元素从左到右原子半径逐渐减小。", "o": ["正确", "错误"], "a": 0, "tag": "周期律", "t": "判断"},
+  {"q": "工业上电解熔融 Al₂O₃（加冰晶石）冶炼铝，而不是电解熔融 AlCl₃。", "o": ["正确", "错误"], "a": 0, "tag": "金属冶炼", "t": "判断"},
+  {"q": "1 mol 苯酚与足量浓溴水反应，消耗 Br₂ 的物质的量为（　）", "o": ["1 mol", "2 mol", "4 mol", "3 mol"], "a": 3, "tag": "酚与溴水"},
+  {"q": "常温下，pH = 13 的 NaOH 溶液稀释 100 倍后 pH 约为 11。", "o": ["正确", "错误"], "a": 0, "tag": "pH 计算", "t": "判断"},
+  {"q": "0.1 mol C₂H₂ 完全燃烧，消耗 O₂ 的物质的量为（　）", "o": ["0.3 mol", "0.15 mol", "0.25 mol", "0.4 mol"], "a": 2, "tag": "燃烧耗氧量"},
+  {"q": "N 的第一电离能大于 O。", "o": ["正确", "错误"], "a": 0, "tag": "电离能", "t": "判断"},
+  {"q": "标准状况下 4.48 L Cl₂ 的质量约为（　）", "o": ["28.4 g", "7.1 g", "14.2 g", "22.2 g"], "a": 2, "tag": "气体摩尔体积与分子质量"},
+  {"q": "1 L 密闭容器中充入 6 mol A 和 3 mol B，发生 aA(g)+bB(g)⇌cC(g)，平衡时 A 剩余 4.5 mol，A 的转化率为（　）", "o": ["75%", "12.5%", "25%", "40%"], "a": 2, "tag": "平衡转化率"},
+  {"q": "某元素原子核外有 3 个电子层，最外层有 6 个电子，该元素属于（　）族", "o": ["ⅡA", "ⅥA", "ⅢA", "ⅣA"], "a": 1, "tag": "周期表与结构"},
+  {"q": "原子序数为 15 的元素，在元素周期表中的位置是（　）", "o": ["第2周期第ⅠA族", "第3周期第ⅠA族", "第3周期第ⅤA族", "第4周期第ⅠA族"], "a": 2, "tag": "周期表与结构"},
+  {"q": "标准状况下 4.48 L CO₂ 中含有的分子数约为（　）", "o": ["0.4 NA", "0.6 NA", "0.2 NA", "0.04 NA"], "a": 2, "tag": "物质的量与微粒数"},
+  {"q": "某原电池工作时转移 0.2 mol 电子，负极 Ag 溶解（Ag 相对原子质量 108，+1 价），质量减少（　）", "o": ["43.2 g", "21.6 g", "10.8 g", "32.4 g"], "a": 1, "tag": "原电池与质量变化"},
+  {"q": "常温下可用铁制容器盛装浓硝酸，因为铁被钝化。", "o": ["正确", "错误"], "a": 0, "tag": "钝化", "t": "判断"},
+  {"q": "BaSO₄ 难溶于水，所以它是弱电解质。", "o": ["正确", "错误"], "a": 1, "tag": "电解质", "t": "判断"},
+  {"q": "1 mol 乙醇与足量乙酸在浓硫酸催化下反应，理论上最多生成 1 mol 乙酸乙酯。", "o": ["正确", "错误"], "a": 0, "tag": "酯化反应", "t": "判断"},
+  {"q": "原电池工作时，电子由负极经外电路流向正极。", "o": ["正确", "错误"], "a": 0, "tag": "原电池原理", "t": "判断"},
+  {"q": "0.1 mol C₃H₆ 完全燃烧，消耗 O₂ 的物质的量为（　）", "o": ["0.45 mol", "0.6 mol", "0.3 mol", "以上都不对"], "a": 0, "tag": "燃烧耗氧量"},
+  {"q": "向 AgCl 悬浊液中滴加 KI 溶液，白色沉淀变为黄色，说明 Ksp(AgI) < Ksp(AgCl)。", "o": ["正确", "错误"], "a": 0, "tag": "沉淀转化", "t": "判断"},
+  {"q": "CO₂ 与 SiO₂ 的晶体类型相同。", "o": ["正确", "错误"], "a": 1, "tag": "晶体类型", "t": "判断"},
+  {"q": "原子序数为 11 的元素，在元素周期表中的位置是（　）", "o": ["第3周期第ⅠA族", "第4周期第ⅠA族", "第3周期第ⅢA族", "第3周期第ⅡA族"], "a": 0, "tag": "周期表与结构"},
+  {"q": "标准状况下 2.24 L CO₂ 的质量约为（　）", "o": ["8.8 g", "2.2 g", "12.4 g", "4.4 g"], "a": 3, "tag": "气体摩尔体积与分子质量"},
+  {"q": "铁与稀硝酸反应一定生成 Fe³⁺。", "o": ["正确", "错误"], "a": 1, "tag": "铁与硝酸", "t": "判断"},
+  {"q": "0.1 mol·L⁻¹ 氨水加水稀释，c(OH⁻) 减小，电离程度增大。", "o": ["正确", "错误"], "a": 0, "tag": "弱电解质电离", "t": "判断"},
+  {"q": "用溴水可以区分苯、乙醇和四氯化碳三种液体。", "o": ["正确", "错误"], "a": 0, "tag": "有机物的鉴别", "t": "判断"},
+  {"q": "苯分子中所有原子共平面，碳碳键完全相同。", "o": ["正确", "错误"], "a": 0, "tag": "苯的结构", "t": "判断"},
+  {"q": "标准状况下 2.24 L CH₄ 中含有的分子数约为（　）", "o": ["0.2 NA", "0.3 NA", "0.01 NA", "0.1 NA"], "a": 3, "tag": "物质的量与微粒数"},
+  {"q": "1 mol 乙酸乙酯在足量 NaOH 溶液中完全水解，消耗 NaOH 的物质的量为（　）", "o": ["0.5 mol", "2 mol", "1 mol", "3 mol"], "a": 2, "tag": "酯的碱性水解"},
+  {"q": "NH₄⁺ 与 OH⁻ 在溶液中不能大量共存。", "o": ["正确", "错误"], "a": 0, "tag": "离子共存", "t": "判断"},
+  {"q": "镁在空气中燃烧的产物只有 MgO。", "o": ["正确", "错误"], "a": 1, "tag": "镁的燃烧", "t": "判断"},
+  {"q": "原子序数为 14 的元素，在元素周期表中的位置是（　）", "o": ["第2周期第ⅣA族", "第3周期第ⅥA族", "第3周期第ⅣA族", "第2周期第ⅡA族"], "a": 2, "tag": "周期表与结构"},
+  {"q": "稀溶液中强酸与强碱发生中和反应生成 1 mol H₂O 时放出 57.3 kJ 热量。", "o": ["正确", "错误"], "a": 0, "tag": "中和热", "t": "判断"},
+  {"q": "标准状况下 2.24 L HCl 的质量约为（　）", "o": ["3.65 g", "7.3 g", "1.82 g", "11.65 g"], "a": 0, "tag": "气体摩尔体积与分子质量"},
+  {"q": "氯气通入冷的 NaOH 溶液可制得漂白液，该反应中 Cl₂ 既是氧化剂又是还原剂。", "o": ["正确", "错误"], "a": 0, "tag": "氯及其化合物", "t": "判断"},
+  {"q": "0.1 mol 某烃完全燃烧，生成 0.2 mol CO₂ 和 0.3 mol H₂O，该烃的分子式为（　）", "o": ["C₂H₄", "C₃H₆", "C₂H₆", "CH₄"], "a": 2, "tag": "燃烧产物推分子式"},
+  {"q": "CO₂ 是直线形分子，键角为 180°，属于非极性分子。", "o": ["正确", "错误"], "a": 0, "tag": "分子极性", "t": "判断"},
+  {"q": "已知中和热为 57.3 kJ·mol⁻¹，用 0.1 mol·L⁻¹ NaOH 中和 0.1 mol·L⁻¹ HCl 生成 0.1 mol H₂O 放出热量（　）", "o": ["57.3 kJ", "11.46 kJ", "5.73 kJ", "2.87 kJ"], "a": 2, "tag": "中和热"},
+  {"q": "某元素原子核外有 4 个电子层，最外层有 1 个电子，该元素属于（　）族", "o": ["ⅡA", "ⅢA", "ⅠA", "ⅣA"], "a": 2, "tag": "周期表与结构"},
+  {"q": "1 L 密闭容器中充入 5 mol A 和 2 mol B，发生 aA(g)+bB(g)⇌cC(g)，平衡时 A 剩余 3 mol，A 的转化率为（　）", "o": ["60%", "40%", "20%", "55%"], "a": 1, "tag": "平衡转化率"},
+  {"q": "电解池中阳极发生还原反应。", "o": ["正确", "错误"], "a": 1, "tag": "电解原理", "t": "判断"},
+  {"q": "NH₃ 分子呈三角锥形，中心原子采取 sp³ 杂化。", "o": ["正确", "错误"], "a": 0, "tag": "分子结构", "t": "判断"},
+  {"q": "常温下，将 pH = 12 与 pH = 11 的两种强碱溶液等体积混合，所得溶液的 pH 约为（　）", "o": ["11.5", "11.74", "12", "10"], "a": 1, "tag": "pH 与混合溶液"},
+  {"q": "福尔马林能使蛋白质变性，可用于浸制生物标本。", "o": ["正确", "错误"], "a": 0, "tag": "蛋白质变性", "t": "判断"},
+  {"q": "工业合成氨中，升高温度有利于提高 NH₃ 的平衡产率。", "o": ["正确", "错误"], "a": 1, "tag": "合成氨", "t": "判断"},
+  {"q": "二氧化硅晶体中硅原子采取 sp³ 杂化，每个 Si 与 4 个 O 成键。", "o": ["正确", "错误"], "a": 0, "tag": "晶体结构", "t": "判断"},
+  {"q": "用 0.1 mol·L⁻¹ NaOH 溶液滴定 25 mL 0.1 mol·L⁻¹ 盐酸，恰好完全中和时消耗 NaOH 溶液（　）", "o": ["25 mL", "50 mL", "12.5 mL", "35 mL"], "a": 0, "tag": "酸碱中和滴定"},
+  {"q": "0.1 mol C₃H₈ 完全燃烧，消耗 O₂ 的物质的量为（　）", "o": ["0.7 mol", "0.35 mol", "0.6 mol", "0.5 mol"], "a": 3, "tag": "燃烧耗氧量"},
+  {"q": "用惰性电极电解含 Ag 离子的溶液，电路中转移 0.1 mol 电子时，阴极析出 Ag 的质量为（　）", "o": ["10.8 g", "21.6 g", "5.4 g", "12.4 g"], "a": 0, "tag": "电解与电子转移"},
+  {"q": "电解精炼铜时，粗铜作阳极，纯铜作阴极。", "o": ["正确", "错误"], "a": 0, "tag": "电解精炼", "t": "判断"},
+  {"q": "金刚石、晶体硅、SiC 均为共价晶体，硬度大、熔点高。", "o": ["正确", "错误"], "a": 0, "tag": "晶体类型", "t": "判断"},
+  {"q": "乙醛与新制 Cu(OH)₂ 悬浊液共热，生成砖红色沉淀。", "o": ["正确", "错误"], "a": 0, "tag": "醛的检验", "t": "判断"},
+  {"q": "298 K 时，某反应平衡常数 K = 1。若同温下 Qc = 0.25，此时反应（　）", "o": ["处于平衡状态", "向正反应方向进行", "向逆反应方向进行", "无法判断"], "a": 1, "tag": "平衡常数与反应方向"},
+  {"q": "短周期元素中电负性最大的元素是（　）", "o": ["O", "Cl", "F", "N"], "a": 2, "tag": "电负性"},
+  {"q": "用 0.05 mol·L⁻¹ NaOH 溶液滴定 20 mL 0.05 mol·L⁻¹ 盐酸，恰好完全中和时消耗 NaOH 溶液（　）", "o": ["40 mL", "10 mL", "20 mL", "30 mL"], "a": 2, "tag": "酸碱中和滴定"},
+  {"q": "甲烷与氯气在光照下发生取代反应，产物中物质的量最多的是 HCl。", "o": ["正确", "错误"], "a": 0, "tag": "烷烃取代", "t": "判断"},
+  {"q": "0.1 mol 某烃完全燃烧，生成 0.1 mol CO₂ 和 0.2 mol H₂O，该烃的分子式为（　）", "o": ["CH₄", "C₂H₆", "C₂H₄", "C₃H₈"], "a": 0, "tag": "燃烧产物推分子式"},
+  {"q": "标准状况下 2.24 L Cl₂ 中含有的分子数约为（　）", "o": ["0.2 NA", "0.3 NA", "0.1 NA", "0.01 NA"], "a": 2, "tag": "物质的量与微粒数"},
+  {"q": "0.1 mol 某烃完全燃烧，生成 0.6 mol CO₂ 和 0.3 mol H₂O，该烃的分子式为（　）", "o": ["C₆H₁₂", "C₆H₁₄", "C₇H₈", "C₆H₆"], "a": 3, "tag": "燃烧产物推分子式"},
+  {"q": "原子序数为 12 的元素，在元素周期表中的位置是（　）", "o": ["第2周期第ⅠA族", "第3周期第ⅡA族", "第2周期第ⅤA族", "第3周期第ⅤA族"], "a": 1, "tag": "周期表与结构"},
+  {"q": "向 1 L 密闭容器中充入 3 mol N₂ 和 9 mol H₂，达平衡时生成 3 mol NH₃，则 H₂ 的转化率为（　）", "o": ["25%", "40%", "50%", "60%"], "a": 2, "tag": "平衡转化率"},
+  {"q": "1 L 密闭容器中充入 4 mol A 和 3 mol B，发生 aA(g)+bB(g)⇌cC(g)，平衡时 A 剩余 2.4 mol，A 的转化率为（　）", "o": ["60%", "20%", "40%", "55%"], "a": 2, "tag": "平衡转化率"},
+  {"q": "0.01 mol·L⁻¹ 的盐酸中，由水电离出的 c(H⁺) 约为（常温）（　）", "o": ["1×10⁻¹² mol·L⁻¹", "1×10⁻⁷ mol·L⁻¹", "0.01 mol·L⁻¹", "1×10⁻¹⁴ mol·L⁻¹"], "a": 0, "tag": "水的电离"},
+  {"q": "NaHCO₃ 溶液中 c(Na⁺) > c(HCO₃⁻)。", "o": ["正确", "错误"], "a": 0, "tag": "离子浓度比较", "t": "判断"},
+  {"q": "催化剂能提高合成氨反应的平衡转化率。", "o": ["正确", "错误"], "a": 1, "tag": "化学平衡", "t": "判断"},
+  {"q": "体心立方晶胞（如 Fe）中平均含有的原子数为（　）", "o": ["4 个", "1 个", "3 个", "2 个"], "a": 3, "tag": "晶胞均摊计算"},
+  {"q": "标准状况下 2.24 L SO₂ 中含有的分子数约为（　）", "o": ["0.1 NA", "0.2 NA", "0.3 NA", "0.01 NA"], "a": 0, "tag": "物质的量与微粒数"},
+  {"q": "常温下，将 pH = 1 与 pH = 3 的两种强酸溶液等体积混合，所得溶液的 pH 约为（　）", "o": ["1.3", "2", "1", "4"], "a": 0, "tag": "pH 与混合溶液"},
+  {"q": "0.1 mol CH₄ 完全燃烧，消耗 O₂ 的物质的量为（　）", "o": ["0.2 mol", "0.3 mol", "0.15 mol", "以上都不对"], "a": 0, "tag": "燃烧耗氧量"},
+  {"q": "原子序数为 4 的元素，在元素周期表中的位置是（　）", "o": ["第4周期第ⅠA族", "第2周期第ⅤA族", "第3周期第ⅦA族", "第2周期第ⅡA族"], "a": 3, "tag": "周期表与结构"},
+  {"q": "离子化合物中一定不含共价键。", "o": ["正确", "错误"], "a": 1, "tag": "化学键", "t": "判断"},
+  {"q": "晶胞中位于顶点的微粒被 8 个晶胞共用。", "o": ["正确", "错误"], "a": 0, "tag": "晶胞计算", "t": "判断"},
+  {"q": "已知 2H₂(g)+O₂(g)=2H₂O(g)　ΔH = -483.6 kJ·mol⁻¹，则 H₂O(g) 分解为 H₂ 和 O₂ 的 ΔH 为（　）", "o": ["-241.8 kJ·mol⁻¹", "+241.8 kJ·mol⁻¹", "+483.6 kJ·mol⁻¹", "-483.6 kJ·mol⁻¹"], "a": 1, "tag": "反应热与计量数"},
+  {"q": "恒温恒容下向合成氨体系通入氩气，平衡不移动，NH₃ 的体积分数不变。", "o": ["正确", "错误"], "a": 0, "tag": "化学平衡", "t": "判断"},
+  {"q": "向 1 L 密闭容器中充入 1 mol N₂ 和 3 mol H₂，达平衡时生成 1.2 mol NH₃，则 H₂ 的转化率为（　）", "o": ["30%", "48%", "70%", "60%"], "a": 3, "tag": "平衡转化率"},
+  {"q": "标准状况下 6.72 L NH₃ 的质量约为（　）", "o": ["5.1 g", "10.2 g", "2.55 g", "13.1 g"], "a": 0, "tag": "气体摩尔体积与分子质量"},
+  {"q": "某面心立方晶胞中微粒个数为 4，每个微粒的相对原子质量为 64，阿伏加德罗常数为 NA，则该晶胞的质量为（　）", "o": ["64/NA g", "4NA g", "256/NA g", "64NA g"], "a": 2, "tag": "晶胞质量计算"},
+  {"q": "第三周期元素中，原子半径最大的元素是（　）", "o": ["Mg", "Na", "Al", "Cl"], "a": 1, "tag": "原子半径"},
+  {"q": "同分异构体的分子式相同，化学性质也完全相同。", "o": ["正确", "错误"], "a": 1, "tag": "同分异构", "t": "判断"},
+  {"q": "1 mol 乙二醇与足量 Na 反应，生成 H₂ 的物质的量为（　）", "o": ["0.5 mol", "2 mol", "1 mol", "1.5 mol"], "a": 2, "tag": "醇与钠"},
+  {"q": "铅蓄电池放电时，负极质量减小。", "o": ["正确", "错误"], "a": 1, "tag": "二次电池", "t": "判断"},
+  {"q": "常温下，将 pH = 2 与 pH = 3 的两种强酸溶液等体积混合，所得溶液的 pH 约为（　）", "o": ["2.5", "2.26", "2", "4"], "a": 1, "tag": "pH 与混合溶液"},
+  {"q": "乙酸能与酸性 KMnO₄ 溶液反应而使其褪色。", "o": ["正确", "错误"], "a": 1, "tag": "羧酸性质", "t": "判断"},
+  {"q": "向 1 L 密闭容器中充入 2 mol N₂ 和 4 mol H₂，达平衡时生成 1.2 mol NH₃，则 H₂ 的转化率为（　）", "o": ["22.5%", "45%", "36%", "55%"], "a": 1, "tag": "平衡转化率"},
+  {"q": "某元素原子核外有 3 个电子层，最外层有 7 个电子，该元素属于（　）族", "o": ["ⅡA", "ⅦA", "ⅢA", "ⅣA"], "a": 1, "tag": "周期表与结构"},
+  {"q": "0.1 mol C₄H₈ 完全燃烧，消耗 O₂ 的物质的量为（　）", "o": ["0.6 mol", "0.8 mol", "0.4 mol", "以上都不对"], "a": 0, "tag": "燃烧耗氧量"},
+  {"q": "氨水是弱电解质。", "o": ["正确", "错误"], "a": 1, "tag": "电解质", "t": "判断"},
+  {"q": "0.1 mol 某烃完全燃烧，生成 0.2 mol CO₂ 和 0.1 mol H₂O，该烃的分子式为（　）", "o": ["C₂H₄", "C₂H₂", "C₂H₆", "CH₄"], "a": 1, "tag": "燃烧产物推分子式"},
+  {"q": "乙醇在浓硫酸作用下 170 ℃ 脱水生成乙烯，属于消去反应。", "o": ["正确", "错误"], "a": 0, "tag": "醇的消去", "t": "判断"},
+  {"q": "氢键属于化学键。", "o": ["正确", "错误"], "a": 1, "tag": "氢键", "t": "判断"},
+  {"q": "标准状况下 3.36 L NH₃ 中含有的分子数约为（　）", "o": ["0.3 NA", "0.45 NA", "0.15 NA", "0.02 NA"], "a": 2, "tag": "物质的量与微粒数"},
+  {"q": "将 pH = 2 的盐酸稀释 10 倍，其 pH 变为 3。", "o": ["正确", "错误"], "a": 0, "tag": "pH 计算", "t": "判断"},
+  {"q": "侯氏制碱法先通 NH₃ 后通 CO₂，因为 NH₃ 在水中溶解度大且使溶液呈碱性。", "o": ["正确", "错误"], "a": 0, "tag": "制碱工业", "t": "判断"},
+  {"q": "CsCl 晶体中，每个 Cs⁺ 周围最近且距离相等的 Cl⁻ 有（　）", "o": ["6 个", "4 个", "12 个", "8 个"], "a": 3, "tag": "离子晶体配位"},
+  {"q": "简单立方晶胞（如 Po）中平均含有的原子数为（　）", "o": ["2 个", "0.5 个", "以上都不对", "1 个"], "a": 3, "tag": "晶胞均摊计算"},
+  {"q": "电负性：F > O > N > C。", "o": ["正确", "错误"], "a": 0, "tag": "电负性", "t": "判断"},
+  {"q": "铜与浓硫酸共热，浓硫酸只表现氧化性。", "o": ["正确", "错误"], "a": 1, "tag": "浓硫酸的性质", "t": "判断"},
+  {"q": "SO₂ 能使品红溶液褪色，加热后又恢复红色。", "o": ["正确", "错误"], "a": 0, "tag": "硫的氧化物", "t": "判断"},
+  {"q": "用惰性电极电解 CuSO₄ 溶液，转移 0.2 mol 电子时，阳极产生 O₂ 的体积（标准状况）为（　）", "o": ["1.12 L", "2.24 L", "0.56 L", "3.36 L"], "a": 0, "tag": "电解与气体体积"},
+  {"q": "原子序数为 3 的元素，在元素周期表中的位置是（　）", "o": ["第3周期第ⅦA族", "第2周期第ⅦA族", "第4周期第ⅡA族", "第2周期第ⅠA族"], "a": 3, "tag": "周期表与结构"},
+  {"q": "原子序数为 5 的元素，在元素周期表中的位置是（　）", "o": ["第2周期第ⅢA族", "第3周期第ⅤA族", "第2周期第ⅦA族", "第2周期第ⅣA族"], "a": 0, "tag": "周期表与结构"},
+  {"q": "氢氧燃料电池中，通入氢气的一极为负极。", "o": ["正确", "错误"], "a": 0, "tag": "燃料电池", "t": "判断"},
+  {"q": "已知 N₂(g)+3H₂(g)⇌2NH₃(g)　ΔH = -92 kJ·mol⁻¹，则 1 mol NH₃ 分解吸收的热量为（　）", "o": ["92 kJ", "23 kJ", "184 kJ", "46 kJ"], "a": 3, "tag": "反应热与计量数"},
+  {"q": "Na₂O₂ 与 H₂O 反应时，Na₂O₂ 既作氧化剂又作还原剂。", "o": ["正确", "错误"], "a": 0, "tag": "过氧化钠", "t": "判断"},
+  {"q": "稀有气体原子最外层电子数都是 8。", "o": ["正确", "错误"], "a": 1, "tag": "电子排布", "t": "判断"},
+  {"q": "0.1 mol 某烃完全燃烧，生成 0.3 mol CO₂ 和 0.4 mol H₂O，该烃的分子式为（　）", "o": ["C₃H₈", "C₃H₆", "C₄H₁₀", "C₂H₆"], "a": 0, "tag": "燃烧产物推分子式"},
+  {"q": "1 mol 丙烯与足量 Br₂ 的 CCl₄ 溶液反应，消耗 Br₂ 的物质的量为（　）", "o": ["2 mol", "0.5 mol", "1 mol", "3 mol"], "a": 2, "tag": "烯烃加成"},
+  {"q": "标准状况下 5.6 L O₂ 的质量约为（　）", "o": ["16 g", "8 g", "4 g", "以上都不对"], "a": 1, "tag": "气体摩尔体积与分子质量"},
+  {"q": "标准状况下 8.96 L CH₄ 的质量约为（　）", "o": ["6.4 g", "12.8 g", "3.2 g", "14.4 g"], "a": 0, "tag": "气体摩尔体积与分子质量"},
+  {"q": "原子序数为 7 的元素，在元素周期表中的位置是（　）", "o": ["第3周期第ⅥA族", "第2周期第ⅤA族", "第2周期第ⅦA族", "第2周期第ⅣA族"], "a": 1, "tag": "周期表与结构"},
+  {"q": "0.001 mol·L⁻¹ 的盐酸中，由水电离出的 c(H⁺) 约为（常温）（　）", "o": ["1×10⁻⁷ mol·L⁻¹", "0.001 mol·L⁻¹", "1×10⁻¹⁴ mol·L⁻¹", "1×10⁻¹¹ mol·L⁻¹"], "a": 3, "tag": "水的电离"},
+  {"q": "用湿润的淀粉碘化钾试纸可以检验氯气。", "o": ["正确", "错误"], "a": 0, "tag": "氯气检验", "t": "判断"},
+  {"q": "钢铁发生吸氧腐蚀时，正极反应式为 O₂+4e⁻+2H₂O = 4OH⁻。", "o": ["正确", "错误"], "a": 0, "tag": "金属腐蚀", "t": "判断"},
+  {"q": "0.1 mol 某烃完全燃烧，生成 0.3 mol CO₂ 和 0.3 mol H₂O，该烃的分子式为（　）", "o": ["C₃H₈", "C₃H₆", "C₂H₄", "C₄H₈"], "a": 1, "tag": "燃烧产物推分子式"},
+  {"q": "用 0.2 mol·L⁻¹ NaOH 溶液滴定 10 mL 0.2 mol·L⁻¹ 盐酸，恰好完全中和时消耗 NaOH 溶液（　）", "o": ["10 mL", "20 mL", "5 mL", "以上都不对"], "a": 0, "tag": "酸碱中和滴定"},
+  {"q": "用惰性电极电解含 Ag 离子的溶液，电路中转移 0.2 mol 电子时，阴极析出 Ag 的质量为（　）", "o": ["43.2 g", "21.6 g", "10.8 g", "23.2 g"], "a": 1, "tag": "电解与电子转移"},
+  {"q": "原电池内部，阳离子向正极移动。", "o": ["正确", "错误"], "a": 0, "tag": "原电池原理", "t": "判断"},
+  {"q": "原子序数为 16 的元素，在元素周期表中的位置是（　）", "o": ["第3周期第ⅢA族", "第4周期第ⅠA族", "第3周期第ⅥA族", "第2周期第ⅣA族"], "a": 2, "tag": "周期表与结构"},
+  {"q": "Ksp 只与难溶电解质的性质和温度有关。", "o": ["正确", "错误"], "a": 0, "tag": "沉淀溶解平衡", "t": "判断"},
+  {"q": "2SO₂+O₂⇌2SO₃ 达平衡后，正、逆反应速率均为零。", "o": ["正确", "错误"], "a": 1, "tag": "化学平衡状态", "t": "判断"},
+  {"q": "标准状况下 11.2 L N₂ 的质量约为（　）", "o": ["14 g", "28 g", "7 g", "22 g"], "a": 0, "tag": "气体摩尔体积与分子质量"},
+  {"q": "苯酚溶液遇 FeCl₃ 溶液显紫色，可用于检验苯酚。", "o": ["正确", "错误"], "a": 0, "tag": "酚的检验", "t": "判断"},
+  {"q": "0.1 mol C₂H₄ 完全燃烧，消耗 O₂ 的物质的量为（　）", "o": ["0.3 mol", "0.4 mol", "0.2 mol", "以上都不对"], "a": 0, "tag": "燃烧耗氧量"},
+  {"q": "蛋白质水解的最终产物是氨基酸。", "o": ["正确", "错误"], "a": 0, "tag": "蛋白质", "t": "判断"},
+  {"q": "用饱和 NaHCO₃ 溶液除去 CO₂ 中混有的 HCl，可用浓硫酸干燥。", "o": ["正确", "错误"], "a": 0, "tag": "气体除杂", "t": "判断"},
+  {"q": "铁与水蒸气在高温下反应生成 Fe₃O₄ 和 H₂。", "o": ["正确", "错误"], "a": 0, "tag": "铁与水", "t": "判断"},
+  {"q": "已知 CH₄(g)+2O₂(g)=CO₂(g)+2H₂O(l)　ΔH = -890 kJ·mol⁻¹，则 0.5 mol CH₄ 完全燃烧放出热量（　）", "o": ["890 kJ", "445 kJ", "222.5 kJ", "1780 kJ"], "a": 1, "tag": "燃烧热计算"},
+  {"q": "1 mol 苯酚与足量 Na 反应，生成 H₂ 的物质的量为（　）", "o": ["1 mol", "0.5 mol", "2 mol", "0.25 mol"], "a": 1, "tag": "酚与钠"},
+  {"q": "硅酸钠溶液应保存在带橡胶塞的试剂瓶中。", "o": ["正确", "错误"], "a": 0, "tag": "硅酸盐", "t": "判断"},
+  {"q": "下列基态原子中，未成对电子数最多的是（　）", "o": ["O", "N", "F", "Mg"], "a": 1, "tag": "核外电子排布"},
+  {"q": "1 mol 苯酚与足量 NaOH 反应，消耗 NaOH 的物质的量为（　）", "o": ["0.5 mol", "2 mol", "1 mol", "3 mol"], "a": 2, "tag": "酚与碱"},
+  {"q": "向醋酸溶液中加入少量 NaOH 固体，c(CH₃COO⁻) 增大。", "o": ["正确", "错误"], "a": 0, "tag": "电离平衡", "t": "判断"},
+  {"q": "葡萄糖与果糖互为同分异构体，都能发生银镜反应。", "o": ["正确", "错误"], "a": 0, "tag": "糖类", "t": "判断"},
+  {"q": "基态 Cu 原子的 3d 轨道为全充满状态。", "o": ["正确", "错误"], "a": 0, "tag": "电子排布", "t": "判断"},
+  {"q": "用惰性电极电解含 Zn 离子的溶液，电路中转移 0.2 mol 电子时，阴极析出 Zn 的质量为（　）", "o": ["6.5 g", "13 g", "3.25 g", "8.1 g"], "a": 0, "tag": "电解与电子转移"},
+  {"q": "油脂属于高分子化合物。", "o": ["正确", "错误"], "a": 1, "tag": "油脂", "t": "判断"},
+  {"q": "非金属性越强，其最高价氧化物对应水化物的酸性越强。", "o": ["正确", "错误"], "a": 0, "tag": "周期律", "t": "判断"},
+  {"q": "原子序数为 17 的元素，在元素周期表中的位置是（　）", "o": ["第2周期第ⅣA族", "第2周期第ⅠA族", "第3周期第ⅤA族", "第3周期第ⅦA族"], "a": 3, "tag": "周期表与结构"},
+  {"q": "氯碱工业中使用阳离子交换膜，可防止 Cl₂ 与 NaOH 反应。", "o": ["正确", "错误"], "a": 0, "tag": "氯碱工业", "t": "判断"},
+  {"q": "镀锌铁板镀层破损后，铁比锌先被腐蚀。", "o": ["正确", "错误"], "a": 1, "tag": "电化学防护", "t": "判断"},
+  {"q": "0.1 mol·L⁻¹ 的盐酸中，由水电离出的 c(H⁺) 约为（常温）（　）", "o": ["1×10⁻⁷ mol·L⁻¹", "0.1 mol·L⁻¹", "1×10⁻¹³ mol·L⁻¹", "1×10⁻¹⁴ mol·L⁻¹"], "a": 2, "tag": "水的电离"},
+  {"q": "二氧化硅是酸性氧化物，能与水直接反应生成硅酸。", "o": ["正确", "错误"], "a": 1, "tag": "硅的化合物", "t": "判断"},
+  {"q": "用惰性电极电解含 Cu 离子的溶液，电路中转移 0.2 mol 电子时，阴极析出 Cu 的质量为（　）", "o": ["6.4 g", "12.8 g", "3.2 g", "8 g"], "a": 0, "tag": "电解与电子转移"},
+  {"q": "乙炔完全燃烧的化学方程式为 2C₂H₂+5O₂ →(点燃) 4CO₂+2H₂O。", "o": ["正确", "错误"], "a": 0, "tag": "炔烃燃烧", "t": "判断"},
+  {"q": "氢化物稳定性：HF > HCl > HBr > HI。", "o": ["正确", "错误"], "a": 0, "tag": "周期律", "t": "判断"},
+  {"q": "金属能导电是因为自由电子的定向移动，该过程属于化学变化。", "o": ["正确", "错误"], "a": 1, "tag": "金属晶体", "t": "判断"},
+  {"q": "H₂O 的键角大于 NH₃ 的键角。", "o": ["正确", "错误"], "a": 1, "tag": "分子结构", "t": "判断"},
+  {"q": "某原电池工作时转移 0.2 mol 电子，若负极金属为 Fe（相对原子质量 56，呈 +2 价），负极质量减少（　）", "o": ["11.2 g", "22.4 g", "5.6 g", "16.8 g"], "a": 0, "tag": "原电池与质量变化"},
+  {"q": "已知 H₂(g)+½O₂(g)=H₂O(l)　ΔH = -285.8 kJ·mol⁻¹，则 4 g H₂ 完全燃烧生成液态水放出热量（　）", "o": ["285.8 kJ", "1143.2 kJ", "571.6 kJ", "142.9 kJ"], "a": 2, "tag": "燃烧热计算"},
+  {"q": "1 L 1 mol·L⁻¹ 的 Na₂SO₄ 溶液中含 2 mol Na⁺。", "o": ["正确", "错误"], "a": 0, "tag": "物质的量浓度", "t": "判断"},
+  {"q": "用石墨作电极电解 CuSO₄ 溶液，阳极产生 O₂，阴极析出 Cu。", "o": ["正确", "错误"], "a": 0, "tag": "电解原理", "t": "判断"},
+  {"q": "向苯酚钠溶液中通入足量 CO₂，生成苯酚和 NaHCO₃。", "o": ["正确", "错误"], "a": 0, "tag": "酚的酸性", "t": "判断"},
+  {"q": "常温下，将 pH = 13 与 pH = 12 的两种强碱溶液等体积混合，所得溶液的 pH 约为（　）", "o": ["12.74", "12.5", "13", "11"], "a": 0, "tag": "pH 与混合溶液"},
+  {"q": "0.1 mol·L⁻¹ CH₃COOH 溶液的 pH = 1。", "o": ["正确", "错误"], "a": 1, "tag": "弱电解质", "t": "判断"},
+  {"q": "标准状况下 1.12 L CO 的质量约为（　）", "o": ["1.4 g", "2.8 g", "0.7 g", "9.4 g"], "a": 0, "tag": "气体摩尔体积与分子质量"},
+  {"q": "用 pH 试纸测定新制氯水的 pH，结果偏小。", "o": ["正确", "错误"], "a": 1, "tag": "实验操作", "t": "判断"},
+  {"q": "1 mol 葡萄糖与足量银氨溶液反应，生成 Ag 的物质的量为（　）", "o": ["1 mol", "2 mol", "4 mol", "0.5 mol"], "a": 1, "tag": "糖类与银镜反应"},
+  {"q": "向 1 L 密闭容器中充入 4 mol N₂ 和 10 mol H₂，达平衡时生成 2 mol NH₃，则 H₂ 的转化率为（　）", "o": ["30%", "15%", "24%", "40%"], "a": 0, "tag": "平衡转化率"},
+  {"q": "0.1 mol 某烃完全燃烧，生成 0.2 mol CO₂ 和 0.2 mol H₂O，该烃的分子式为（　）", "o": ["C₂H₆", "C₂H₄", "C₃H₆", "C₂H₂"], "a": 1, "tag": "燃烧产物推分子式"},
+  {"q": "实验室可用加热氯化铵固体的方法制取氨气。", "o": ["正确", "错误"], "a": 1, "tag": "氨的制备", "t": "判断"},
+  {"q": "用惰性电极电解含 Zn 离子的溶液，电路中转移 0.4 mol 电子时，阴极析出 Zn 的质量为（　）", "o": ["26 g", "13 g", "6.5 g", "14.6 g"], "a": 1, "tag": "电解与电子转移"},
+  {"q": "1 mol 乙炔与足量 Br₂ 加成，最多消耗 Br₂ 的物质的量为（　）", "o": ["1 mol", "3 mol", "2 mol", "4 mol"], "a": 2, "tag": "炔烃加成"},
+  {"q": "某原电池工作时转移 0.2 mol 电子，若负极金属为 Cu（相对原子质量 64，呈 +2 价），负极质量减少（　）", "o": ["25.6 g", "6.4 g", "12.8 g", "19.2 g"], "a": 2, "tag": "原电池与质量变化"},
+  {"q": "0.1 mol C₂H₆ 完全燃烧，消耗 O₂ 的物质的量为（　）", "o": ["0.5 mol", "0.25 mol", "0.4 mol", "0.35 mol"], "a": 3, "tag": "燃烧耗氧量"},
+  {"q": "盐类水解促进水的电离。", "o": ["正确", "错误"], "a": 0, "tag": "盐类水解", "t": "判断"},
+  {"q": "同浓度的 Na₂CO₃ 溶液与 NaHCO₃ 溶液，前者 pH 更大。", "o": ["正确", "错误"], "a": 0, "tag": "盐类水解", "t": "判断"},
+  {"q": "已知 2SO₂(g)+O₂(g)⇌2SO₃(g)　ΔH = -197 kJ·mol⁻¹，则 1 mol SO₂ 完全转化为 SO₃ 放出热量（　）", "o": ["98.5 kJ", "197 kJ", "49.25 kJ", "394 kJ"], "a": 0, "tag": "反应热与计量数"},
+  {"q": "1 mol 乙酸与足量 NaHCO₃ 反应，生成 CO₂ 的物质的量为（　）", "o": ["0.5 mol", "1 mol", "2 mol", "0.25 mol"], "a": 1, "tag": "羧酸与碳酸氢钠"},
+  {"q": "原子序数为 13 的元素，在元素周期表中的位置是（　）", "o": ["第3周期第ⅡA族", "第3周期第ⅠA族", "第3周期第ⅢA族", "第2周期第ⅠA族"], "a": 2, "tag": "周期表与结构"},
+  {"q": "基态 Fe 原子中有 4 个未成对电子。", "o": ["正确", "错误"], "a": 0, "tag": "电子排布", "t": "判断"},
+  {"q": "用惰性电极电解含 Cu 离子的溶液，电路中转移 0.1 mol 电子时，阴极析出 Cu 的质量为（　）", "o": ["6.4 g", "1.6 g", "4.8 g", "3.2 g"], "a": 3, "tag": "电解与电子转移"},
+  {"q": "向 1 L 密闭容器中充入 2 mol N₂ 和 6 mol H₂，达平衡时生成 2 mol NH₃，则 H₂ 的转化率为（　）", "o": ["25%", "40%", "50%", "60%"], "a": 2, "tag": "平衡转化率"},
+  {"q": "350 K 时，某反应平衡常数 K = 4。若同温下 Qc = 1，此时反应（　）", "o": ["处于平衡状态", "向逆反应方向进行", "向正反应方向进行", "无法判断"], "a": 2, "tag": "平衡常数与反应方向"},
+  {"q": "乙烯分子中 C=C 由一个 σ 键和一个 π 键构成。", "o": ["正确", "错误"], "a": 0, "tag": "共价键", "t": "判断"},
+  {"q": "乙酸乙酯在 NaOH 溶液中水解属于皂化反应。", "o": ["正确", "错误"], "a": 1, "tag": "酯的水解", "t": "判断"},
+  {"q": "煤的干馏是化学变化，石油的分馏是物理变化。", "o": ["正确", "错误"], "a": 0, "tag": "煤和石油", "t": "判断"},
+  {"q": "原子序数为 8 的元素，在元素周期表中的位置是（　）", "o": ["第2周期第ⅥA族", "第3周期第ⅢA族", "第2周期第ⅠA族", "第3周期第ⅠA族"], "a": 0, "tag": "周期表与结构"},
+  {"q": "苯的同系物都能使酸性 KMnO₄ 溶液褪色。", "o": ["正确", "错误"], "a": 1, "tag": "苯的同系物", "t": "判断"},
+  {"q": "标准状况下 22.4 L 苯中含 1 mol 苯分子。", "o": ["正确", "错误"], "a": 1, "tag": "苯的状态", "t": "判断"},
+  {"q": "对于有气体参加的反应，增大压强一定能加快反应速率。", "o": ["正确", "错误"], "a": 1, "tag": "影响速率的因素", "t": "判断"},
+  {"q": "淀粉和纤维素互为同分异构体。", "o": ["正确", "错误"], "a": 1, "tag": "糖类", "t": "判断"},
+  {"q": "钠保存在煤油中，因为钠不与煤油反应且密度比煤油大。", "o": ["正确", "错误"], "a": 0, "tag": "碱金属", "t": "判断"},
+  {"q": "0.1 mol 某烃完全燃烧，生成 0.4 mol CO₂ 和 0.4 mol H₂O，该烃的分子式为（　）", "o": ["C₄H₈", "C₄H₁₀", "C₃H₆", "C₅H₁₀"], "a": 0, "tag": "燃烧产物推分子式"},
+  {"q": "乙烯使溴水和酸性 KMnO₄ 溶液褪色的原理相同。", "o": ["正确", "错误"], "a": 1, "tag": "乙烯的性质", "t": "判断"},
+  {"q": "已知 N₂H₄(l)+O₂(g)=N₂(g)+2H₂O(g)　ΔH = -534 kJ·mol⁻¹，1 mol N₂H₄ 完全燃烧放出热量（　）", "o": ["267 kJ", "534 kJ", "1068 kJ", "133.5 kJ"], "a": 1, "tag": "燃烧热计算"},
+  {"q": "1 mol 乙酸与足量 Na₂CO₃ 反应，生成 CO₂ 的物质的量为（　）", "o": ["1 mol", "2 mol", "0.25 mol", "0.5 mol"], "a": 3, "tag": "羧酸与碳酸钠"},
+  {"q": "含共价键的化合物一定是共价化合物。", "o": ["正确", "错误"], "a": 1, "tag": "化学键", "t": "判断"},
+  {"q": "第三周期元素中，最高价氧化物对应水化物碱性最强的是（　）", "o": ["Mg(OH)₂", "Al(OH)₃", "NaOH", "H₂SO₄"], "a": 2, "tag": "周期律"},
+  {"q": "手性碳原子连有四个互不相同的原子或基团。", "o": ["正确", "错误"], "a": 0, "tag": "手性", "t": "判断"},
+  {"q": "原子序数为 9 的元素，在元素周期表中的位置是（　）", "o": ["第3周期第ⅠA族", "第2周期第ⅥA族", "第3周期第ⅣA族", "第2周期第ⅦA族"], "a": 3, "tag": "周期表与结构"},
+  {"q": "σ 键的重叠程度比 π 键大，σ 键更稳定。", "o": ["正确", "错误"], "a": 0, "tag": "共价键", "t": "判断"},
+  {"q": "实验室配制 FeCl₃ 溶液时加入少量盐酸，目的是抑制 Fe³⁺ 水解。", "o": ["正确", "错误"], "a": 0, "tag": "盐类水解", "t": "判断"},
+  {"q": "1 mol 乙醛与足量银氨溶液反应，生成 Ag 的物质的量为（　）", "o": ["1 mol", "4 mol", "2 mol", "0.5 mol"], "a": 2, "tag": "醛的银镜反应"},
+  {"q": "测定燃烧热时，可燃物燃烧生成的水应为气态。", "o": ["正确", "错误"], "a": 1, "tag": "燃烧热", "t": "判断"},
+  {"q": "冰中水分子间存在氢键，空间利用率低，密度比水小。", "o": ["正确", "错误"], "a": 0, "tag": "氢键", "t": "判断"},
+  {"q": "用 BaCl₂ 溶液和稀盐酸可以检验溶液中的 SO₄²⁻。", "o": ["正确", "错误"], "a": 0, "tag": "离子检验", "t": "判断"},
+  {"q": "升高温度，正、逆反应速率均增大，且吸热方向增大得更多。", "o": ["正确", "错误"], "a": 0, "tag": "温度对平衡的影响", "t": "判断"},
+  {"q": "用惰性电极电解 CuSO₄ 溶液，转移 0.6 mol 电子时，阳极产生 O₂ 的体积（标准状况）为（　）", "o": ["6.72 L", "3.36 L", "1.68 L", "5.6 L"], "a": 1, "tag": "电解与气体体积"},
+  {"q": "某元素原子核外有 3 个电子层，最外层有 1 个电子，该元素属于（　）族", "o": ["ⅠA", "ⅡA", "ⅢA", "ⅣA"], "a": 0, "tag": "周期表与结构"},
+  {"q": "标准状况下 4.48 L NO 的质量约为（　）", "o": ["12 g", "3 g", "6 g", "14 g"], "a": 2, "tag": "气体摩尔体积与分子质量"},
+  {"q": "同主族元素从上到下第一电离能逐渐增大。", "o": ["正确", "错误"], "a": 1, "tag": "电离能", "t": "判断"},
+];
+
+/* 全库题干去重：混抽时不会出现同一道题 */
+const __stems = new Set();
+BOOKS.forEach(b=>{ b.pool = b.pool.filter(q=>{ if(__stems.has(q.q)) return false; __stems.add(q.q); return true; }); });
+
+/* 综合池：与五本教材共用去重集合，避免跨池重复 */
+const MULTI_POOL = EXTRA_QUESTIONS_6.filter(q=>{ if(__stems.has(q.q)) return false; __stems.add(q.q); q.book="综合"; return true; });
+
+const DEFAULT_POOL = [].concat(...BOOKS.map(b=>b.pool), MULTI_POOL);
+
+/* ===================== 状态 ===================== */
+const ANIMALS = ["🐰","🦊","🐼","🐯","🐸","🐵","🦁","🐢","🐨","🐙"];
+const KEYS_A = ["a","s","d","f"];
+const KEYS_B = ["j","k","l",";"];
+const FINISH = 100;
+const PER_RIGHT = 100 / 8;
+const TIME_LIMIT = 15;
+const PASS = 0.70;                      // 及格线：正确率 70%，不达标不算成功
+const TIE_TITLE = "平局！两人都够格";
+const TIE_SUB = "正确率都过了 70% 及格线，可惜进度并列 · 再来一局分高下";
+const RIGHT_MOVE = "赛车前进";
+const WIN_TITLE = "成功抵达终点！";
+const WIN_SUB_SUFFIX = "";
+const LOSE_TITLE = "谁都没到 70%，这局不算成功";
+const LOSE_SUB = "正确率没过 70% 及格线，冲线也不算数，再来一局吧";
+
+function newPlayer(name, animal){
+  return {name, animal, score:0, correct:0, wrong:0, progress:0, frozen:false,
+    answeredCount:0, finished:false, q:null, deck:[], timerId:null, timeLeft:TIME_LIMIT, answered:false};
+}
+
+const state = {
+  custom: null,                          // 导入的题库 {name, pool}
+  picked: BOOKS.map(b=>b.id).concat("multi"),   // 勾选的教材 id（默认五本全选 + 跨教材综合）
+  pool: DEFAULT_POOL.slice(),            // 当前抽题池（勾选教材合并）
+  poolName: "人教版五本全选",
+  players: [newPlayer("玩家 1","🐰"), newPlayer("玩家 2","🦊")],
+  totalRounds: 12, over: false
+};
+
+/* 勾选的教材 → 合并抽题池 */
+function multiOn(){
+  return state.picked.includes("multi") && BOOKS.filter(b=>state.picked.includes(b.id)).length >= 2;
+}
+function collectPool(){
+  const out = [];
+  BOOKS.forEach(b=>{ if(state.picked.includes(b.id)) out.push(...b.pool); });
+  if(multiOn()) out.push(...MULTI_POOL);        // 勾选 2 本以上教材时，混入跨教材综合题
+  if(state.custom && state.picked.includes("custom")) out.push(...state.custom.pool);
+  return out;
+}
+
+const $ = id => document.getElementById(id);
+
+/* 正确率（答对 / 已答）与是否达标 */
+function rateOf(p){ const t=p.correct+p.wrong; return t ? p.correct/t : 0; }
+function isPass(p){ return rateOf(p) >= PASS; }
+function pct(p){ return Math.round(rateOf(p)*100)+"%"; }
+
+/* 外部解析库按需动态加载（首屏不阻塞） */
+const LIB_URLS = {
+  xlsx:  "https://fastly.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+  mammoth:"https://fastly.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js",
+  pdfjs: "https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"
+};
+function loadLib(name, url, readyCheck){
+  return new Promise((resolve,reject)=>{
+    if(readyCheck()) return resolve();
+    const s=document.createElement("script");
+    s.src=url; s.async=true;
+    s.onload=()=>readyCheck()?resolve():reject(new Error("组件初始化失败"));
+    s.onerror=()=>reject(new Error("组件加载失败，请检查网络后重试"));
+    document.head.appendChild(s);
+  });
+}
+
+function refreshPoolStatus(){
+  state.pool = collectPool();
+  const names = BOOKS.filter(b=>state.picked.includes(b.id)).map(b=>b.short);
+  if(multiOn()) names.push("跨教材综合");
+  if(state.custom && state.picked.includes("custom")) names.push("自定义导入");
+  state.poolName = names.length ? names.join(" + ") : "未选择教材";
+  $("poolStatus").textContent = state.pool.length
+    ? "当前：" + state.poolName + " · 共 " + state.pool.length + " 题"
+    : "当前：没有勾选任何教材";
+  $("poolStatus").style.color = state.pool.length ? "" : "var(--red)";
+  $("bookTip").textContent = state.pool.length
+    ? ("已选 " + names.length + " 项 · 抽题池 " + state.pool.length + " 题")
+    : "请至少勾选一本教材";
+}
+
+/* ===================== 教材范围勾选 ===================== */
+function renderBooks(){
+  const grid = $("bookGrid");
+  grid.innerHTML = "";
+  const list = BOOKS.slice();
+  list.push({id:"multi", name:"跨教材综合", sub:"勾选 2 本以上教材自动加入", pool:MULTI_POOL});
+  if(state.custom) list.push({id:"custom", name:"自定义导入题库", sub:state.custom.name, pool:state.custom.pool});
+  list.forEach(b=>{
+    const on = state.picked.includes(b.id);
+    const el = document.createElement("div");
+    const locked = (b.id === "multi" && BOOKS.filter(x=>state.picked.includes(x.id)).length < 2);
+    el.className = "book" + (on ? " on" : "") + (locked ? " lock" : "");
+    el.innerHTML = '<span class="box">' + (on ? "✓" : "") + '</span>' +
+      '<span class="txt"><span class="nm">' + b.name + '</span>' +
+      '<span class="sub">' + b.sub + '</span>' +
+      '<span class="cnt">' + (locked ? "需勾选 ≥2 本教材" : (b.pool.length + ' 题')) + '</span></span>';
+    el.onclick = ()=>{
+      if(state.picked.includes(b.id)) state.picked = state.picked.filter(x=>x!==b.id);
+      else {
+        if(b.id === "multi" && BOOKS.filter(x=>state.picked.includes(x.id)).length < 2){
+          alert("跨教材综合题需要先勾选至少 2 本教材，题目会跨越这些教材的知识点。");
+          return;
+        }
+        state.picked.push(b.id);
+      }
+      renderBooks();
+    };
+    grid.appendChild(el);
+  });
+  refreshPoolStatus();
+}
+renderBooks();
+
+$("allBooks").onclick = ()=>{
+  state.picked = BOOKS.map(b=>b.id).concat("multi");
+  if(state.custom) state.picked.push("custom");
+  renderBooks();
+};
+$("noneBooks").onclick = ()=>{ state.picked = []; renderBooks(); };
+
+/* ===================== 设置页：形象选择 ===================== */
+function renderAnimalPicker(containerId, idx){
+  const box = $(containerId); box.innerHTML = "";
+  ANIMALS.forEach((em,i)=>{
+    const b = document.createElement("button");
+    b.className = "animal" + (ANIMALS.indexOf(state.players[idx].animal)===i ? " sel":"");
+    b.textContent = em;
+    b.onclick = ()=>{ state.players[idx].animal = em; renderAnimalPicker(containerId,idx); };
+    box.appendChild(b);
+  });
+}
+renderAnimalPicker("animalsA",0);
+renderAnimalPicker("animalsB",1);
+
+$("roundSeg").addEventListener("click", e=>{
+  if(e.target.tagName!=="BUTTON") return;
+  [...$("roundSeg").children].forEach(b=>b.classList.remove("sel"));
+  e.target.classList.add("sel");
+  state.totalRounds = +e.target.dataset.n;
+});
+
+/* ===================== 题库解析：表格 ===================== */
+function detectCols(header){
+  const c={q:-1,ans:-1,tag:-1,opts:[]};
+  header.forEach((h,i)=>{
+    const t=String(h).trim().toLowerCase();
+    if(c.q<0 && /(题目|题干|question|^题$)/.test(t)) c.q=i;
+    if(c.ans<0 && /(答案|ans|answer|正确答案)/.test(t)) c.ans=i;
+    if(c.tag<0 && /(章节|标签|分类|知识点|专题)/.test(t)) c.tag=i;
+    let mo=t.match(/^选项?\s*([a-d])$/i) || t.match(/^选项?\s*([1-4])$/);
+    if(mo){
+      const idx=/[a-d]/.test(mo[1]) ? mo[1].toUpperCase().charCodeAt(0)-65 : +mo[1]-1;
+      c.opts[idx]=i;
+    }
+  });
+  if(c.q<0) c.q=0;
+  if(c.ans<0) c.ans=5;
+  return c;
+}
+
+function parseAnswer(raw, opts){
+  if(raw==null) return -1;
+  const t=String(raw).trim().toUpperCase();
+  if(!t) return -1;
+  if(/^[A-D]$/.test(t)) return t.charCodeAt(0)-65;
+  if(/^[1-4]$/.test(t)) return +t-1;
+  if(/^(正确|对|√|T|TRUE)$/.test(t)) return 0;
+  if(/^(错误|错|×|F|FALSE)$/.test(t)) return 1;
+  const idx=opts.findIndex(o=>o===String(raw).trim());
+  return idx>=0 ? idx : -1;
+}
+
+function parseRows(rows){
+  const out=[]; let skipped=0;
+  const header=rows[0].map(x=>String(x).trim());
+  const hasHeader=header.some(h=>/(题目|题干|答案|选项)/.test(h));
+  const cols=hasHeader ? detectCols(header) : {q:0,ans:5,tag:6,opts:[1,2,3,4]};
+  const start=hasHeader?1:0;
+  for(let r=start;r<rows.length;r++){
+    const row=rows[r];
+    if(!row || row.every(x=>String(x).trim()==="")) continue;
+    const q=String(row[cols.q]??"").trim();
+    if(!q) continue;
+    const opts=[];
+    (cols.opts||[]).forEach(ci=>{ if(ci!=null && row[ci]!=null && String(row[ci]).trim()!=="") opts.push(String(row[ci]).trim()); });
+    if(opts.length<2){ skipped++; continue; }
+    const ai=parseAnswer(row[cols.ans], opts);
+    if(ai<0){ skipped++; continue; }
+    const tag=cols.tag>=0 ? String(row[cols.tag]??"").trim() : "自定义题库";
+    out.push({q, o:opts, a:ai, tag:tag||"自定义题库"});
+  }
+  return {out, skipped};
+}
+
+/* ===================== 题库解析：文本（Word/PDF/TXT） ===================== */
+function parseTextQuestions(text){
+  const out=[]; let skipped=0;
+  const lines=String(text||"").split(/\r?\n/);
+  let cur=null;
+  const pushCur=()=>{
+    if(!cur) return;
+    const opts=cur.opts.filter(x=>x && x.trim()!=="");
+    if(opts.length>=2 && cur.q.trim()){
+      const ai=parseAnswer(cur.ans, opts);
+      if(ai>=0) out.push({q:cur.q.trim(), o:opts, a:ai, tag:cur.tag||"自定义题库"});
+      else skipped++;
+    }else skipped++;
+  };
+  const reNum=/^\s*(\d+)\s*[.、．)]\s*(.+)$/;
+  const reOpt=/^\s*([A-D])\s*[.、．)]\s*(.+)$/i;
+  const reAns=/^\s*(?:正确答案|答案)\s*[:：]\s*([A-Da-d1-4正确对错√×TtFf]+)/;
+  const reTag=/^\s*(?:章节|分类|标签|知识点|专题)\s*[:：]\s*(.+)/;
+
+  lines.forEach(line=>{
+    const t=line.trim();
+    if(!t) return;
+    let m=t.match(reNum);
+    if(m){
+      pushCur();
+      cur={q:m[2].trim(), opts:[], ans:"", tag:""};
+      return;
+    }
+    if(!cur) return;
+    m=t.match(reOpt);
+    if(m){
+      const idx=m[1].toUpperCase().charCodeAt(0)-65;
+      cur.opts[idx]=m[2].trim();
+      return;
+    }
+    m=t.match(reAns);
+    if(m){ cur.ans=m[1]; return; }
+    m=t.match(reTag);
+    if(m){ cur.tag=m[1].trim(); return; }
+    if(cur.opts.length===0) cur.q += (cur.q?" ":"")+t;
+  });
+  pushCur();
+  return {out, skipped};
+}
+
+/* ===================== 文件导入分流 ===================== */
+$("importBtn").onclick = ()=>{ $("fileInput").click(); };
+
+$("fileInput").addEventListener("change", async e=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  const ext=file.name.split(".").pop().toLowerCase();
+  try{
+    let result;
+    if(["xlsx","xls","csv"].includes(ext)){
+      await loadLib("xlsx",LIB_URLS.xlsx,()=>!!window.XLSX);
+      const buf=await file.arrayBuffer();
+      const wb=XLSX.read(buf,{type:"array"});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:""});
+      result=parseRows(rows);
+    }else if(ext==="docx"){
+      await loadLib("mammoth",LIB_URLS.mammoth,()=>!!window.mammoth);
+      const buf=await file.arrayBuffer();
+      const res=await mammoth.extractRawText({arrayBuffer:buf});
+      result=parseTextQuestions(res.value);
+    }else if(ext==="pdf"){
+      await loadLib("pdfjs",LIB_URLS.pdfjs,()=>!!window.pdfjsLib);
+      pdfjsLib.GlobalWorkerOptions.workerSrc="https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+      const buf=await file.arrayBuffer();
+      const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+      let text="";
+      for(let p=1;p<=pdf.numPages;p++){
+        const page=await pdf.getPage(p);
+        const tc=await page.getTextContent();
+        text += tc.items.map(it=>it.str).join(" ")+"\n";
+      }
+      result=parseTextQuestions(text);
+    }else{
+      const text=await file.text();
+      result=parseTextQuestions(text);
+    }
+    if(result.out.length===0){ alert("未解析到有效题目，请对照模板检查排版格式。"); return; }
+    result.out.forEach(q=>{ q.book="自定义"; });
+    state.custom={ name:"《"+file.name+"》", pool:result.out };
+    state.picked=["custom"];   // 导入后自动切到自定义题库，之后可再勾选教材混合抽题
+    renderBooks();
+    alert("成功导入 "+result.out.length+" 题"+(result.skipped?("，跳过 "+result.skipped+" 行无效数据"):"")+"。已作为「自定义导入题库」加入，可与其他教材一起勾选。");
+  }catch(err){
+    alert("文件解析失败："+err.message);
+  }
+  e.target.value="";
+});
+
+/* 模板下载 */
+$("tplCsvBtn").onclick = ()=>{
+  const tpl=[
+    ["题目","选项A","选项B","选项C","选项D","答案","章节"],
+    ["下列物质属于纯净物的是（ ）","空气","盐酸","液氯","碘酒","C","物质分类"],
+    ["胶体区别于其他分散系的本质特征是（ ）","外观均一透明","分散质粒子直径在1～100 nm之间","能透过滤纸","静置后不易沉淀","B","胶体"]
+  ];
+  const csv="\uFEFF"+tpl.map(r=>r.join(",")).join("\n");
+  downloadFile("化学PK题库模板.csv", csv, "text/csv;charset=utf-8");
+};
+
+$("tplTxtBtn").onclick = ()=>{
+  const txt=[
+    "1. 下列物质属于纯净物的是（ ）",
+    "A. 空气",
+    "B. 盐酸",
+    "C. 液氯",
+    "D. 碘酒",
+    "答案：C",
+    "章节：物质分类",
+    "",
+    "2. 胶体区别于其他分散系的本质特征是（ ）",
+    "A. 外观均一透明",
+    "B. 分散质粒子直径在1～100 nm之间",
+    "C. 能透过滤纸",
+    "D. 静置后不易沉淀",
+    "答案：B",
+    "章节：胶体"
+  ].join("\n");
+  downloadFile("化学PK题库模板.txt", txt, "text/plain;charset=utf-8");
+};
+
+function downloadFile(name, content, type){
+  const blob=new Blob([content],{type});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(a.href);
+}
+
+$("resetPool").onclick = ()=>{
+  state.custom = null;
+  state.picked = BOOKS.map(b=>b.id);
+  renderBooks();
+};
+
+$("startBtn").onclick = ()=>{
+  if(state.pool.length < 4){
+    alert("当前抽题池不足 4 题，请至少勾选一本教材（或导入题库）后再开始。");
+    return;
+  }
+  state.players[0].name = $("nameA").value.trim() || "玩家 1";
+  state.players[1].name = $("nameB").value.trim() || "玩家 2";
+  startGame();
+};
+
+/* ===================== 对局流程 ===================== */
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function startGame(){
+  state.over=false;
+  state.players.forEach((p,i)=>{
+    const fresh=newPlayer(p.name,p.animal);
+    fresh.deck=shuffle(state.pool);
+    state.players[i]=fresh;
+  });
+  $("setup").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("arena").classList.remove("hidden");
+  // 两侧各自抽第一题并独立计时
+  state.players.forEach((p,i)=>{
+    p.q=drawQuestion(i);
+    renderTrack(); renderPanel(i);
+    startTimer(i);
+  });
+}
+
+function drawQuestion(i){
+  const p=state.players[i];
+  if(p.deck.length===0) p.deck=shuffle(state.pool);
+  return p.deck.pop();
+}
+
+function startTimer(i){
+  const p=state.players[i];
+  clearInterval(p.timerId);
+  p.timeLeft=TIME_LIMIT;
+  renderTimer(i);
+  p.timerId=setInterval(()=>{
+    p.timeLeft--;
+    renderTimer(i);
+    if(p.timeLeft<=0){ clearInterval(p.timerId); timeoutPlayer(i); }
+  },1000);
+}
+
+function renderTimer(i){
+  const p=state.players[i];
+  const el=i===0?$("timerA"):$("timerB");
+  el.textContent=Math.max(0,p.timeLeft);
+  el.classList.toggle("low", p.timeLeft<=5);
+}
+
+function timeoutPlayer(i){
+  const p=state.players[i];
+  if(state.over || p.finished) return;
+  p.wrong++; p.answered=true;
+  markTimeout(i);
+  advance(i);
+}
+
+/* 答完当前题后：达到上限则收尾，否则立即抽下一题 */
+function advance(i){
+  const p=state.players[i];
+  clearInterval(p.timerId);
+  p.answeredCount++;
+
+  if(p.progress>=FINISH && isPass(p)){ finishGame(i); return; }
+  if(p.answeredCount>=state.totalRounds){
+    p.finished=true;
+    renderPanel(i);
+    if(state.players.every(x=>x.finished)) finishGame(-1);
+    return;
+  }
+  p.q=drawQuestion(i);
+  p.answered=false; p.frozen=false;
+  renderPanel(i);
+  startTimer(i);
+}
+
+/* ===================== 渲染 ===================== */
+function renderTrack(){
+  const p=state.players;
+  $("pillA").textContent=p[0].name+" · "+p[0].score+" 分 · 正确率 "+pct(p[0])+(isPass(p[0])?" ✅":"");
+  $("pillB").textContent=p[1].name+" · "+p[1].score+" 分 · 正确率 "+pct(p[1])+(isPass(p[1])?" ✅":"");
+  $("tagA").textContent=p[0].name;
+  $("tagB").textContent=p[1].name;
+  $("animalA").textContent=p[0].animal;
+  $("animalB").textContent=p[1].animal;
+  moveRunner(0); moveRunner(1);
+}
+
+function moveRunner(i){
+  const p=state.players[i];
+  const runner=i===0?$("runnerA"):$("runnerB");
+  const car=i===0?$("carA"):$("carB");
+  const freeze=i===0?$("freezeA"):$("freezeB");
+  const lane=i===0?$("laneA"):$("laneB");
+  const leftPct=Math.min(p.progress,FINISH)/100*(lane.clientWidth-110);
+  runner.style.left=Math.max(0,leftPct)+"px";
+  car.classList.toggle("frozen",p.frozen);
+  freeze.classList.toggle("hidden",!p.frozen);
+}
+
+function renderPanel(i){
+  const p=state.players[i];
+  const who=i===0?$("whoA"):$("whoB");
+  const tag=i===0?$("tagQA"):$("tagQB");
+  const stem=i===0?$("stemA"):$("stemB");
+  const optsBox=i===0?$("optsA"):$("optsB");
+  const fb=i===0?$("fbA"):$("fbB");
+  who.textContent=p.animal+" "+p.name;
+  tag.textContent = p.q ? ((p.q.t ? p.q.t + "｜" : "") + (p.q.book ? p.q.book + " · " : "") + p.q.tag) : "";
+  stem.textContent=p.q?p.q.q:"";
+  optsBox.innerHTML="";
+  optsBox.classList.toggle("tf", !!(p.q && p.q.o.length===2));
+
+  if(p.finished){
+    fb.className="feedback done"; fb.textContent="🏁 本局答题完成，等待对手……";
+    return;
+  }
+  fb.className="feedback wait"; fb.textContent="";
+  const keys=i===0?KEYS_A:KEYS_B;
+  p.q.o.forEach((text,k)=>{
+    const b=document.createElement("button");
+    b.className="opt";
+    b.innerHTML='<span class="k">'+keys[k].toUpperCase()+'</span><span>'+text+'</span>';
+    b.onclick=()=>choose(i,k);
+    optsBox.appendChild(b);
+  });
+}
+
+function markTimeout(i){
+  const p=state.players[i];
+  const optsBox=i===0?$("optsA"):$("optsB");
+  [...optsBox.children].forEach((b,k)=>{
+    b.disabled=true;
+    if(k===p.q.a) b.classList.add("correct");
+    b.classList.add("lock");
+  });
+  const fb=i===0?$("fbA"):$("fbB");
+  fb.className="feedback bad"; fb.textContent="⏱ 超时未作答";
+}
+
+function choose(i,k){
+  const p=state.players[i];
+  if(state.over || p.answered || p.frozen || p.finished) return;
+  p.answered=true;
+  const optsBox=i===0?$("optsA"):$("optsB");
+  const fb=i===0?$("fbA"):$("fbB");
+  const car=i===0?$("carA"):$("carB");
+  const right=k===p.q.a;
+
+  [...optsBox.children].forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===p.q.a) b.classList.add("correct");
+    else if(idx===k && !right) b.classList.add("wrong");
+  });
+
+  if(right){
+    p.correct++; p.score++;
+    p.progress=Math.min(FINISH,p.progress+FINISH/state.totalRounds);
+    fb.className="feedback good";
+    fb.textContent = "✅ 答对！" + RIGHT_MOVE + "（正确率 " + pct(p) + "）";
+    car.classList.add("moving");
+    setTimeout(()=>car.classList.remove("moving"),1200);
+  }else{
+    p.wrong++; p.frozen=true;
+    fb.className="feedback bad";
+    fb.textContent="❌ 答错，冻结 2 秒（正确率 "+pct(p)+"）";
+    setTimeout(()=>{ p.frozen=false; moveRunner(i); },2000);
+  }
+  renderTrack();
+  advance(i);
+}
+
+/* ===================== 键盘 ===================== */
+document.addEventListener("keydown", e=>{
+  if($("arena").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase();
+  const ai=KEYS_A.indexOf(k), bi=KEYS_B.indexOf(k);
+  if(ai>=0) choose(0,ai);
+  else if(bi>=0) choose(1,bi);
+});
+
+/* ===================== 结算 ===================== */
+function finishGame(winnerIdx){
+  state.over=true;
+  state.players.forEach(p=>clearInterval(p.timerId));
+  const p=state.players;
+  let win=winnerIdx;
+  if(win<0){
+    const passed=[0,1].filter(i=>isPass(p[i]));
+    if(passed.length===1) win=passed[0];
+    else if(passed.length===2){
+      if(p[0].progress>p[1].progress) win=0;
+      else if(p[1].progress>p[0].progress) win=1;
+      else win=-2;                      // 两人都达标且进度并列 → 平局
+    }else win=-1;                        // 没人到 70% 及格线 → 都失败
+  }
+  if(win>=0 && !isPass(p[win])) win=-1;
+
+  $("arena").classList.add("hidden");
+  $("result").classList.remove("hidden");
+
+  const line = "及格线 70% ｜ " + p[0].name+" 正确率 "+pct(p[0])+(isPass(p[0])?"（达标）":"（未达标）")
+             + " ｜ " + p[1].name+" 正确率 "+pct(p[1])+(isPass(p[1])?"（达标）":"（未达标）");
+  if($("passLine")) $("passLine").textContent = line;
+
+  if(win===-2){
+    $("winnerAnimal").textContent = "🤝";
+    $("winnerText").textContent = TIE_TITLE;
+    $("winnerSub").textContent = TIE_SUB;
+  }else if(win===-1){
+    $("winnerAnimal").textContent = "💀";
+    $("winnerText").textContent = LOSE_TITLE;
+    $("winnerSub").textContent = LOSE_SUB;
+  }else{
+    const w=p[win];
+    $("winnerAnimal").textContent=w.animal;
+    $("winnerText").textContent=w.name+" "+WIN_TITLE;
+    $("winnerSub").textContent="正确率 "+pct(w)+"（及格线 70%）· 得分 "+w.score+" 分，答对 "+w.correct+" 题"+WIN_SUB_SUFFIX;
+  }
+  $("statA").textContent=p[0].score+" 分"; $("statLblA").textContent=p[0].name+"（对 "+p[0].correct+" / 错 "+p[0].wrong+" · "+pct(p[0])+"）";
+  $("statB").textContent=p[1].score+" 分"; $("statLblB").textContent=p[1].name+"（对 "+p[1].correct+" / 错 "+p[1].wrong+" · "+pct(p[1])+"）";
+}
+
+$("againBtn").onclick=()=>startGame();
+$("backBtn").onclick=()=>{
+  state.over=true;
+  state.players.forEach(p=>clearInterval(p.timerId));
+  $("result").classList.add("hidden");
+  $("arena").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+};
+
+/* ===================== 封面问答 ===================== */
+const coverState = {id:null, n:0};
+function coverGo(){
+  clearInterval(coverState.id);
+  coverState.n = 3;
+  $("coverCd").classList.remove("hidden");
+  $("coverCd").innerHTML = '<b>3</b> 秒后自动进入答题…';
+  coverState.id = setInterval(()=>{
+    coverState.n--;
+    if(coverState.n <= 0){
+      clearInterval(coverState.id);
+      $("cover").classList.add("hidden");
+      $("setup").classList.remove("hidden");
+      window.scrollTo(0,0);
+      renderBooks();
+      return;
+    }
+    $("coverCd").innerHTML = '<b>' + coverState.n + '</b> 秒后自动进入答题…';
+  }, 1000);
+}
+$("coverYes").onclick = ()=>{
+  $("coverQText").classList.add("hidden");
+  $("coverChoice").classList.add("hidden");
+  $("coverReply").classList.remove("hidden");
+  $("coverReply").innerHTML = '那<span class="hl">开始吧</span>';
+  coverGo();
+};
+$("coverNo").onclick = ()=>{
+  $("coverQText").classList.add("hidden");
+  $("coverChoice").classList.add("hidden");
+  $("coverReply").classList.remove("hidden");
+  $("coverReply").innerHTML = '那还不<span class="hl">赶紧学</span>';
+  $("coverLearnRow").classList.remove("hidden");
+};
+$("coverIcan").onclick = ()=>{
+  $("coverLearnRow").classList.add("hidden");
+  $("coverReply").innerHTML = '这就对了，<span class="hl">开始吧</span>';
+  coverGo();
+};
+</script>
+</body>
+</html>
