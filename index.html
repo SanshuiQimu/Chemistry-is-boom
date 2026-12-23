@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
 <title>化学就是大爆炸！</title>
 <style>
   :root{
@@ -373,20 +374,6 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
-  .site-credit{
-    position:absolute;left:50%;bottom:16px;z-index:6;
-    transform:translateX(-50%);
-    width:max-content;max-width:94vw;
-    font-family:var(--sans);font-size:12px;font-weight:600;
-    letter-spacing:.07em;line-height:1.5;text-align:center;
-    color:#fff;opacity:.88;white-space:nowrap;
-    text-shadow:0 1px 10px rgba(0,0,0,.98),0 0 4px rgba(0,0,0,.95);
-    pointer-events:none;user-select:none;
-  }
-  @media (max-width:700px){
-    .site-credit{font-size:10.5px;white-space:normal;letter-spacing:.03em}
-  }
-
   /* ============================================================
      4. 适配
      ============================================================ */
@@ -429,7 +416,7 @@
     .projects,.app.staged .projects,.hero{transition:none !important}
   }
 </style>
-</head>
+<style>html,body{touch-action:manipulation}button,a,input,select,[onclick]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}</style></head>
 <body>
 <div class="bg" aria-hidden="true">
   <div class="bg-plane"><div class="bg-tile"></div></div>
@@ -462,8 +449,6 @@
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <footer class="site-credit">© 2022‑2026 三水柒木工作室 All Website Building Service</footer>
 </main>
 
 <script>
